@@ -1,10 +1,10 @@
 {
-  "version": "18.8",
-  "generatedAt": "2026-11-23",
-  "renderedAt": "2026-11-22T23:05:02.279Z",
+  "version": "18.9",
+  "generatedAt": "2026-12-23",
+  "renderedAt": "2026-12-23T20:42:43.539Z",
   "source": "synthetic-demo-PAY-LK",
-  "appSha256": "d0eafb651a6f07a56af8e348c605a80f42717234ae1ce799d4220cbd4fd73700",
-  "catalogManifestSha256": "dda2bd704323f97cd8f8ddcb5b9ef4994d76d4a89cab0c86f2eba1885e84f4be",
+  "appSha256": "82ddddc98f44acd48f310ff92b23633f6fe2c6968f2b0ba4d3c5b1896868e734",
+  "catalogManifestSha256": "1d9daaf2e075ef78a4e198c762110ae9fea11046d63b8fba41a41e1848799478",
   "renderer": "Remotion 4.0.529",
   "composition": "RoadmapFilm",
   "sources": {
@@ -26,12 +26,12 @@
     "src/scenes/Plan.tsx": "6321be3f395eb44595977366fd5bf3d3702f6ddb3d2a53907bab4ebe8a836ce7",
     "src/scenes/Risk.tsx": "848695e0be446fe29788d28a008b53f3eb73457ea72557abe0516160b3fabbe3",
     "src/scenes/Start.tsx": "f403a0834d8679ff9e4f07a5a5c45599a5a8f968e4da8e9ed8f59af9b4e94867",
-    "public/f01_light.webp": "732ae3988e920f7a88b2aa360ddddf236eb61354d8fd12562bfa007685ae76b8",
-    "public/f05_light.webp": "47d32f5aa3a2e7eb1113a0c316e7425904d4968353b9aebd48aa7415a14ecb78",
-    "public/f15_light.webp": "30fafba02ac1d2e0ac9864b01e6c3c97cdbca22eef48c66f45ebe9066f49783f",
-    "public/f45_light.webp": "7646673a9b9175b739e41ae2511880d34d329b72d02039af2f661020e55e472a",
-    "public/f46_light.webp": "1afbd5d51899d2d542a4f0a35164df9d66ca32b619dfe4ad31f8dd50aaf8f435",
-    "public/f47_light.webp": "d6371183651d96de3955915cc474a4433d58f24df1b4dda05c3222867a11a6d1"
+    "public/f01_light.webp": "dee1b50624ad71538c4d90d9a8d6042794887b5ef9712c59c4eceb27c79c2ae4",
+    "public/f05_light.webp": "65e269702189952b5176afb0200831322bf5ee61fd0a3ecf45b788c0613562cb",
+    "public/f15_light.webp": "0c290cb688eba058b37e9539b2890fc8a82cc7adc9cbf2c425ea755c1e7eaefe",
+    "public/f45_light.webp": "74ddf91adaaf1843abf25f9088e1a5756e43652641b1d5719b0f61bbdc742752",
+    "public/f46_light.webp": "978424d35e82fcee326b14f2d0c469bfa33eba369a34c9e76718937ed6b167c8",
+    "public/f47_light.webp": "873785a129a24d5f6aeeb21e8a8dd68e4e9a5a2ce52b57cc0e579e749f995416"
   },
   "buildSources": {
     "tools/build-remotion-video.mjs": "efaf99569e6110720463b21a237e22fb5c05222e5a245136c087d44c1d8e321e",
@@ -39,24 +39,24 @@
     "tools/lib/film-catalog-inputs.mjs": "d1c84efbfce18efd8b84acddcf59a9d65b41bc3fbd22bb610bdd890758c694ec"
   },
   "toolchain": {
-    "node": "v22.23.2",
+    "node": "v22.22.0",
     "browser": "Google Chrome 158.0.8127.37",
     "ffmpeg": "a90e3db6a3fd35f6074b013f948b1aa45b31c6375489d39e572bea3f18336584",
     "ffprobe": "5b592e56f87ff754d94dadf99f38b4d0fb7d463eb780b50e0ca061d668d0e3f7"
   },
-  "renderKey": "c9b99f28af5279de32ddfa499a60c38ddaa17afe25baf2e3d0842ca42e861796",
+  "renderKey": "231611e86bc58260672ca630a78259913a62f16cb080f02ba796430ec86355da",
   "renderMode": "fresh",
   "renderOrigin": {
-    "version": "18.8",
-    "generatedAt": "2026-11-23",
-    "renderedAt": "2026-11-22T23:05:02.279Z",
-    "appSha256": "d0eafb651a6f07a56af8e348c605a80f42717234ae1ce799d4220cbd4fd73700",
-    "catalogManifestSha256": "dda2bd704323f97cd8f8ddcb5b9ef4994d76d4a89cab0c86f2eba1885e84f4be"
+    "version": "18.9",
+    "generatedAt": "2026-12-23",
+    "renderedAt": "2026-12-23T20:42:43.539Z",
+    "appSha256": "82ddddc98f44acd48f310ff92b23633f6fe2c6968f2b0ba4d3c5b1896868e734",
+    "catalogManifestSha256": "1d9daaf2e075ef78a4e198c762110ae9fea11046d63b8fba41a41e1848799478"
   },
   "video": {
     "file": "roadmap-demo.mp4",
-    "sha256": "3e999e37956cac56097c3c95a8bee4b049c35c055c3daa37b73e2e280c4b5983",
-    "bytes": 4815026,
+    "sha256": "496762936518a806bf1db77a38dfeeaea85748acc1427677acd04b274d9b12a2",
+    "bytes": 4800617,
     "durationSeconds": 120,
     "width": 1440,
     "height": 810,
@@ -90,5 +90,24 @@
     "height": 810,
     "quality": 3,
     "frame": 0
+  },
+  "assembly": {
+    "builtAt": "2026-12-23T20:45:17.324Z",
+    "method": "keyframe-stream-copy",
+    "verifiedDecodedFrames": 3600,
+    "sources": [
+      {
+        "firstFrame": 0,
+        "frameCount": 60,
+        "sha256": "9a43eb178dd2acf8a5e7eef020e62c6c458804b68ecf6f2028c9133e3a2b7f3b",
+        "renderedAt": "2026-12-23T20:42:43.539Z"
+      },
+      {
+        "firstFrame": 60,
+        "frameCount": 3540,
+        "sha256": "622a2579981df99f04e737f224276362b514c9a65977e9f01348914171932e63",
+        "renderedAt": "2026-12-23T20:31:59.412Z"
+      }
+    ]
   }
 }

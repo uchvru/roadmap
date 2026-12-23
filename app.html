@@ -5482,7 +5482,12 @@
       #bars-container [data-task-id], [data-pres-draggable="true"] { touch-action: auto !important; }
     }
     .link-handle { position: absolute; }
-    .link-handle::after { content: ""; position: absolute; inset: -9px; } /* хит-зона ~28px при точке 10px */
+    .link-handle::after { content: ""; position: absolute; inset: -9px; }
+    #bars-container { --rm-link-gap:12px; }
+    .bar-resizer { touch-action:none; z-index:2; }
+    .bar-resizer[data-plan-end] { background:rgba(15,23,42,.58); border-right:2px solid white; }
+    [data-resize-preview] .bar-resizer { right:0 !important; }
+    [data-resize-preview] [data-gantt-overrun] { visibility:hidden; }
     .group:focus-within .link-handle { opacity: 1; }
     @media (pointer: coarse) {
       #zoomControl button, #zoomControlMobile button, #zoomControlMobile select { min-height: 40px; min-width: 40px; }
@@ -6218,6 +6223,7 @@
      padding:0 .35rem; border-radius:999px; font-size:.625rem; font-weight:600; line-height:1;
      font-variant-numeric:tabular-nums;
    }
+   .rm-counter.hidden, .rm-counter[hidden] { display:none; }
    .rm-counter-danger { color:#fff; background:var(--rm-danger); }
    .rm-counter-neutral { color:#475569; background:#e2e8f0; }
    body.theme-dark .rm-counter-neutral { color:#cbd5e1; background:#334155; }
@@ -6388,6 +6394,8 @@
      #depsOverview .deps-chain-head { flex-wrap:wrap; row-gap:8px; }
      #depsOverview .deps-chain-head > button { flex:1 1 12rem; }
      #depsOverview .deps-chain-actions { gap:4px; }
+     #bars-container { --rm-link-gap:25px; }
+     #bars-container .bar-resizer { width:min(24px, 42%); min-width:6px; }
      #bars-container .link-handle {
        width:44px !important; height:44px !important; margin-left:-17px;
        background:transparent !important; border:0 !important; box-shadow:none !important;
@@ -6423,6 +6431,23 @@
    .gantt-history-bar { width:100%; min-width:6px; display:flex; align-items:center; gap:.5rem; overflow:hidden; text-align:left; border:1px dashed currentColor; font-size:10px; font-weight:500; }
    .gantt-history-bar > .truncate { min-width:0; }
    .gantt-history-label { flex:0 0 auto; font-size:10px; }
+   [data-secbar] {
+     background-color:color-mix(in srgb,var(--gantt-section-color) 15%,transparent);
+     border-color:color-mix(in srgb,var(--gantt-section-color) 45%,transparent);
+   }
+   [data-secbar]:hover { background-color:color-mix(in srgb,var(--gantt-section-color) 25%,transparent); }
+   [data-secbar] .section-activity {
+     position:absolute; inset-block:0; pointer-events:none;
+     background:repeating-linear-gradient(120deg,transparent 0 4px,color-mix(in srgb,var(--gantt-section-color) 32%,transparent) 4px 6px);
+   }
+   .status-dot {
+     top:0; height:14px; min-width:14px; border-color:var(--rm-surface);
+     background:var(--gantt-event-color);
+   }
+   .status-dot:not(:empty) {
+     min-width:16px; border-color:var(--gantt-event-color); background:var(--rm-surface);
+     color:var(--rm-text); text-align:center; font:600 10px/10px var(--font-sans);
+   }
    #ganttMain { overflow-anchor:none; }
    body[data-app-view="list"]:not(.image-export-mode) #appHeader { position:sticky; top:0; z-index:60; background:var(--rm-surface) !important; }
    body[data-app-view="list"]:not(.image-export-mode) #planControlDeck { position:sticky; top:var(--gantt-header-height,0px); z-index:55; }
@@ -9109,7 +9134,7 @@ body .candidate-body .overview-task{display:grid;grid-template-columns:minmax(0,
                 <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" d="M4 7h9M4 12h14M4 17h6"></path></svg>
               </span>
             </button>
-            <button type="button" id="appVerChip" onclick="openInfoModal()" class="relative no-image-export cursor-pointer transition-colors" title="Что нового">v18.8</button>
+            <button type="button" id="appVerChip" onclick="openInfoModal()" class="relative no-image-export cursor-pointer transition-colors" title="Что нового">v18.9</button>
           </div>
         <div class="relative max-w-md min-w-0">
         <h1 id="titleContainer" class="min-w-0">
@@ -9942,7 +9967,7 @@ body .candidate-body .overview-task{display:grid;grid-template-columns:minmax(0,
   </div>
 
   <!-- ROADMAP_MODULES:START -->
-<script data-roadmap-modules="v18.8">
+<script data-roadmap-modules="v18.9">
 if (window.__roadmapLearningIsolationError) throw new Error('Learning initialization stopped');
 /* Generated from _Служебное/src/modules.manifest.json. Do not edit this block. */
 (function () {
@@ -12834,7 +12859,7 @@ if (typeof globalThis !== "undefined") {
   namespace.parseJiraCsvRecords = parseJiraCsvRecords;
 }
 
-/* module:jira-relations sha256:6fe0f7ad2ed629bdd797f3854381755461dce16e4377b343709042b3b771d258 */
+/* module:jira-relations sha256:27f8626b0f7f8b02b7194758e73e82abfd81f1b8954d61c37e312e019025d1e7 */
 // Pure Jira relations model. CSV rows, known sections and metadata are explicit
 // inputs; this module never reads the DOM, storage, network or the current plan.
 // Priority and result shape preserve the v17.0 import/preview contract.
@@ -12893,6 +12918,8 @@ function parseJiraIssueLinks(issue) {
 
 function createJiraHierarchyContext(issues, sections = [], metadata = {}, knownTasks = []) {
   const names = {}, types = {}, ids = {}, candidates = {}, priorities = {};
+  const known = new Set((knownTasks || []).map(task => String(task?.jira || '').trim().toUpperCase()));
+  const missingParentIds = new Set();
   const duplicateIds = new Set(), ambiguousDirectIds = new Set(), listed = new Map(), parentFields = new Set();
   (issues || []).forEach(issue => {
     const key = jiraRelationKey(jiraRelationValue(issue, ['Ключ проблемы', 'Issue key', 'Key']));
@@ -12908,6 +12935,7 @@ function createJiraHierarchyContext(issues, sections = [], metadata = {}, knownT
   (sections || []).forEach(section => {
     const meta = metadata[section] || {};
     const key = jiraRelationKey(meta.key) || jiraRelationSectionKey(section);
+    if (key) known.add(key);
     if (!key || types[key]) return;
     if (/^Initiative:/i.test(section)) types[key] = 'Initiative';
     else if (/^Epic:/i.test(section)) types[key] = 'Epic';
@@ -12931,9 +12959,14 @@ function createJiraHierarchyContext(issues, sections = [], metadata = {}, knownT
     if (JIRA_RELATION_PARENT_COLS.some(col => Object.hasOwn(issue,col))) parentFields.add(self);
     const directParent = JIRA_RELATION_PARENT_COLS.map(col => keyOf(issue[col])).find(Boolean);
     setParent(self,directParent,50);
-    if (self && !directParent && JIRA_RELATION_PARENT_COLS.some(col => duplicateIds.has(String(issue[col] ?? '').trim()))) {
-      // The direct id names multiple CSV rows: no weaker link may choose between them.
-      ambiguousDirectIds.add(self);
+    if (self && !directParent) {
+      // A partial CSV must not replace an existing parent with a weaker link
+      // (Epic Link, Child of, Subtasks) when the direct Issue id is missing.
+      for (const col of JIRA_RELATION_PARENT_COLS) {
+        const id = String(issue[col] ?? '').trim();
+        if (duplicateIds.has(id)) ambiguousDirectIds.add(self);
+        else if (/^\d+$/.test(id) && known.has(self)) missingParentIds.add(self);
+      }
     }
     setParent(self,keyOf(jiraRelationValue(issue,JIRA_RELATION_PARENT_LINK_COLS)),35);
     setParent(self,keyOf(jiraRelationValue(issue,JIRA_RELATION_EPIC_LINK_COLS)),30);
@@ -12971,7 +13004,7 @@ function createJiraHierarchyContext(issues, sections = [], metadata = {}, knownT
     if (!protectedPlacements) {
       protectedPlacements = new Set();
       for (const task of knownTasks || []) {
-        if (task?.jira && (task._jiraParentBlocked || task._jiraParentKey || task.section && task.section !== 'Задачи без эпика'))
+        if (task?.jira && (task._jiraManualRoot || task._jiraParentBlocked || task._jiraParentKey || task.section && task.section !== 'Задачи без эпика'))
           protectedPlacements.add(String(task.jira).trim().toUpperCase());
       }
     }
@@ -12981,6 +13014,7 @@ function createJiraHierarchyContext(issues, sections = [], metadata = {}, knownT
   }
   const parents = {}, conflicts = new Set(ambiguousDirectIds);
   Object.entries(candidates).forEach(([child,set]) => {
+    if (missingParentIds.has(child) && priorities[child] < 50) return;
     if (set.size === 1 && !conflicts.has(child)) parents[child] = [...set][0]; else conflicts.add(child);
   });
   // A Task and its Sub-task are both rows. Retain their direct parent keys for
@@ -14706,7 +14740,7 @@ if (typeof globalThis !== 'undefined') {
   ns.createSchedulePreview = createSchedulePreview;
 }
 
-/* module:jira-import-actions sha256:6b97d7aac7d8d5d99c6b7cec7c7ed8bbc3f84fd86b78d2f3820b8f3edfe5fe28 */
+/* module:jira-import-actions sha256:bfb08f220e7796f1522cd587dc152e5e73d1561a618931e734f71306462d4595 */
 // Extracted from the tested v17.0 implementation. Side effects are explicit dependencies.
 function portableJiraConnection(value) {
   const result = {base:''};
@@ -14794,7 +14828,10 @@ function updateArchivedJiraTask(existing, mapped, {isFinalStatus, logJiraStatusC
   if (mapped.epic) existing.epic = mapped.epic;
   if (mapped.epicName) existing.epicName = mapped.epicName;
   if (mapped.epicLink) existing.epicLink = mapped.epicLink;
-  if (mapped._jiraHasHierarchy) existing._jiraParentKey = mapped._jiraParentKey || '';
+  if (mapped._jiraHasHierarchy) {
+    existing._jiraParentKey = mapped._jiraParentKey || '';
+    delete existing._jiraManualRoot;
+  }
   if (mapped._jiraParentBlocked) existing._jiraParentBlocked = true;
   else if (mapped._jiraHasHierarchy) delete existing._jiraParentBlocked;
   if (mapped.conf) existing.conf = mapped.conf;
@@ -14820,7 +14857,7 @@ if (typeof globalThis !== 'undefined') {
   Object.assign(globalThis.RoadmapModules, {applyReviewedJiraImport, updateArchivedJiraTask,portableJiraConnection,jiraExcludedImportKeys});
 }
 
-/* module:jira-merge sha256:6f441072d7be7e45887c003c0191545b18accea155e560a8b38e3eddba9c69e8 */
+/* module:jira-merge sha256:5719a064a006d3fd950afefa8e96da2fba1531241bd339d932c084b3f32d7218 */
 // Jira merge data phases, extracted from the frozen v17.12 adapter.
 // The caller owns all arrays and objects. Existing task identities are preserved.
 // No DOM, persistence, network or clock access. Mapping, ID allocation and history
@@ -15053,7 +15090,10 @@ function mergeJiraTaskRows({issues, options, state, hierarchyContext, yearStartY
       existing.epic = mapped.epic || existing.epic;
       existing.epicName = mapped.epicName || existing.epicName;
       existing.epicLink = mapped.epicLink || existing.epicLink;
-      if (mapped._jiraHasHierarchy) existing._jiraParentKey = mapped._jiraParentKey || '';
+      if (mapped._jiraHasHierarchy) {
+        existing._jiraParentKey = mapped._jiraParentKey || '';
+        delete existing._jiraManualRoot;
+      }
       if (mapped._jiraParentBlocked) existing._jiraParentBlocked = true;
       else if (mapped._jiraHasHierarchy) delete existing._jiraParentBlocked;
       if (mapped._jiraHasLinks) { existing._predKeys = mapped._predKeys || []; existing._jiraLinks = mapped._jiraLinks || []; }
@@ -16831,6 +16871,7 @@ if (typeof globalThis !== 'undefined') {
         cur = (sectionParents && sectionParents[cur]) || '';
       }
       if (changed) storage.set('gantt_collapsed_sections', JSON.stringify(collapsedSections));
+      return changed;
     }
 
     function _globalSearchTasksInSectionTree(sectionName) {
@@ -16943,8 +16984,10 @@ if (typeof globalThis !== 'undefined') {
     function _showGlobalSearchTaskOnPlan(task) {
       if (!task) return;
       _rememberGlobalSearchTask(task.id);
-      _globalSearchExpandSectionPath(task.section);
+      const alreadyInList = appView === 'list';
+      const expanded = _globalSearchExpandSectionPath(task.section);
       _globalSearchUsePlanningList();
+      if (alreadyInList && expanded) renderRoadmap(true);
       setTimeout(function () { scrollToTask(task.id); }, 100);
     }
 
@@ -16956,6 +16999,10 @@ if (typeof globalThis !== 'undefined') {
       closeGlobalSearch();
       if (task.hidden) {
         showToast('Задача скрыта в плане. Откройте карточку и включите ее отображение.', 'warn', 4200);
+        return;
+      }
+      if (task.section && _globalSearchHiddenSectionRoot(task.section)) {
+        showToast('Секция задачи скрыта. В разделе «Скрытые» выберите «Показать секцию».', 'info', 4200);
         return;
       }
       // Проверяем именно фильтры списка, в который ведёт «Показать на плане».
@@ -17135,7 +17182,16 @@ if (typeof globalThis !== 'undefined') {
     function recomputeTimelineRange() {
       var minY = null, maxY = null;
       function consider(ymd) { if (!ymd) return; var d = parseLocalDate(ymd); if (!d || isNaN(d)) return; var y = d.getFullYear(); if (y < 2000 || y > 2100) return; if (minY === null || y < minY) minY = y; if (maxY === null || y > maxY) maxY = y; }
-      try { (roadmapData || []).forEach(function (t) { if (t) { consider(t.start); consider(t.end); (Array.isArray(t.statusLog) ? t.statusLog : []).forEach(e => { if (e) consider(parseJiraDate(e.at || '')); }); } }); } catch (e) {}
+      (roadmapData || []).forEach(function (t) {
+        if (!t) return;
+        consider(t.start); consider(t.end);
+        consider(t.statusDates?.started); consider(t.statusDates?.completed);
+        (Array.isArray(t.statusLog) ? t.statusLog : []).forEach(e => { if (e) consider(parseJiraDate(e.at || '')); });
+        if (!!t.start !== !!t.end) {
+          const projected = _ganttTaskProjection(t);
+          if (projected !== t) { consider(projected.start); consider(projected.end); }
+        }
+      });
       try { const map = typeof _chartBaselineMap === 'function' ? _chartBaselineMap() : null; if (map) (roadmapData || []).forEach(t => { const b = t && map[t.id]; if (b && RoadmapModules.baselineDateSpan(b.start,b.end)) { consider(b.start); consider(b.end || b.start); } }); } catch (e) {}
       try { (typeof customCutoffs !== 'undefined' && Array.isArray(customCutoffs) ? customCutoffs : []).forEach(function (c) { if (c) consider(c.date); }); } catch (e) {}
       try { (typeof projectReleases !== 'undefined' && Array.isArray(projectReleases) ? projectReleases : []).forEach(function (r) { if (r) { consider(r.date); consider(r.start); consider(r.end); } }); } catch (e) {}
@@ -17153,8 +17209,8 @@ if (typeof globalThis !== 'undefined') {
     // Учебный пример открывается отдельно и не читает рабочие данные.
     const LEARNING_SCENARIO = /^#learn=(prepare|timing|present)$/.test(location.hash) ? location.hash.slice(7) : '';
     // Единый источник версии: меняем только здесь , в стартовом окне и бейдже справки проставится автоматически.
-    const APP_VERSION = '18.8';
-    const APP_VERSION_DATE = '23.11.2026';
+    const APP_VERSION = '18.9';
+    const APP_VERSION_DATE = '23.12.2026';
     function applyAppVersion() {
       try { const b = document.getElementById('appVersionBadge'); if (b) { b.textContent = 'v' + APP_VERSION; b.title = APP_VERSION_DATE; } } catch (e) {}
       try { const s = document.getElementById('settingsUpdateVersion'); if (s) s.textContent = 'v' + APP_VERSION; } catch (e) {}
@@ -17384,8 +17440,8 @@ if (typeof globalThis !== 'undefined') {
     }
     // Цвет бара по статусу задачи (светофор). Фоллбек на серый, чтобы не падать на пустом/неизвестном статусе.
     function _barColorByStatus(task) {
-      const sd = (projectStatuses || []).find(s => s.id === task.status);
-      return (sd && sd.barTheme) ? sd.barTheme : 'bg-slate-500 text-white';
+      const sd = (projectStatuses || []).find(s => s && s.id === task.status);
+      return sd?.barTheme || RoadmapModules.statusGroups.definition(sd?.group || task.status)?.barTheme || 'bg-slate-500 text-white';
     }
     // Стиль линий связей: 'curved' (гибкие, по умолчанию) или 'straight' (прямые, под прямым углом).
     let depLineStyle = storage.get('gantt_dep_line_style') === 'straight' ? 'straight' : 'curved';
@@ -17720,6 +17776,15 @@ if (typeof globalThis !== 'undefined') {
       planSections.forEach(s => addUnique(sectionByKey, sectionKey(s), s));
       return { keyOf, sectionKey, addUnique, sectionByKey };
     }
+    // Явный перенос в корень не означает, что потеряли папку. Не стираем
+    // исходную связь Jira; новый подтвержденный Parent при импорте снимет метку.
+    function setManualTaskSection(task, section, previous = task.section) {
+      if (previous !== section) {
+        if (section === 'Задачи без эпика' && (task.jira || task._jiraParentKey)) task._jiraManualRoot = true;
+        else delete task._jiraManualRoot;
+      }
+      task.section = section;
+    }
     // This repair changes only proven membership in live folders, never task data or history.
     function recoverSavedJiraPlacement(folders, openOnly = false) {
       const { keyOf, sectionKey, addUnique, sectionByKey } = folders;
@@ -17739,7 +17804,8 @@ if (typeof globalThis !== 'undefined') {
       planSections.forEach(s => {
         const kind = sectionHierarchyKind(s);
         const parent = sectionByKey.get(keyOf((sectionMeta[s] || {})._jiraParentKey));
-        if (openOnly && (sectionParents[s] || isHidden(s) || isHidden(parent))) return;
+        // Метаданные Jira восстанавливают пропуски, но не отменяют ручную вложенность.
+        if (sectionParents[s] || isHidden(s) || isHidden(parent)) return;
         if ((kind === 'epic' || kind === 'story') && parent && isValidSectionParent(s, parent)) sectionParents[s] = parent;
       });
       // A Task is a row, not a folder. Keep the real Parent key on its subtask,
@@ -17778,6 +17844,8 @@ if (typeof globalThis !== 'undefined') {
       };
       roadmapData.forEach(t => {
         if (!t || t.isMilestone || jiraHierarchyRankFromType(t.issueType) < 3) return;
+        if (t._jiraManualRoot && t.section === 'Задачи без эпика') return;
+        if (!openOnly && !canRecover(t)) return;
         if (openOnly && (t.hidden || isHidden(t.section) || (t.section && t.section !== 'Задачи без эпика' && !['epic','initiative'].includes(sectionHierarchyKind(t.section))))) return;
         const parentSection = findStory(t);
         if (parentSection && !isHidden(parentSection)) {
@@ -19569,7 +19637,8 @@ if (typeof globalThis !== 'undefined') {
       updateProjectFilter();
       restoreFilters();
       try { if (typeof applyWorkspaceMode === 'function') applyWorkspaceMode({ skipView: true }); } catch (e) {}
-      try { if (typeof setCompactOverview === 'function' && localStorage.getItem(OVERVIEW_PREF_KEY) === '1') setCompactOverview(true, { skipPref: true, skipRender: true }); } catch (e) {}
+      // Прежний обзор без строк больше нельзя выключить из интерфейса.
+      // При старте всегда показываем обычный план; временный обзор для экспорта остаётся.
       renderRoadmap();
       try { if (typeof applyWorkspaceMode === 'function') applyWorkspaceMode({ skipView: false }); } catch (e) {}
       try { restoreListWidth(); } catch (e) {}
@@ -21301,7 +21370,8 @@ if (typeof globalThis !== 'undefined') {
         monthBlock.className = "h-full border-r border-slate-200/60 flex flex-col justify-between pt-2.5 shrink-0 select-none";
         const title = hmode === 'month' ? m.short : m.name;
         const titleStyle = ` style="position:sticky;left:0;align-self:flex-start;max-width:${Math.min(m.days * DAY_WIDTH,timelineViewportWidth())}px"`;
-        let inner = `<div${titleStyle} class="px-3 font-semibold text-slate-700 tracking-wide truncate">${title}</div>`;
+        const captionPad = hmode === 'month' && m.days * DAY_WIDTH < 80 ? 'px-1' : 'px-3';
+        let inner = `<div${titleStyle} title="${m.name}" class="${captionPad} font-semibold text-slate-700 tracking-wide truncate">${title}</div>`;
         if (hmode !== 'month') {
           let daysHtml = '';
           for (let i = 0; i < m.days; i++) {
@@ -21475,12 +21545,13 @@ if (typeof globalThis !== 'undefined') {
     // «Весь план в экран»: масштаб подбирается так, чтобы все видимые задачи и отсечки уместились в видимой части
     function fitTimelineToPlan() {
       let minD = Infinity, maxD = -Infinity;
-      roadmapData.filter(t => t && !t.hidden && !hiddenSections.includes(t.section) && (typeof taskPassesFilters !== 'function' || taskPassesFilters(t))).forEach(t => {
-        if (!t.start && !t.end) return; // бездатная задача не имеет бара , в диапазон масштаба не входит (dateToDays(пусто) дал бы «сегодня» и сбивал бы охват)
-        const s = dateToDays(t.start || t.end), e = dateToDays(t.end || t.start);
-        if (Number.isFinite(s)) minD = Math.min(minD, s);
-        if (Number.isFinite(e)) maxD = Math.max(maxD, Math.max(s, e));
-      });
+      const tasks = roadmapData.filter(t => t && !t.hidden && !_globalSearchHiddenSectionRoot(t.section)
+        && (typeof taskPassesFilters !== 'function' || taskPassesFilters(t)));
+      const bounds = calculateSectionBounds(tasks);
+      if (bounds.start && bounds.end) {
+        minD = dateToDays(bounds.start);
+        maxD = dateToDays(bounds.end);
+      }
       (customCutoffs || []).forEach(c => { if (c && c.date) { const d = dateToDays(c.date); if (Number.isFinite(d)) { minD = Math.min(minD, d); maxD = Math.max(maxD, d); } } });
       if (!Number.isFinite(minD) || !Number.isFinite(maxD)) { showToast('Нет видимых задач, не из чего подобрать масштаб', 'info', 3500); return false; }
       minD = Math.max(0, Math.min(minD, TOTAL_TIMELINE_DAYS - 1));
@@ -21656,17 +21727,45 @@ if (typeof globalThis !== 'undefined') {
 
     function inclusiveDurationDays(start, end) { return RoadmapModules.dateInclusiveDuration(start, end, START_TIMELINE_DATE, CURRENT_DATE); }
 
+    // Односторонняя дата и оценка дают подсказку, а не правку плана при просмотре.
+    function _ganttTaskProjection(task) {
+      if (!task || task.isMilestone || !!task.start === !!task.end || _ganttHistoryRange(task)) return task;
+      const days = _taskEstDays(task);
+      if (!(days > 0) || !Number.isFinite(days)) return task;
+      const person = String(task.resource || '').trim();
+      if (task.end) {
+        const back = _spStartForEnd(task.end, days, person);
+        return back?.start ? { ...task, start: back.start } : task;
+      }
+      const span = _spSpan(task.start, days, person);
+      return span?.end ? { ...task, end: span.end } : task;
+    }
     function calculateSectionBounds(tasks) {
       if (tasks.length === 0) return { start: null, end: null, left: 0, width: 0 };
       let minDays = Infinity; let maxDays = -Infinity;
-      tasks.forEach(t => {
-        // Задачи без дат не влияют на границы секции (сводный бар строится только по датированным)
-        if (t.isMilestone ? !t.start : !(t.start && t.end)) return;
-        const s = dateToDays(t.start); const e = dateToDays(t.end || t.start);
+      let planMin = Infinity, planMax = -Infinity, hasActivity = false;
+      tasks.forEach(source => {
+        const t = typeof _ganttTaskProjection === 'function' ? _ganttTaskProjection(source) : source;
+        if (!t) return;
+        const history = _ganttHistoryRange(t);
+        if (!history && (!t.start || (!t.isMilestone && !t.end))) return;
+        const s = dateToDays(history ? history.start : t.start);
+        const end = history ? history.end : t.isMilestone ? t.start : _ganttVisualEnd(t, _statusTimelineEnd(t) || t.end);
+        const e = dateToDays(end);
+        if (!Number.isFinite(s) || !Number.isFinite(e)) return;
+        if (!history) {
+          planMin = Math.min(planMin, s);
+          planMax = Math.max(planMax, t.isMilestone ? s : dateToDays(t.end));
+        }
+        if (history || (!t.isMilestone && end > t.end)) hasActivity = true;
         if (s < minDays) minDays = s; if (e > maxDays) maxDays = e;
       });
       if (!Number.isFinite(minDays) || !Number.isFinite(maxDays)) return { start: null, end: null, left: 0, width: 0 };
-      return { start: daysToDate(minDays), end: daysToDate(maxDays), left: minDays * DAY_WIDTH, width: (maxDays - minDays + 1) * DAY_WIDTH };
+      return {
+        start: daysToDate(minDays), end: daysToDate(maxDays), left: minDays * DAY_WIDTH, width: (maxDays - minDays + 1) * DAY_WIDTH,
+        hasActivity, planStart: Number.isFinite(planMin) ? daysToDate(planMin) : null,
+        planEnd: Number.isFinite(planMax) ? daysToDate(planMax) : null
+      };
     }
 
     // Парсит поле task.pred в массив id-предшественников: "123,456" → [123, 456]
@@ -22402,18 +22501,32 @@ if (typeof globalThis !== 'undefined') {
         if (trigger) trigger.focus({ preventScroll: true });
       }
     }
-    function _allCollapsibleSectionNames() {
+    function _allCollapsibleSectionNames(matchingTasks) {
       const explicitlyHidden = new Set(hiddenSections);
-      const names = planSections.filter(name => explicitlyHidden.has(name) || !_isPlanHierarchyHeadingHidden(name));
+      const filtered = typeof anyTaskFilterActive === 'function' && anyTaskFilterActive();
+      const matches = new Set();
+      let hasHiddenTasks = false;
+      for (const task of matchingTasks || (filtered ? roadmapData.filter(taskPassesFilters) : roadmapData)) {
+        if (!task) continue;
+        if (task.hidden) { hasHiddenTasks = true; continue; }
+        if (filtered) {
+          for (let s = task.section; s && !matches.has(s); s = sectionParents[s]) matches.add(s);
+        }
+      }
+      const names = planSections.filter(name => (!filtered || matches.has(name)) &&
+        (explicitlyHidden.has(name) || !_isPlanHierarchyHeadingHidden(name)));
       // Псевдо-секция «Скрытые задачи» (зона скрытых задач) тоже сворачивается, иначе она «не прячется» при свернуть-все.
-      if (Array.isArray(roadmapData) && roadmapData.some(t => t && t.hidden)) names.push('Скрытые задачи');
+      if (hasHiddenTasks) names.push('Скрытые задачи');
       return names;
     }
     // Не меняем состояние заголовков, скрытых настройкой отображения.
     function toggleAllSections() {
       const names = _allCollapsibleSectionNames();
       if (!names.length) return;
-      const allCollapsed = names.every(n => collapsedSections.includes(n));
+      // Не считаем раскрытыми дочерние ветви, которые сейчас не показаны.
+      const list = typeof document !== 'undefined' && document.getElementById('tasks-list-container');
+      const allCollapsed = list ? !list.querySelector('.section-heading[aria-expanded="true"],.hidden-zone-divider[aria-expanded="true"]')
+        : names.every(n => collapsedSections.includes(n));
       const affected = new Set(names), retained = new Set(planSections.filter(name => !affected.has(name)));
       collapsedSections = collapsedSections.filter(name => retained.has(name));
       if (!allCollapsed) names.forEach(n => collapsedSections.push(n));
@@ -22876,10 +22989,10 @@ if (typeof globalThis !== 'undefined') {
       roadmapData = roadmapData.filter(t => t.id !== draggedRowTaskId);
       if (targetTaskId) {
         const targetTask = roadmapData.find(t => t.id === targetTaskId);
-        if (targetTask) { dt.section = targetTask.section; roadmapData.splice(roadmapData.indexOf(targetTask), 0, dt); }
+        if (targetTask) { setManualTaskSection(dt, targetTask.section); roadmapData.splice(roadmapData.indexOf(targetTask), 0, dt); }
         else roadmapData.push(dt);
       } else if (targetSectionName) {
-        dt.section = targetSectionName;
+        setManualTaskSection(dt, targetSectionName);
         const first = roadmapData.find(t => t.section === targetSectionName);
         if (first) roadmapData.splice(roadmapData.indexOf(first), 0, dt); else roadmapData.push(dt);
       }
@@ -25299,11 +25412,19 @@ const m = document.getElementById('mineModeBtn');
       });
       document.querySelectorAll('[data-secbulk]').forEach(cb => _refreshSectionBulkCb(cb.getAttribute('data-secbulk')));
     }
+    function _sectionSelectionIds(sectionName) {
+      // В зоне «Скрытые» показаны только прямые задачи явно скрытой секции.
+      const scope = new Set([sectionName]);
+      if (!_globalSearchHiddenSectionRoot(sectionName)) {
+        for (const child of _secDescendants(sectionName)) if (!_globalSearchHiddenSectionRoot(child)) scope.add(child);
+      }
+      return roadmapData.filter(t => scope.has(t.section) && !t.hidden && taskPassesFilters(t)).map(t => t.id);
+    }
     function _refreshSectionBulkCb(sectionName) {
       if (!sectionName) return;
       const sp = document.querySelector(`[data-secbulk="${(window.CSS && CSS.escape) ? CSS.escape(sectionName) : sectionName}"]`);
       if (!sp) return;
-      const ids = roadmapData.filter(t => t.section === sectionName && !t.hidden && (typeof taskPassesFilters !== 'function' || taskPassesFilters(t))).map(t => t.id);
+      const ids = _sectionSelectionIds(sectionName);
       const sel = ids.filter(id => selectedTaskIds.has(id)).length;
       const _all = ids.length > 0 && sel === ids.length;
       const _some = sel > 0 && !_all;
@@ -25318,7 +25439,11 @@ const m = document.getElementById('mineModeBtn');
       if (cb) { cb.className = `bulk-cb shrink-0 mr-2.5 w-5 h-5 rounded-md border-2 flex items-center justify-center cursor-pointer transition-colors ${on ? 'bg-indigo-600 border-indigo-600' : 'border-slate-300 bg-white'}`; cb.innerHTML = on ? '<svg aria-hidden="true" class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><use href="#rm-icon-c06b0722600b"></use></svg>' : ''; }
       const row = document.getElementById(`task-row-left-${id}`);
       if (row) { row.classList.toggle('bg-indigo-50/60', on); row.setAttribute('aria-pressed', String(on)); }
-      const _t = roadmapData.find(t => t.id === id); if (_t) _refreshSectionBulkCb(_t.section); // L17: трехсостоянийный чекбокс секции в синхроне с поштучным выбором
+      const task = roadmapData.find(t => t.id === id), seen = new Set();
+      for (let s = task?.section; s && !seen.has(s); s = sectionParents[s]) {
+        seen.add(s);
+        _refreshSectionBulkCb(s);
+      }
       updateBulkBar();
     }
     function updateBulkBar() {
@@ -25352,7 +25477,7 @@ const m = document.getElementById('mineModeBtn');
       if (!requireUnlocked()) return;
       const snap = captureUndoState();
       let n = 0;
-      roadmapData.forEach(t => { if (selectedTaskIds.has(t.id) && !t.hidden && (typeof taskPassesFilters !== 'function' || taskPassesFilters(t))) { t.section = section; n++; } });
+      roadmapData.forEach(t => { if (selectedTaskIds.has(t.id) && !t.hidden && (typeof taskPassesFilters !== 'function' || taskPassesFilters(t))) { setManualTaskSection(t, section); n++; } });
       if (!n) { updateBulkBar(); return; }
       persistPlan({ undo: true, before: snap });
       recordProjectAudit('bulk', 'Массово перемещено задач: ' + n + ' в секцию «' + section + '»', { section: section, count: n });
@@ -25363,8 +25488,9 @@ const m = document.getElementById('mineModeBtn');
       if (!selectedTaskIds.size) return;
       if (READ_ONLY_MODE) return;
       if (!requireUnlocked()) return;
-      const list = roadmapData.filter(t => selectedTaskIds.has(t.id));
-      selectedTaskIds.clear(); updateBulkBar();
+      const list = _bulkTargets();
+      clearBulkSelect();
+      if (!list.length) return;
       if (typeof archiveTasksList === 'function') archiveTasksList(list, 'выбранные задачи');
     }
     // Объединение выбранных задач в одну. База (приоритет) , задача с ключом Jira И названием
@@ -25374,7 +25500,7 @@ const m = document.getElementById('mineModeBtn');
     function bulkMergeTasks() {
       if (typeof READ_ONLY_MODE !== 'undefined' && READ_ONLY_MODE) { showToast('Только просмотр', 'info', 2000); return; }
       if (!requireUnlocked()) return;
-      const list = roadmapData.filter(t => selectedTaskIds.has(t.id) && !t.isMilestone);
+      const list = _bulkTargets().filter(t => !t.isMilestone);
       if (list.length < 2) { showToast('Выберите минимум 2 задачи для объединения', 'warn', 3500); return; }
       const hasJira = t => String(t.jira || '').trim() && String(t.name || '').trim();
       const score = t => ['resource','start','end','release','estimate','storyPoints','notes','metrics','dor','dod'].reduce((n, f) => n + (String(t[f] || '').trim() ? 1 : 0), 0) + ((Array.isArray(t.workLog) && t.workLog.length) ? 1 : 0);
@@ -25587,7 +25713,7 @@ const m = document.getElementById('mineModeBtn');
     // Массовый выбор всех задач секции (п.2): клик по чекбоксу в заголовке секции выбирает/снимает все ее видимые задачи.
     function toggleSectionSelect(sectionName) {
       if (typeof selectMode !== 'undefined' && !selectMode) return;
-      const ids = roadmapData.filter(t => t.section === sectionName && !t.hidden && (typeof taskPassesFilters !== 'function' || taskPassesFilters(t))).map(t => t.id);
+      const ids = _sectionSelectionIds(sectionName);
       if (!ids.length) return;
       const allSel = ids.every(id => selectedTaskIds.has(id));
       if (allSel) ids.forEach(id => selectedTaskIds.delete(id)); else ids.forEach(id => selectedTaskIds.add(id));
@@ -25680,9 +25806,9 @@ const m = document.getElementById('mineModeBtn');
       }
       const el = document.getElementById('taskStatusHistory');
       if (!el) return;
-      const log = (task && task.statusLog) || [];
+      const log = Array.isArray(task?.statusLog) ? task.statusLog.filter(Boolean) : [];
       if (!log.length) { el.innerHTML = '<div class="text-[10px] text-slate-500 italic">Изменений статуса пока нет</div>'; return; }
-      el.innerHTML = log.slice().reverse().slice(0, 12).map(e => `<div class="flex items-center gap-1.5 text-[10px]"><span class="text-slate-500 tabular-nums shrink-0">${escHtml(e.at)}</span><span class="text-slate-500">${escHtml(statusNameById(e.from))} →</span><span class="font-medium text-slate-700">${escHtml(statusNameById(e.to))}</span></div>`).join('') + (log.length > 12 ? '<div class="text-[10px] text-slate-400 italic mt-1">Показаны последние 12 из ' + log.length + '. Полная история — в выгрузке CSV.</div>' : '');
+      el.innerHTML = log.reverse().map(e => `<div class="text-xs text-slate-700">${escHtml(_statusChangeText(e))}</div>`).join('');
     }
     function _authorName() { try { return (storage.get('gantt_author') || '').trim(); } catch (e) { return ''; } }
     let _lastSavedAt = '', _lastSavedBy = '';
@@ -25853,7 +25979,7 @@ const m = document.getElementById('mineModeBtn');
     // Записать смену плановых дат в историю задачи (перетаскивание, ресайз) , тем же форматом, что и правки карточки
     function _logDateChange(task, oldS, oldE, isResize) {
       if (!task) return;
-      _recordDateChange(task, isResize ? task.start : oldS, oldE, 'manual');
+      _recordDateChange(task, oldS, oldE, 'manual');
     }
     // Строка дневника сроков рядом с датами в карточке , видна сразу, не спрятана в свернутой истории
     function _renderSlipDiaryInline(task) {
@@ -27285,9 +27411,12 @@ const m = document.getElementById('mineModeBtn');
     function deleteSection(sectionName) {
       if (!requireUnlocked()) return; // замок: не удаляем секцию при блокировке
       const tasksInSection = roadmapData.filter(t => t.section === sectionName);
-      const msg = tasksInSection.length > 0
-        ? `Удалить секцию «${sectionName}» и ВСЕ задачи внутри нее (${tasksInSection.length} шт.)?\n\nСразу после можно отменить кнопкой «Отменить».`
-        : `Удалить пустую секцию «${sectionName}»?`;
+      const hasChildren = planSections.some(s => s !== sectionName && sectionParents[s] === sectionName);
+      const msg = (tasksInSection.length > 0
+        ? `Удалить секцию «${sectionName}» и её прямые задачи (${tasksInSection.length})?`
+        : `Удалить ${hasChildren ? '' : 'пустую '}секцию «${sectionName}»?`) +
+        (hasChildren ? ' Вложенные секции станут самостоятельными. Их задачи сохранятся.' : '') +
+        ' Сразу после удаления можно нажать «Отменить».';
 
       openConfirm({ title: 'Удалить секцию', desc: msg, okText: 'Удалить', onOk: () => {
         const _undoSnap = captureUndoState();
@@ -27322,13 +27451,24 @@ const m = document.getElementById('mineModeBtn');
     function moveSection(sectionName, dir) {
       if (READ_ONLY_MODE) return;
       if (!requireUnlocked()) return;
-      const idx = planSections.indexOf(sectionName);
-      if (idx === -1) return;
-      const target = idx + dir;
-      if (target < 0 || target >= planSections.length) return;
-      const tmp = planSections[idx];
-      planSections[idx] = planSections[target];
-      planSections[target] = tmp;
+      const parent = sectionParents[sectionName] || '';
+      const inFilter = anyTaskFilterActive() ? new Set(_allCollapsibleSectionNames()) : null;
+      const inHiddenZone = !!_globalSearchHiddenSectionRoot(sectionName);
+      const siblings = planSections.filter(s => (sectionParents[s] || '') === parent &&
+        (!inFilter || inFilter.has(s)) && !!_globalSearchHiddenSectionRoot(s) === inHiddenZone);
+      const idx = siblings.indexOf(sectionName);
+      if (idx < 0 || ![1, -1].includes(dir)) return;
+      const target = siblings[idx + dir];
+      if (!target) { showToast(dir < 0 ? 'Уже первая секция уровня' : 'Уже последняя секция уровня', 'info'); return; }
+      // Нормализуем старый плоский порядок: дочерние строки могли стоять раньше родителя.
+      const order = _planSectionTree(planSections, sectionParents, [], () => false).rows.map(r => r.sectionName);
+      const branch = new Set([sectionName, ..._secDescendants(sectionName)]);
+      const neighbor = new Set([target, ..._secDescendants(target)]);
+      if (branch.has(target) || neighbor.has(sectionName)) return;
+      const remaining = order.filter(s => !branch.has(s));
+      let at = remaining.indexOf(target);
+      if (dir > 0) while (at < remaining.length && neighbor.has(remaining[at])) at++;
+      planSections = remaining.slice(0, at).concat(order.filter(s => branch.has(s)), remaining.slice(at));
       storage.set('gantt_sections_list', JSON.stringify(planSections));
       if (typeof scheduleAutoSaveFile === 'function') scheduleAutoSaveFile();
       updateSectionSelects();
@@ -29531,7 +29671,20 @@ const m = document.getElementById('mineModeBtn');
       if (!d || !d.pred) return '';
       return 'после: ' + ((typeof cleanSectionName === 'function') ? cleanSectionName(d.pred) : d.pred);
     }
-    // Перетаскивание сводной полосы секции по таймлайну , сдвигает всю секцию.
+    // Учитываем тот же набор дат, что и при ручном _shiftSectionDates.
+    function _sectionShiftScope(name) {
+      const sections = new Set([name, ..._secDescendants(name)]);
+      const dates = [];
+      let visible = 0;
+      for (const t of roadmapData) {
+        if (!t || !t.start || !sections.has(t.section)) continue;
+        const shown = !t.hidden && !_globalSearchHiddenSectionRoot(t.section) && taskPassesFilters(t);
+        if (shown) visible++;
+        dates.push([t.id, t.section, t.start, t.end, shown]);
+      }
+      return {total:dates.length, visible, signature:JSON.stringify([projectStorageId, _projectTransitionToken, dates])};
+    }
+    // Перетаскивание сводной полосы сдвигает всю секцию, а не только видимые строки.
     function _startSectionDrag(e, name, bar, baseLeft) {
       if (e.button !== 0 || e.isPrimary === false) return;
       if (typeof READ_ONLY_MODE !== 'undefined' && READ_ONLY_MODE) return;
@@ -29546,13 +29699,30 @@ const m = document.getElementById('mineModeBtn');
         restore();
         if (moved !== 0) {
           bar._dragged = true;
-          const _u = (typeof captureUndoState === 'function') ? captureUndoState() : null;
-          applySectionPlan(name, moved);
-          try { persistPlan({ undo: true, before: _u }); } catch (e2) {}
-          if (typeof scheduleAutoSaveFile === 'function') scheduleAutoSaveFile();
-          renderRoadmap();
-          if (_u && typeof offerUndo === 'function') offerUndo('Секция сдвинута на ' + (moved > 0 ? '+' : '') + moved + ' дн', _u);
-          else showToast('Секция сдвинута на ' + (moved > 0 ? '+' : '') + moved + ' дн', 'ok');
+          const scope = _sectionShiftScope(name);
+          if (!scope.total) return;
+          const delta = (moved > 0 ? '+' : '') + moved + ' дн.';
+          const commit = () => {
+            const before = captureUndoState();
+            applySectionPlan(name, moved);
+            persistPlan({ undo: true, before });
+            scheduleAutoSaveFile();
+            renderRoadmap();
+            offerUndo('Секция сдвинута на ' + delta, before);
+          };
+          if (scope.visible === scope.total) { commit(); return; }
+          openConfirm({
+            title: 'Сдвинуть всю секцию? (' + delta + ')',
+            desc: `Задач с датами всего: ${scope.total}. Видно: ${scope.visible}. Скрыто или за фильтром: ${scope.total - scope.visible}. Связанные задачи тоже могут сдвинуться.`,
+            okText: 'Сдвинуть все',
+            onOk: () => {
+              if (READ_ONLY_MODE || !requireUnlocked()) return;
+              if (_sectionShiftScope(name).signature !== scope.signature) {
+                showToast('План изменился. Повторите сдвиг секции.', 'warn'); return;
+              }
+              commit();
+            }
+          });
         }
       };
       _trackPlanPointer(e, bar, { move: onMove, commit: onUp, cancel: restore });
@@ -29631,6 +29801,11 @@ const m = document.getElementById('mineModeBtn');
       if (!isValidSectionParent(child, parent)) { showToast('Допустима только иерархия Initiative → Epic → Story; обычные секции остаются в корне', 'warn', 4500); return; }
       const snap = (typeof captureUndoState === 'function') ? captureUndoState() : null;
       if (parent) sectionParents[child] = parent; else delete sectionParents[child];
+      // Не возвращаем секцию к прежнему родителю при сверке и повторном открытии.
+      if (sectionMeta[child]?._jiraParentKey || sectionMeta[child]?.fromJira) {
+        sectionMeta[child]._jiraParentKey = parent ? savedJiraFolders().sectionKey(parent) : '';
+        storage.set('gantt_section_meta', JSON.stringify(sectionMeta));
+      }
       // Переупорядочиваем план: подсекция (со своим поддеревом, в прежнем относительном порядке)
       // встает сразу после родителя и его прежних подсекций
       const subSet = new Set([child, ..._secDescendants(child)]);
@@ -30325,10 +30500,9 @@ const m = document.getElementById('mineModeBtn');
       const sections = new Set([sectionName].concat(descendants));
       return (roadmapData || []).filter(t => t && sections.has(t.section) && !t.isMilestone && !t.hidden);
     }
-    function _sectionRagInfo(sectionName) {
+    function _sectionRagInfo(sectionName, tasks = _sectionVisibleTasks(sectionName)) {
       const todayYmd = toYmdLocal(CURRENT_DATE || new Date());
       // Счётчики и деньги используют одно видимое поддерево без вех.
-      const tasks = _sectionVisibleTasks(sectionName);
       const total = tasks.length;
       const done = tasks.filter(t => isFinalStatus(t.status)).length;
       const pct = total ? Math.round(done / total * 100) : 0;
@@ -30360,8 +30534,8 @@ const m = document.getElementById('mineModeBtn');
       return { rag, done, total, pct, overdue, blocked, planLate, planEnd, nearMs, owner };
     }
     // RAG-точка для шапки секции (S4): маленький кружок цвета здоровья с подсказкой. Пустую секцию не помечаем.
-    function _sectionRagDotHtml(sectionName) {
-      const info = _sectionRagInfo(sectionName);
+    function _sectionRagDotHtml(sectionName, tasks) {
+      const info = _sectionRagInfo(sectionName, tasks);
       if (!info.rag) return '';
       const meta = _RAG_META[info.rag] || _RAG_META.g;
       const parts = ['Здоровье секции: ' + meta.name, 'готово ' + info.pct + '% (' + info.done + ' из ' + info.total + ')'];
@@ -33261,7 +33435,12 @@ const m = document.getElementById('mineModeBtn');
     }
     // Живой Гант: активная работа продолжается до сегодня. План и отчеты не меняем.
     function _ganttVisualEnd(task, end) {
-      if (!task || task.isMilestone || !isActiveStatus(task.status) || !CURRENT_DATE) return end;
+      if (!task || task.isMilestone) return end;
+      if (isFinalStatus(task.status)) {
+        const completed = parseJiraDate(task.statusDates?.completed || '');
+        return completed && completed > end ? completed : end;
+      }
+      if (!isActiveStatus(task.status) || !CURRENT_DATE) return end;
       const today = toYmdLocal(CURRENT_DATE);
       return end && end > today ? end : today;
     }
@@ -33274,13 +33453,65 @@ const m = document.getElementById('mineModeBtn');
         .sort((a,b) => a.at.localeCompare(b.at) || a.index-b.index);
       const started = events.findIndex(({event}) => isActiveStatus(event.from) || isActiveStatus(event.to)
         || isFinalStatus(event.to) || (!['planned','on_hold'].includes(getStatusGroup(event.to))));
-      if (started < 0) {
-        const start = parseJiraDate(task.start || '');
-        return start && isActiveStatus(task.status) ? {start,end:_ganttVisualEnd(task,start)} : null;
-      }
-      return {start:events[started].at,end:_ganttVisualEnd(task,events[events.length-1].at)};
+      const actualStart = parseJiraDate(task.statusDates?.started || '');
+      const actualEnd = isFinalStatus(task.status) && parseJiraDate(task.statusDates?.completed || '');
+      const firstEvent = started < 0 ? '' : events[started].at;
+      const start = [actualStart, firstEvent].filter(Boolean).sort()[0] || actualEnd
+        || (isActiveStatus(task.status) && parseJiraDate(task.start || ''));
+      if (!start) return null;
+      const lastEvent = events[events.length-1]?.at;
+      // _ganttVisualEnd учитывает дату завершения даже без перехода в журнале.
+      return {start,end:_ganttVisualEnd(task,lastEvent > start ? lastEvent : start)};
     }
-    function _renderGanttHistoryBar(row, task, range) {
+    function _statusChangeText(event) {
+      const day = parseJiraDate(event.at || '');
+      const time = event.time || String(event.at || '').match(/[T ](\d{2}:\d{2}(?::\d{2})?)/)?.[1];
+      return (day ? formatDateString(day) : 'Без даты') + (time ? ' ' + time : '') + ': '
+        + (event.from ? statusNameById(event.from) + ' → ' : '') + statusNameById(event.to)
+        + (event.by ? ', ' + event.by : '');
+    }
+    // У цветных сегментов и маркеров тот же источник, что у обычных полос.
+    function _ganttStatusColor(task) {
+      const token = RoadmapModules.statusBackgroundClass({barTheme:_barColorByStatus(task)});
+      const name = token.match(/^bg-([a-z]+-\d+)(?:\/\d+)?$/)?.[1];
+      const hex = token.match(/^bg-\[(#[a-f\d]{6})\]$/i)?.[1];
+      return name ? 'var(--color-' + name + ',var(--color-slate-500))' : hex || 'var(--color-slate-500)';
+    }
+    function _paintGanttStatusBar(bar, task, end) {
+      if (!barColorByStatus) return;
+      bar.style.backgroundColor = _ganttStatusColor(task);
+      const gradient = _statusTimelineGradient(task, end, _ganttStatusColor);
+      if (gradient) bar.style.backgroundImage = gradient;
+    }
+    function _ganttStatusEvents(task) {
+      if (!Array.isArray(task.statusLog)) return [];
+      return task.statusLog.map((event, i) => {
+        const at = event && parseJiraDate(event.at || '');
+        return {event, d:at ? dateToDays(at) : NaN, from:event?.from, to:event?.to, i};
+      }).filter(e => Number.isFinite(e.d) && e.to).sort((a,b) => a.d - b.d || a.i - b.i);
+    }
+    function _renderGanttStatusChanges(row, task) {
+      const groups = [];
+      for (const change of _ganttStatusEvents(task)) {
+        const left = Math.max(0, (change.d + .5) * DAY_WIDTH - 7);
+        const group = groups[groups.length - 1];
+        if (group && left - group.left < 26) group.changes.push(change);
+        else groups.push({left, changes:[change]});
+      }
+      for (const {left, changes} of groups) {
+        const marker = document.createElement('span');
+        const color = _ganttStatusColor({status: changes[changes.length-1].to});
+        marker.className = 'status-dot no-image-export absolute z-20 rounded-full border-2 shadow-sm cursor-help';
+        marker.style.left = left + 'px';
+        marker.style.setProperty('--gantt-event-color',color);
+        if (changes.length > 1) marker.textContent = String(changes.length);
+        marker.title = changes.map(change => _statusChangeText(change.event)).join('\n');
+        marker.setAttribute('role','img');
+        marker.setAttribute('aria-label',marker.title);
+        row.appendChild(marker);
+      }
+    }
+    function _renderGanttHistoryBar(row, task, range, theme) {
       const wrap = document.createElement('div');
       wrap.className = 'absolute h-7 z-10';
       wrap.dataset.taskId = task.id;
@@ -33288,7 +33519,7 @@ const m = document.getElementById('mineModeBtn');
       wrap.style.width = Math.max(6,inclusiveDurationDays(range.start,range.end) * DAY_WIDTH) + 'px';
       const bar = document.createElement('button');
       bar.type = 'button';
-      bar.className = 'gantt-history-bar h-7 rounded-md text-[10px] font-medium text-white px-2 shadow-2xs';
+      bar.className = 'gantt-history-bar h-7 rounded-md text-[10px] font-medium px-2 shadow-2xs ' + theme;
       bar.dataset.ganttBar = 'true';
       bar.dataset.dateSource = 'status-history';
       const status = _presStatusName(task);
@@ -33297,7 +33528,7 @@ const m = document.getElementById('mineModeBtn');
         + '. Статус: ' + status + '. Плановые даты не заданы полностью. Открыть карточку.';
       bar.title = (task.name || 'Задача') + '. ' + description;
       bar.setAttribute('aria-label',bar.title);
-      bar.style.background = _statusTimelineGradient(Object.assign({},task,{start:range.start}),range.end) || _presHex(task);
+      _paintGanttStatusBar(bar,{...task,start:range.start},range.end);
       const label = document.createElement('span');
       label.className = 'truncate'; label.textContent = task.name || 'Задача';
       bar.appendChild(label);
@@ -33306,30 +33537,32 @@ const m = document.getElementById('mineModeBtn');
       bar.appendChild(badge);
       bar.addEventListener('click',() => openModal(task));
       wrap.appendChild(bar); row.appendChild(wrap);
+      _renderGanttStatusChanges(row,task);
     }
     // Цветные участки одной «колбаски» соответствуют периодам между сменами статусов.
     // Переход начинает действовать с указанного календарного дня.
-    function _statusTimelineGradient(task, visualEnd) {
+    function _statusTimelineGradient(task, visualEnd, color = _presHex) {
       if (!task || !task.start || !visualEnd || !Array.isArray(task.statusLog) || !task.statusLog.length) return '';
       var startD = dateToDays(task.start), endD = dateToDays(visualEnd);
       if (!isFinite(startD) || !isFinite(endD) || endD < startD) return '';
-      var events = task.statusLog.map(function (e, i) {
-        var at = e && parseJiraDate(e.at || '');
-        return { at: at, d: at ? dateToDays(at) : NaN, from: (e && e.from) || '', to: (e && e.to) || '', i: i };
-      }).filter(function (e) { return isFinite(e.d); }).sort(function (a, b) { return a.d - b.d || a.i - b.i; });
+      var events = _ganttStatusEvents(task);
       if (!events.length) return '';
+      // Без даты смены Jira нельзя приписать текущему статусу день последнего известного перехода.
+      if (color === _ganttStatusColor && events[events.length-1].to !== task.status) return '';
       var status = events[0].from || task.status || 'planned';
       events.forEach(function (e) { if (e.d <= startD && e.to) status = e.to; });
       var total = endD - startD + 1, stops = [], lastPct = 0;
-      events.forEach(function (e) {
+      events.forEach(function (e, index) {
+        // День окрашиваем по последнему переходу, полный список сохраняем в маркере.
+        if (events[index+1]?.d === e.d) return;
         if (e.d <= startD || e.d > endD || !e.to || e.to === status) return;
         var pct = Math.max(0, Math.min(100, (e.d - startD) / total * 100));
-        var oldColor = _presHex({ status: status }), newColor = _presHex({ status: e.to });
+        var oldColor = color({ status: status }), newColor = color({ status: e.to });
         stops.push(oldColor + ' ' + lastPct.toFixed(3) + '%', oldColor + ' ' + pct.toFixed(3) + '%');
         stops.push(newColor + ' ' + pct.toFixed(3) + '%');
         status = e.to; lastPct = pct;
       });
-      var finalColor = _presHex({ status: status || task.status });
+      var finalColor = color({ status: status || task.status });
       stops.push(finalColor + ' ' + lastPct.toFixed(3) + '%', finalColor + ' 100%');
       return 'linear-gradient(to right, ' + stops.join(', ') + ')';
     }
@@ -34406,6 +34639,7 @@ const m = document.getElementById('mineModeBtn');
       _forecastReasonFilter = '';
       persistFilters();
       if (typeof updateFilterToolsSummary === 'function') updateFilterToolsSummary();
+      if (typeof renderStatusOverview === 'function') renderStatusOverview();
       if (typeof setAppView === 'function') setAppView('forecast');
       else if (typeof renderRoadmap === 'function') renderRoadmap(true);
     }
@@ -34663,6 +34897,7 @@ const m = document.getElementById('mineModeBtn');
       }
     }
     function setAppView(v) {
+      const previousView = appView;
       var navOrigin = typeof document !== 'undefined' ? document.activeElement : null;
       var navArea = navOrigin && navOrigin.getAttribute ? navOrigin.getAttribute('data-product-area') : null;
       var navView = navOrigin && navOrigin.getAttribute ? navOrigin.getAttribute('data-product-view') : null;
@@ -34675,7 +34910,10 @@ const m = document.getElementById('mineModeBtn');
         setWorkspaceMode('planning', { skipView: true, skipRender: true, silent: true });
         showToast('Открыт полный план', 'info', 1800);
       }
+      if (previousView === 'list' && next !== 'list' && typeof selectMode !== 'undefined' && selectMode) toggleSelectMode();
       appView = next; kanbanMode = (appView === 'kanban'); applyAppView();
+      // Other views skip the hidden task rows. Rebuild them once, after layout is visible.
+      if (next === 'list' && previousView !== 'list') renderRoadmap(true);
       if (navArea || navView) {
         var navTarget = document.querySelector(navView ? '#productContextNav [data-product-view="' + navView + '"]' : navHost + ' [data-product-area="' + navArea + '"]');
         if (navTarget) navTarget.focus({preventScroll:true});
@@ -35887,7 +36125,7 @@ const m = document.getElementById('mineModeBtn');
         if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
       });
     }
-    function _handleMainGanttBarKey(event, task) {
+    function _handleMainGanttBarKey(event, task, range = task) {
       if (!event || !task) return;
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault(); event.stopPropagation();
@@ -35898,7 +36136,7 @@ const m = document.getElementById('mineModeBtn');
       event.preventDefault(); event.stopPropagation();
       if (typeof READ_ONLY_MODE !== 'undefined' && READ_ONLY_MODE) return;
       if (requireUnlocked() === false) return;
-      var startDays = dateToDays(task.start), endDays = dateToDays(task.end || task.start);
+      var startDays = dateToDays(range.start), endDays = dateToDays(range.end || range.start);
       if (!Number.isFinite(startDays) || !Number.isFinite(endDays)) return;
       endDays = Math.max(startDays, endDays);
       var step = (event.ctrlKey || event.metaKey) ? 7 : 1;
@@ -35910,7 +36148,7 @@ const m = document.getElementById('mineModeBtn');
         if (typeof _announceTimelineChange === 'function') _announceTimelineChange('Минимальная длительность задачи — один день');
         return;
       }
-      var oldStart = task.start, oldEnd = task.end || task.start;
+      var oldStart = task.start, oldEnd = task.end;
       var undoSnapshot = typeof captureUndoState === 'function' ? captureUndoState() : null;
       task.start = daysToDate(nextStart);
       task.end = daysToDate(nextEnd);
@@ -35923,15 +36161,17 @@ const m = document.getElementById('mineModeBtn');
       if (typeof _announceTimelineChange === 'function') _announceTimelineChange(message);
       _focusMainGanttBar(task.id);
     }
-    function _startMainGanttBarDrag(event, task, bar, barWrap, resizer, baselineWidth) {
+    function _startMainGanttBarDrag(event, task, bar, barWrap, resizer, baselineWidth, range = task) {
       if (!event || !task || !bar || !barWrap) return;
-      if (typeof _isCoarsePointerEvent === 'function' && _isCoarsePointerEvent(event)) { if (bar.dataset) { bar.dataset.ganttCoarseTap = '1'; setTimeout(function () { try { delete bar.dataset.ganttCoarseTap; } catch (e) {} }, 1200); } return; }
+      const isResize = event.target === resizer || !!resizer?.contains?.(event.target);
+      if (event.isPrimary === false) return;
+      if (!isResize && typeof _isCoarsePointerEvent === 'function' && _isCoarsePointerEvent(event)) { if (bar.dataset) { bar.dataset.ganttCoarseTap = '1'; setTimeout(function () { try { delete bar.dataset.ganttCoarseTap; } catch (e) {} }, 1200); } return; }
       if (typeof READ_ONLY_MODE !== 'undefined' && READ_ONLY_MODE) return;
       if (requireUnlocked() === false) return;
       if (Number.isFinite(event.button) && event.button !== 0) return;
 
-      const initStartDays = dateToDays(task.start);
-      const initEndDaysRaw = dateToDays(task.end || task.start);
+      const initStartDays = dateToDays(range.start);
+      const initEndDaysRaw = dateToDays(range.end || range.start);
       if (!Number.isFinite(initStartDays) || !Number.isFinite(initEndDaysRaw)) return;
       event.preventDefault?.();
       event.stopPropagation?.();
@@ -35940,7 +36180,6 @@ const m = document.getElementById('mineModeBtn');
       const durationDays = initEndDays - initStartDays;
       const initMouseX = Number(event.clientX) || 0;
       const pointerId = event.pointerId;
-      const isResize = event.target === resizer;
       const undoSnapshot = typeof captureUndoState === 'function' ? captureUndoState() : null;
       const linkHandle = typeof barWrap.querySelector === 'function' ? barWrap.querySelector('.link-handle') : null;
       const initialStyles = {
@@ -35976,6 +36215,7 @@ const m = document.getElementById('mineModeBtn');
       try { bar.setPointerCapture?.(pointerId); } catch (e) {}
 
       function restorePreview() {
+        if (bar.dataset) delete bar.dataset.resizePreview;
         barWrap.style.transform = initialStyles.wrapTransform;
         barWrap.style.width = initialStyles.wrapWidth;
         barWrap.style.zIndex = initialStyles.wrapZIndex;
@@ -35999,10 +36239,18 @@ const m = document.getElementById('mineModeBtn');
         if (isResize) {
           previewStartDays = initStartDays;
           previewEndDays = Math.max(initStartDays, initEndDays + deltaDays);
+          if (previewEndDays === initEndDays) {
+            moved = false;
+            restorePreview();
+            dragTip.style.display = 'none';
+            return;
+          }
+          dragTip.style.display = 'block';
+          if (bar.dataset) bar.dataset.resizePreview = 'true';
           const previewWidth = Math.max(DAY_WIDTH, (previewEndDays - previewStartDays + 1) * DAY_WIDTH);
           bar.style.width = previewWidth + 'px';
           barWrap.style.width = Math.max(Number(baselineWidth) || 0, previewWidth) + 'px';
-          if (linkHandle?.style) linkHandle.style.left = (previewWidth + 3) + 'px';
+          if (linkHandle?.style) linkHandle.style.left = 'calc(' + previewWidth + 'px + var(--rm-link-gap))';
         } else {
           previewStartDays = initStartDays + deltaDays;
           previewEndDays = previewStartDays + durationDays;
@@ -36027,8 +36275,8 @@ const m = document.getElementById('mineModeBtn');
         restorePreview();
         if (!moved) return;
 
-        const previousStart = daysToDate(initStartDays);
-        const previousEnd = daysToDate(initEndDays);
+        const previousStart = task.start;
+        const previousEnd = task.end;
         task.start = daysToDate(previewStartDays);
         task.end = daysToDate(previewEndDays);
         if (typeof _logDateChange === 'function') _logDateChange(task, previousStart, previousEnd, isResize);
@@ -36239,27 +36487,40 @@ const m = document.getElementById('mineModeBtn');
     function layoutGanttAnnotations(root, includeAll = false) {
       if (!root || !root.isConnected || !root.getBoundingClientRect().width) return;
       // Read all sizes first, then write; no per-row layout/read/write loop.
+      const allRows = includeAll || document.body.classList.contains('image-export-mode');
+      const viewport = allRows ? root : root.closest?.('.timeline-scroll');
+      const bounds = viewport?.getBoundingClientRect();
       const markerGroups = ['top', 'bottom'].map(edge => {
         const nodes = Array.from(root.querySelectorAll('[data-timeline-marker-edge="' + edge + '"]'));
         const items = nodes.map(node => {
           const r = node.getBoundingClientRect();
-          return { left:r.left, right:r.right, height:r.height, minOffset:Number(node.dataset.markerMin) };
+          // Only the caption moves; leave the date and draggable line in place.
+          const left = r.left - (parseFloat(node.style.translate) || 0);
+          const anchor = node.parentElement.getBoundingClientRect().left;
+          const visible = bounds && anchor >= bounds.left && anchor <= bounds.right;
+          const shift = visible ? Math.max(bounds.left + 4, Math.min(left, bounds.right - r.width - 4)) - left : 0;
+          return { left:left + shift, right:left + shift + r.width, shift, height:r.height, minOffset:Number(node.dataset.markerMin) };
         });
-        return { edge, nodes, offsets:computeGanttMarkerOffsets(items) };
+        return { edge, nodes, items, offsets:computeGanttMarkerOffsets(items) };
       });
       const timelineWidth = root.clientWidth;
-      const allRows = includeAll || document.body.classList.contains('image-export-mode');
       const titles = Array.from(root.querySelectorAll('[data-gantt-title]')).map(text => {
         const bar = text.parentElement, wrap = bar.parentElement;
         // Do not force layout of content-visibility:auto children far off screen.
         // The row's outer box is available without laying out its contents.
         const rowRect = wrap.parentElement.getBoundingClientRect();
         if (!allRows && (rowRect.bottom < 0 || rowRect.top > window.innerHeight)) return null;
-        const start = Math.max(bar.offsetWidth, wrap.offsetWidth) + 8;
+        // Keep the outside title clear of the connector, including its 44px touch target.
+        const handle = wrap.querySelector('.link-handle');
+        const handleEnd = handle?.offsetWidth ? handle.offsetLeft + handle.offsetWidth : 0;
+        const start = Math.max(bar.offsetWidth, wrap.offsetWidth, handleEnd) + 8;
         const room = Math.max(0, timelineWidth - wrap.offsetLeft - start - 8);
         return { text, wrap, start, room, outside:text.scrollWidth > text.clientWidth + 1 && room >= 80 };
       }).filter(Boolean);
-      markerGroups.forEach(group => group.nodes.forEach((node, i) => { node.style[group.edge] = group.offsets[i] + 'px'; }));
+      markerGroups.forEach(group => group.nodes.forEach((node, i) => {
+        node.style[group.edge] = group.offsets[i] + 'px';
+        node.style.translate = group.items[i].shift ? group.items[i].shift + 'px' : '';
+      }));
       titles.forEach(item => {
         let label = item.wrap.querySelector('.gantt-outside-title');
         item.text.style.visibility = item.outside ? 'hidden' : '';
@@ -36415,16 +36676,25 @@ const m = document.getElementById('mineModeBtn');
       }
       const listContainer = document.getElementById('tasks-list-container');
       const barsContainer = document.getElementById('bars-container');
+      const visibleTasks = roadmapData.filter(taskPassesFilters);
+      // Задача может выйти из среза после правки статуса, исполнителя или срока,
+      // хотя сами фильтры не менялись. Не оставляем её в следующей операции.
+      if (selectedTaskIds.size) {
+        const available = new Set(visibleTasks.filter(t => !t.hidden).map(t => t.id));
+        for (const id of selectedTaskIds) if (!available.has(id)) selectedTaskIds.delete(id);
+        updateBulkBar();
+      }
+      const shownSections = new Set(_allCollapsibleSectionNames(visibleTasks));
       const collapseAll = document.getElementById('collapseAllBtn');
       if (collapseAll) {
-        collapseAll.disabled = !_allCollapsibleSectionNames().length;
+        collapseAll.disabled = !shownSections.size ||
+          (!roadmapData.length && !hiddenSections.length && !planSections.some(s => sectionParents[s]));
         collapseAll.classList.toggle('opacity-50', collapseAll.disabled);
         const label = collapseAll.disabled ? 'Нет секций для сворачивания' : 'Свернуть или развернуть все секции';
         collapseAll.title = label;
         collapseAll.setAttribute('aria-label', label);
       }
       const measureStatusLabel = _createGanttStatusMeasurer(barsContainer);
-      const visibleTasks = roadmapData.filter(taskPassesFilters);
       document.body.classList.toggle('roadmap-empty', visibleTasks.length === 0);
       syncTaskListCaption(document.getElementById('sprintBandSpacer')?.style.display === 'block');
       const _indexApi = globalThis.RoadmapModules;
@@ -36460,16 +36730,21 @@ const m = document.getElementById('mineModeBtn');
         barsContainer._depBound = true;
       }
       if (visibleTasks.length === 0) {
-        renderRoadmapEmptyState(listContainer, barsContainer);
-        if (!skipSave) {
-          persistPlan({ undo: false });
-          scheduleAutoSaveFile();
+        // У пустого проекта уже может быть структура: оставляем её доступной
+        // для добавления, перемещения и переименования секций.
+        if (roadmapData.length || !planSections.length || anyTaskFilterActive()) {
+          renderRoadmapEmptyState(listContainer, barsContainer);
+          if (!skipSave) {
+            persistPlan({ undo: false });
+            scheduleAutoSaveFile();
+          }
+          return;
         }
-        return;
       }
       // Ближайшая будущая отсечка , для индикатора риска дедлайна
       const _nextCutoff = (customCutoffs || []).filter(c => c && c.date && !c.done && parseLocalDate(c.date) >= CURRENT_DATE).sort((a, b) => parseLocalDate(a.date) - parseLocalDate(b.date))[0] || null;
 
+      if (visibleTasks.length) {
       // Фоновая сетка выходных
       for (let d = 0; d < TOTAL_TIMELINE_DAYS; d++) {
         const checkDate = new Date(START_TIMELINE_DATE); checkDate.setDate(checkDate.getDate() + d);
@@ -36575,6 +36850,7 @@ const m = document.getElementById('mineModeBtn');
         cLine.appendChild(badgeBot);
         barsContainer.appendChild(cLine);
       });
+      }
 
       // Рендер секций плана + раздел «Скрытые» внизу
       // Скрывая секцию, прячем и ее вложенные подсекции (иначе родителя спрятали, а содержимое , фазы/истории , осталось видимым).
@@ -36594,7 +36870,8 @@ const m = document.getElementById('mineModeBtn');
       // Зона «На холде» убрана: on_hold , обычный статус (виден в фильтре), задачи остаются в своих секциях.
       // Под активным фильтром в «Скрытые» показываем только скрытые секции, где есть подходящие задачи (иначе зря висит «Пустая секция»).
       const _filterOnHid = anyTaskFilterActive();
-      const hidSecsShown = _filterOnHid ? hidSecs.filter(s => _tasksForSection(s).length > 0) : hidSecs;
+      const hidSecsShown = _filterOnHid ? hidSecs.filter(s => _tasksForSection(s).length > 0 ||
+        _secDescendants(s).some(child => _tasksForSection(child).length > 0)) : hidSecs;
       if (hidSecsShown.length || hiddenTaskList.length) {
         renderDescriptors.push({ divider: true, count: hidSecsShown.length + hiddenTaskList.length, collapsed: hiddenZoneCollapsed });
         // Содержимое раздела рендерим только когда группа раскрыта
@@ -36634,10 +36911,10 @@ const m = document.getElementById('mineModeBtn');
         const subtreeTasks = _subSecs.length ? _tasksForSections(_subSecs) : [];
         // Роллап вверх ВСЕГДА: число задач, %, оценку и границы родителя (эпика) считаем по ВСЕМУ поддереву вложенных
         // секций (стори, задачи и т.д.), а не только при свертке , иначе развернутый эпик показывает только прямые задачи.
-        const _allDesc = (!isHiddenZone) ? _secDescendants(sectionName).filter(s => s !== sectionName) : [];
+        const _allDesc = (!isHiddenZone) ? _secDescendants(sectionName).filter(s => s !== sectionName && !_effHidden.has(s)) : [];
         const _rollupTasks = _allDesc.length ? _tasksForSections(_allDesc) : [];
         const _aggTasks = _rollupTasks.length ? sectionTasks.concat(_rollupTasks) : sectionTasks;
-        const _directChildSections = (!isHiddenZone && childrenOf[sectionName]) ? childrenOf[sectionName].filter(s => planSections.includes(s)) : [];
+        const _directChildSections = (!isHiddenZone && childrenOf[sectionName]) ? childrenOf[sectionName].filter(s => shownSections.has(s)) : [];
         const isTrulyEmpty = _indexApi.listFor(_allIndex.bySection, sectionName).length === 0;
         // Под фильтром прячем нормальную секцию без подходящих задач (в т.ч. пустую): фильтр не должен показывать «Пустая секция».
         if (!isHiddenZone && sectionTasks.length === 0 && _rollupTasks.length === 0 && (!isTrulyEmpty || anyTaskFilterActive())) return;
@@ -36737,7 +37014,7 @@ const m = document.getElementById('mineModeBtn');
         // S4: RAG-кружок здоровья секции рядом с названием (виден и в режиме Обзор, где задачи скрыты).
         // Только для обычных секций , в зонах «Скрытые/Архив/На холде» он лишний шум.
         let sectionRagDotHtml = '';
-        try { if (zoneKind === 'normal') sectionRagDotHtml = _sectionRagDotHtml(sectionName); } catch (e) {}
+        try { if (zoneKind === 'normal') sectionRagDotHtml = _sectionRagDotHtml(sectionName, _aggTasks.filter(t => !t.isMilestone)); } catch (e) {}
         // Круговой % готовности , доля завершенных дочерних задач (без вех), для ВСЕХ секций
         let progressHtml = '';
         {
@@ -36793,12 +37070,12 @@ const m = document.getElementById('mineModeBtn');
 
         // Чекбокс «выбрать всю секцию» , виден только в режиме массового выбора (п.2)
         let sectionBulkCb = '';
-        if (zoneKind === 'normal' || zoneKind === 'hiddenSection') {
-          const _secIds = sectionTasks.map(t => t.id);
+        if (_aggTasks.length && (zoneKind === 'normal' || zoneKind === 'hiddenSection')) {
+          const _secIds = _aggTasks.map(t => t.id);
           const _secSel = _secIds.filter(id => selectedTaskIds.has(id)).length;
           const _all = _secIds.length > 0 && _secSel === _secIds.length;
           const _some = _secSel > 0 && !_all;
-          sectionBulkCb = `<span class="bulk-cb shrink-0 mr-1 w-5 h-5 rounded-md border-2 flex items-center justify-center cursor-pointer transition-colors ${_all ? 'bg-indigo-600 border-indigo-600' : (_some ? 'bg-indigo-100 border-indigo-400' : 'border-slate-300 bg-white')}" role="checkbox" tabindex="0" aria-checked="${_all ? 'true' : (_some ? 'mixed' : 'false')}" data-secbulk="${sectionNameAttr}" onclick="event.stopPropagation(); toggleSectionSelect('${sectionNameAttr}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();toggleSectionSelect('${sectionNameAttr}')}" title="Выбрать все задачи секции">${_all ? '<svg aria-hidden="true" class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><use href="#rm-icon-c06b0722600b"></use></svg>' : (_some ? '<svg aria-hidden="true" class="w-3 h-3 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><use href="#rm-icon-cf70b18f6b23"></use></svg>' : '')}</span>`;
+          sectionBulkCb = `<span class="bulk-cb shrink-0 mr-1 w-5 h-5 rounded-md border-2 flex items-center justify-center cursor-pointer transition-colors ${_all ? 'bg-indigo-600 border-indigo-600' : (_some ? 'bg-indigo-100 border-indigo-400' : 'border-slate-300 bg-white')}" role="checkbox" tabindex="0" aria-checked="${_all ? 'true' : (_some ? 'mixed' : 'false')}" data-secbulk="${escAttr(sectionName)}" onclick="event.stopPropagation(); toggleSectionSelect(this.dataset.secbulk)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();toggleSectionSelect(this.dataset.secbulk)}" title="Выбрать задачи секции: ${_secIds.length}" aria-label="Выбрать задачи секции: ${_secIds.length}">${_all ? '<svg aria-hidden="true" class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><use href="#rm-icon-c06b0722600b"></use></svg>' : (_some ? '<svg aria-hidden="true" class="w-3 h-3 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><use href="#rm-icon-cf70b18f6b23"></use></svg>' : '')}</span>`;
         }
         headerLeft.innerHTML = `
           ${sectionBulkCb}<div class="section-heading flex items-start gap-2 grow cursor-pointer min-w-0 mr-2" role="button" tabindex="0" aria-expanded="${!isCollapsed}" aria-label="${isCollapsed ? 'Развернуть' : 'Свернуть'} секцию" onclick="toggleSectionCollapse('${sectionNameAttr}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();toggleSectionCollapse('${sectionNameAttr}')}">
@@ -36837,14 +37114,31 @@ const m = document.getElementById('mineModeBtn');
         headerRight.className = `section-timeline-header h-[54px] bg-slate-100/40 relative flex items-center overflow-hidden border-b ${borderColorClass}/50`;
         if (bounds.start) {
           const summaryBar = document.createElement('div');
-          summaryBar.className = `absolute top-1/2 -translate-y-1/2 h-4 bg-${colorName}/15 border ${borderColorClass}/40 rounded-md shadow-xs cursor-pointer hover:bg-${colorName}/25 transition-colors overflow-hidden`;
+          summaryBar.className = 'absolute top-1/2 -translate-y-1/2 h-4 border rounded-md shadow-xs cursor-pointer transition-colors overflow-hidden';
+          summaryBar.style.setProperty('--gantt-section-color', 'var(--color-' + colorName + ',var(--color-slate-400))');
           summaryBar.style.left = `${bounds.left}px`;
           summaryBar.style.width = `${_sectionBarW}px`;
           summaryBar.title = `Секция: ${sectionName}
 ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагрузка ' + (_aggEstDays % 1 === 0 ? _aggEstDays : _aggEstDays.toFixed(1)) + ' дн (бар по самому загруженному ресурсу)' : ''}`;
           summaryBar.setAttribute('data-secbar', sectionName);
+          if (bounds.hasActivity) {
+            // Штриховка — только фактическая часть за пределами плана, без удлинения до ширины подписи.
+            const activity = (left, width) => {
+              if (!(width > 0)) return;
+              const band = document.createElement('span');
+              band.className = 'section-activity';
+              band.style.left = left + 'px'; band.style.width = width + 'px';
+              summaryBar.appendChild(band);
+            };
+            const end = bounds.planEnd ? (dateToDays(bounds.planEnd) + 1) * DAY_WIDTH - bounds.left : 0;
+            if (bounds.planStart) activity(0, dateToDays(bounds.planStart) * DAY_WIDTH - bounds.left);
+            activity(end, bounds.width - end);
+            summaryBar.title += bounds.planStart
+              ? '\nПлан: ' + formatDateString(bounds.planStart) + ' → ' + formatDateString(bounds.planEnd) + '. Учтена активность по статусам.'
+              : '\nПо истории статусов, без плановых дат.';
+          }
           summaryBar.onclick = () => { if (summaryBar._dragged) { summaryBar._dragged = false; return; } toggleSectionCollapse(sectionName); };
-          if (!(typeof READ_ONLY_MODE !== 'undefined' && READ_ONLY_MODE)) {
+          if (bounds.planStart && !(typeof READ_ONLY_MODE !== 'undefined' && READ_ONLY_MODE)) {
             summaryBar.style.cursor = 'grab';
             summaryBar.style.touchAction = 'none';
             summaryBar.title += '\nПеретащите, чтобы сдвинуть всю секцию (длительности сохраняются)';
@@ -36852,11 +37146,9 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
           }
 
           const summaryLabel = document.createElement('div');
-          const sectionEpicTask = sectionTasks.find(t => t.epicName || t.epic || t.epicLink);
-          const sectionEpicName = sectionEpicTask ? (sectionEpicTask.epicName || (sectionEpicTask.epic && !/[A-Z]+-\d+/.test(sectionEpicTask.epic) ? sectionEpicTask.epic : '') || '') : '';
-          const labelText = sectionEpicName || sectionName.replace(/^Epic:\s*/i, '');
           summaryLabel.className = "absolute inset-y-0 left-2 right-2 flex items-center text-[10px] leading-none font-semibold text-slate-700 whitespace-nowrap overflow-hidden text-ellipsis pointer-events-none";
-          summaryLabel.textContent = labelText;
+          summaryLabel.textContent = isCatchAll && projects.length
+            ? projects.slice(0, 2).join(' / ') + (projects.length > 2 ? ' +' + (projects.length - 2) : '') : mainTitle;
 
           const capLeft = document.createElement('div');
           capLeft.className = `absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-2.5 bg-${colorName} rounded-bl-sm`;
@@ -36902,7 +37194,8 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
         // Задачи
         if (!isCollapsed) {
           let _onHoldPrevSection = null;
-          sectionTasks.forEach(task => {
+          sectionTasks.forEach(sourceTask => {
+            const task = _ganttTaskProjection(sourceTask);
             const previous = zoneKind !== 'onHoldTasks' && reusableRows.get(String(task.id));
             if (previous) {
               const odd = !!(_zebraIdx++ % 2);
@@ -36944,10 +37237,10 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
             // Завершенные задачи: добавляем зачеркивание + легкая опаковость, цвет секции сохраняем
             const isCompleted = isFinalStatus(task.status);
             // Просрочка и тип вехи не заменяют фактический статус задачи.
-            const isOverdue = isAttentionActiveTask(task) && task.end && parseLocalDate(task.end) < CURRENT_DATE && !task.isMilestone;
+            const isOverdue = isAttentionActiveTask(sourceTask) && sourceTask.end && parseLocalDate(sourceTask.end) < CURRENT_DATE && !task.isMilestone;
             const blocked = isBlocked(task);
             const tbd = isDateTBD(task);
-            const deadlineRisk = !isCompleted && !task.isMilestone && _nextCutoff && parseLocalDate(task.end) > parseLocalDate(_nextCutoff.date);
+            const deadlineRisk = !isCompleted && !task.isMilestone && _nextCutoff && sourceTask.end && parseLocalDate(sourceTask.end) > parseLocalDate(_nextCutoff.date);
 
             // ИНТЕРАКТИВНОЕ НАИМЕНОВАНИЕ С ИНДИКАТОРАМИ DOR/DOD/ЧЕК-ЛИСТОВ И UI/UX ТУЛТИПОМ
             const rowLeft = document.createElement('div');
@@ -37000,7 +37293,7 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
                       : '<span data-feat="jira" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300" title="Обновлено из Jira: ' + escAttr((task._jiraChange.fields || []).join(', ') || 'изменения') + '">обновлено</span>') : ''}
                     ${!task.isMilestone ? ((typeof _taskMineable === 'function' && _taskMineable(task) && !READ_ONLY_MODE) ? `<button type="button" onclick="event.stopPropagation(); toggleTaskExternal(${task.id})" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium truncate max-w-[120px] cursor-pointer hover:opacity-80 ${jiraTypeBadgeClass(taskTypeLabel(task))}" title="Тип: ${escAttr(taskTypeLabel(task))}. Клик — сменить Моя / Внешняя">${escHtml(taskTypeLabel(task))}</button>` : `<span class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium truncate max-w-[120px] ${jiraTypeBadgeClass(taskTypeLabel(task))}" title="Тип элемента: ${escAttr(taskTypeLabel(task))}">${escHtml(taskTypeLabel(task))}</span>`) : ''}
                     ${!_compactRows && task.jira ? `<a data-feat="jira" href="${escHtml(jiraHref)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 font-mono font-semibold text-slate-500 hover:text-blue-700 transition-colors shrink-0" title="Jira: ${escHtml(task.jira)} (${escAttr(task.issueType || 'задача')})"><svg aria-hidden="true" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="${jiraTypeColor(task.issueType)}"/><text x="12" y="16.5" fill="white" font-size="13" font-weight="bold" font-family="sans-serif" text-anchor="middle">J</text></svg>${escHtml(getTaskKey(task))}</a>` : `<a href="#" onclick="event.preventDefault(); event.stopPropagation(); openTaskById(${task.id})" class="inline-flex items-center font-mono font-semibold text-slate-400 hover:text-indigo-600 transition-colors shrink-0" title="Открыть карточку задачи">${escHtml(getTaskKey(task))}</a>`}
-                    ${(task.isMilestone ? task.start : (task.end || task.start)) ? `<span class="task-date-label font-normal shrink-0 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200/60" title="${task.isMilestone ? 'Дата вехи' : 'Начало → конец'}">${(!task.isMilestone && task.start && task.end && task.start !== task.end) ? `<span data-adv>${escHtml(formatDateString(task.start))} → </span>` : ''}${escHtml(formatDateString(task.isMilestone ? task.start : (task.end || task.start)))}</span>${typeof _daysLeftChip === 'function' ? _daysLeftChip(task) : ''}` : `<span class="text-slate-500 font-normal shrink-0 bg-slate-50 px-1.5 py-0.5 rounded border border-dashed border-slate-300" title="Даты не заданы — задайте в карточке, и задача появится на диаграмме">без дат</span>`}
+                    ${(task.isMilestone ? task.start : (task.end || task.start)) ? `<span class="task-date-label font-normal shrink-0 bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200/60" title="${task !== sourceTask ? 'Расчет по оценке. Плановые даты не изменены' : task.isMilestone ? 'Дата вехи' : 'Начало → конец'}">${task !== sourceTask ? '≈ ' : ''}${(!task.isMilestone && task.start && task.end && task.start !== task.end) ? `<span data-adv>${escHtml(formatDateString(task.start))} → </span>` : ''}${escHtml(formatDateString(task.isMilestone ? task.start : (task.end || task.start)))}</span>${typeof _daysLeftChip === 'function' ? _daysLeftChip(task) : ''}` : `<span class="text-slate-500 font-normal shrink-0 bg-slate-50 px-1.5 py-0.5 rounded border border-dashed border-slate-300" title="Даты не заданы — задайте в карточке, и задача появится на диаграмме">без дат</span>`}
                     <span class="${statusClass} text-[10px] px-1.5 py-0.5 rounded-sm shrink-0${(READ_ONLY_MODE || task.isMilestone) ? '' : ' cursor-pointer hover:opacity-80'}"${(READ_ONLY_MODE || task.isMilestone) ? '' : ` role="button" tabindex="0" aria-label="Статус ${escAttr(statusText)}; переключить на следующий" onclick="event.stopPropagation(); cycleTaskStatus(${task.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();cycleTaskStatus(${task.id})}" title="Клик — следующий статус"`}>${escHtml(statusText)}</span>
                     ${isOverdue ? `<span class="text-[10px] px-1.5 py-0.5 rounded-sm shrink-0 bg-rose-50 text-rose-700" title="Риск срока, не статус задачи">Просрочено</span>${task.updated ? `<span class="text-[10px] text-slate-500 shrink-0" title="Дата последнего обновления">обн. ${escHtml(formatDateString(task.updated) || task.updated)}</span>` : ''}` : ''}
                     ${task.resource ? `<span data-feat="resources" class="font-medium text-slate-500 px-1 text-[10px] truncate max-w-[100px] shrink-0" title="${escAttr(task.resource)}">${escHtml(formatResourceList(task.resource))}</span>` : ''}
@@ -37049,10 +37342,10 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
             const downBtn = rowLeft.querySelector('button[data-act="down"]');
             const moveBtn = rowLeft.querySelector('button[data-act="move"]');
             const hideBtn = rowLeft.querySelector('button[data-act="hide"]');
-            if (upBtn) upBtn.addEventListener('click', (e) => { e.stopPropagation(); moveTask(task, -1); });
-            if (downBtn) downBtn.addEventListener('click', (e) => { e.stopPropagation(); moveTask(task, 1); });
-            if (moveBtn) moveBtn.addEventListener('click', (e) => { e.stopPropagation(); openTaskMovePanel(task, e); });
-            if (hideBtn) hideBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleTaskHidden(task); });
+            if (upBtn) upBtn.addEventListener('click', (e) => { e.stopPropagation(); moveTask(sourceTask, -1); });
+            if (downBtn) downBtn.addEventListener('click', (e) => { e.stopPropagation(); moveTask(sourceTask, 1); });
+            if (moveBtn) moveBtn.addEventListener('click', (e) => { e.stopPropagation(); openTaskMovePanel(sourceTask, e); });
+            if (hideBtn) hideBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleTaskHidden(sourceTask); });
 
             // Правая панель (Гант)
             const rowRight = document.createElement('div');
@@ -37083,26 +37376,12 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
             } else {
               const historyRange = _ganttHistoryRange(task);
               if (historyRange) {
-                _renderGanttHistoryBar(rowRight,task,historyRange);
+                _renderGanttHistoryBar(rowRight,task,historyRange,theme);
                 barsContainer.appendChild(rowRight);
                 return;
               }
               const estimateDays = (typeof _taskEstDays === 'function') ? (_taskEstDays(task) || null) : parseEstimateDays(task.estimate);
 
-              // Если есть оценка, но нет end-даты , достраиваем end от start.
-              // Раньше условие включало actualDays === 1, из-за чего у честной однодневной задачи
-              // (start === end) дата окончания каждый раз затиралась оценкой и сравнение факт/оценка ломалось.
-              if (estimateDays && !task.end && task.start) {
-                const oldEnd = task.end;
-                const span = (typeof _spSpan === 'function') ? _spSpan(task.start, estimateDays, String(task.resource || '').trim()) : {end:daysToDate(dateToDays(task.start) + estimateDays - 1)};
-                if (span) { task.end = span.end; _recordDateChange(task, task.start, oldEnd, 'auto'); }
-              }
-              // Если есть оценка, но нет start-даты , достраиваем start от end (влево от окончания)
-              if (estimateDays && !task.start && task.end) {
-                const oldStart = task.start;
-                task.start = daysToDate(dateToDays(task.end) - estimateDays + 1);
-                _recordDateChange(task, oldStart, task.end, 'auto');
-              }
               // Задача без обеих дат: строка остается в списке (чип «без дат»), бара на диаграмме нет
               if (!task.start || !task.end) {
                 barsContainer.appendChild(rowRight);
@@ -37192,8 +37471,7 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
               bar.style.left = `0px`;
               bar.style.width = `${actualWidth}px`;
               bar.style.minWidth = '6px';
-              const _statusGradient = (typeof _statusTimelineGradient === 'function') ? _statusTimelineGradient(task, _visEndYmd) : '';
-              if (_statusGradient) bar.style.background = _statusGradient;
+              _paintGanttStatusBar(bar, task, _visEndYmd);
               if (_lvNow) {
                 // Обводку не ставим поверх критического пути (у него свой фиолетовый контур), значок-треугольник остается
                 if (!_critPathIds.has(task.id)) { bar.style.outline = '2px dashed #f97316'; bar.style.outlineOffset = '1px'; }
@@ -37219,19 +37497,13 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
                 const _ov = document.createElement('div');
                 _ov.className = 'absolute inset-y-0 right-0 rounded-r-md pointer-events-none';
                 _ov.style.left = `${_plannedW}px`;
+                _ov.dataset.ganttOverrun = 'true';
                 _ov.style.background = 'repeating-linear-gradient(135deg, rgba(255,255,255,0.4) 0 5px, rgba(255,255,255,0) 5px 10px)';
                 _ov.title = isActiveStatus(task.status)
                   ? `Работа продолжается после планового срока (${formatDateString(task.end)}). Плановые даты не изменены.`
                   : `Смена статуса зафиксирована после планового срока (${formatDateString(task.end)})`;
                 bar.appendChild(_ov);
-                // Засечка планового срока: темная риска на месте, где задача должна была закончиться
-                const _tick = document.createElement('div');
-                _tick.className = 'absolute inset-y-0 pointer-events-none';
-                _tick.style.left = `${Math.max(0, _plannedW - 1)}px`;
-                _tick.style.width = '2px';
-                _tick.style.background = 'rgba(15,23,42,0.55)';
-                _tick.title = `Плановый срок: ${formatDateString(task.end)}`;
-                bar.appendChild(_tick);
+                bar.title += '. ' + _ov.title;
               }
 
               // СТАТУС-БЕЙДЖ в конце бара , всегда. Текст для широких, иконка для узких.
@@ -37243,7 +37515,7 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
                 if (isCompleted) icon = _ic('M5 13l4 4L19 7');
                 else if (isHeldStatus(task.status)) icon = _ic('M10 8v8m4-8v8');
                 else icon = '<svg aria-hidden="true" class="w-2 h-2 shrink-0" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7"/></svg>';
-                statusBadge.className = `shrink-0 ${badgeStyle} text-[10px] font-semibold tracking-wide px-1.5 py-0.5 rounded ml-auto pointer-events-none max-w-[58%] inline-flex items-center gap-1`;
+                statusBadge.className = `relative shrink-0 ${badgeStyle} text-[10px] font-semibold tracking-wide px-1.5 py-0.5 rounded ml-auto pointer-events-none max-w-[58%] inline-flex items-center gap-1`;
                 // Текст статуса , только если реально помещается целиком (иначе одна иконка: цвет полоски уже кодирует статус).
                 const labelPx = measureStatusLabel(label, bar, statusBadge);
                 const approxBadgePx = labelPx + (icon ? 26 : 12);
@@ -37287,12 +37559,16 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
               // чтобы один сигнал не означал три разные вещи (блокер/просрочка/отпуск).
               const resizer = document.createElement('div');
               resizer.className = "bar-resizer absolute right-0 top-0 bottom-0 w-2.5 cursor-ew-resize hover:bg-white/30 rounded-r-md transition-colors flex items-center justify-end pr-0.5";
-              resizer.setAttribute('title', 'Потяните за край, чтобы изменить длительность');
+              resizer.title = 'План до ' + formatDateString(task.end) + '. Потяните, чтобы изменить срок';
+              if (_grewPastPlan) {
+                resizer.dataset.planEnd = task.end;
+                resizer.style.right = Math.max(0, actualWidth - inclusiveDurationDays(task.start, task.end) * DAY_WIDTH) + 'px';
+              }
               resizer.innerHTML = '<span class="block w-0.5 h-3 bg-white/45 rounded-full pointer-events-none"></span>';
               bar.appendChild(resizer);
 
-              bar.addEventListener('pointerdown', (e) => _startMainGanttBarDrag(e, task, bar, barWrap, resizer, baselineWidth));
-              bar.addEventListener('keydown', (e) => _handleMainGanttBarKey(e, task));
+              bar.addEventListener('pointerdown', (e) => _startMainGanttBarDrag(e, sourceTask, bar, barWrap, resizer, baselineWidth, task));
+              bar.addEventListener('keydown', (e) => _handleMainGanttBarKey(e, sourceTask, task));
               bar.addEventListener('click', (e) => { if (bar.dataset.ganttCoarseTap === '1') { delete bar.dataset.ganttCoarseTap; e.preventDefault(); e.stopPropagation(); openModal(task); } });
               bar.addEventListener('dblclick', () => openModal(task));
               barWrap.appendChild(bar);
@@ -37300,30 +37576,13 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
               // Ручка-коннектор: тянем к другой задаче, чтобы создать связь
               const linkHandle = document.createElement('div');
               linkHandle.className = 'link-handle no-image-export absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white border border-indigo-500 shadow cursor-crosshair opacity-0 group-hover:opacity-100 transition-colors z-30';
-              linkHandle.style.left = `${actualWidth + 3}px`;
+              linkHandle.style.left = 'calc(' + actualWidth + 'px + var(--rm-link-gap))';
               linkHandle.title = 'Потяните к другой задаче, чтобы связать';
-              linkHandle.addEventListener('pointerdown', (e) => startLinkDrag(task, e, linkHandle));
+              linkHandle.addEventListener('pointerdown', (e) => startLinkDrag(sourceTask, e, linkHandle));
               barWrap.appendChild(linkHandle);
 
               rowRight.appendChild(barWrap);
-              // Точки смены статуса на таймлайне: по statusLog, на дату перехода, цвет по новому статусу.
-              // Помогает понять, когда и на что менялся статус задачи.
-              if (Array.isArray(task.statusLog) && task.statusLog.length && typeof _presHex === 'function' && DAY_WIDTH >= 10) {
-                task.statusLog.forEach(function (ch) {
-                  if (!ch || !ch.at) return;
-                  var _cd = dateToDays(ch.at); if (!isFinite(_cd)) return;
-                  var _dot = document.createElement('div');
-                  _dot.className = 'status-dot no-image-export absolute z-20 rounded-full border-2 border-white shadow-sm cursor-help';
-                  _dot.style.width = '11px'; _dot.style.height = '11px';
-                  _dot.style.left = (_cd * DAY_WIDTH - 5) + 'px';
-                  _dot.style.top = '4px';
-                  _dot.style.background = _presHex({ status: ch.to });
-                  var _fn = (typeof statusNameById === 'function' ? statusNameById(ch.from) : '') || 'нет';
-                  var _tn = (typeof statusNameById === 'function' ? statusNameById(ch.to) : '') || ch.to || '';
-                  _dot.title = formatDateString(ch.at) + (ch.time ? (' ' + ch.time) : '') + ': ' + _fn + ' → ' + _tn + (ch.by ? (', ' + ch.by) : '');
-                  rowRight.appendChild(_dot);
-                });
-              }
+              _renderGanttStatusChanges(rowRight,task);
             }
             barsContainer.appendChild(rowRight);
           });
@@ -37331,6 +37590,12 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
         }
       });
 
+      if (!roadmapData.length) {
+        const emptyList = document.createElement('div'), emptyBars = document.createElement('div');
+        renderRoadmapEmptyState(emptyList, emptyBars);
+        listContainer.append(...emptyList.children);
+        barsContainer.append(...emptyBars.children);
+      }
       // === Линии связей между задачами ===
       refreshCutoffLabelInk(barsContainer);
       if (typeof queueTaskRowHeights === 'function') queueTaskRowHeights();
@@ -37764,8 +38029,9 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
     // Открыть карточку задачи по id , для кликабельного номера задачи в строке (п.7)
     function openTaskById(id) {
       id = parseInt(id);
-      const t = (roadmapData || []).find(x => x.id === id) || (archivedTasks || []).find(x => x.id === id);
-      if (t && typeof openModal === 'function') openModal(t);
+      const t = (roadmapData || []).find(x => x.id === id);
+      if (t) openModal(t);
+      else if ((archivedTasks || []).some(x => x.id === id)) viewArchivedTask(id);
     }
 
 
@@ -37920,7 +38186,7 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       if (!task || !section || task.section === section) return;
       if (!validateTaskTargetSection(section)) return;
       const _planUndo = captureUndoState();
-      task.section = section;
+      setManualTaskSection(task, section);
       if (!planSections.includes(section)) planSections.push(section);
       persistPlan({ undo: true, before: _planUndo });
       storage.set('gantt_sections_list', JSON.stringify(planSections));
@@ -37936,6 +38202,7 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       if (!requireUnlocked()) return;
       const _planUndo = captureUndoState();
       task.hidden = !task.hidden;
+      if (task.hidden && selectedTaskIds.delete(task.id)) updateBulkBar();
       persistPlan({ undo: true, before: _planUndo });
       if (typeof scheduleAutoSaveFile === 'function') scheduleAutoSaveFile();
       renderRoadmap(true);
@@ -37946,7 +38213,14 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       if (!requireUnlocked()) return;
       const i = hiddenSections.indexOf(sectionName);
       if (i >= 0) hiddenSections.splice(i, 1);
-      else hiddenSections.push(sectionName);
+      else {
+        hiddenSections.push(sectionName);
+        if (selectedTaskIds.size) {
+          const branch = new Set([sectionName, ..._secDescendants(sectionName)]);
+          for (const task of roadmapData) if (branch.has(task.section)) selectedTaskIds.delete(task.id);
+          updateBulkBar();
+        }
+      }
       storage.set('gantt_hidden_sections', JSON.stringify(hiddenSections));
       if (typeof scheduleAutoSaveFile === 'function') scheduleAutoSaveFile();
       renderRoadmap(true);
@@ -38097,9 +38371,10 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       if (firstAction) firstAction.focus({preventScroll:true});
     }
     function appendHiddenDivider(listContainer, barsContainer, count, collapsed) {
-      // Гибкий спейсер , толкает раздел «Скрытые» к нижней части списка, если задач выше мало
-      const ls = document.createElement('div'); ls.className = 'grow no-image-export'; listContainer.appendChild(ls);
-      const rs = document.createElement('div'); rs.className = 'grow no-image-export'; barsContainer.appendChild(rs);
+      // Когда фильтр оставил только скрытые ветви, ссылка возврата нужна над сгибом.
+      const spacerClass = listContainer.children.length ? 'grow no-image-export' : 'hidden no-image-export';
+      const ls = document.createElement('div'); ls.className = spacerClass; listContainer.appendChild(ls);
+      const rs = document.createElement('div'); rs.className = spacerClass; barsContainer.appendChild(rs);
 
       const l = document.createElement('div');
       l.className = 'no-image-export hidden-zone-divider h-9 px-3 flex items-center justify-between gap-2 bg-slate-100 border-y border-slate-200 select-none cursor-pointer hover:bg-slate-200/70 transition-colors';
@@ -38990,6 +39265,12 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
     }
 
     let _taskDirty = false;
+    let _taskEditOrigin = null;
+    function _taskEditStamp(task) {
+      // History tab edits are committed independently and merged into this same task.
+      const {comments, workLog, ...fields} = task || {};
+      return JSON.stringify([projectStorageId, _projectTransitionToken, task ? fields : null]);
+    }
     function validateTaskForm(showError) {
       const input=document.getElementById('taskName'), error=document.getElementById('taskNameError'), save=document.getElementById('taskSaveBtn');
       if(!input)return true; const ok=String(input.value||'').trim().length>0;
@@ -39014,6 +39295,12 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       showToast(message, 'warn', 4000);
     }
     function openModal(task = null) {
+      if (task && !archivedTasks.includes(task)) {
+        task = roadmapData.find(item => item.id === task.id);
+        if (!task) { showToast('Задача больше не найдена.', 'warn'); return; }
+      }
+      _taskDirty = false;
+      _taskEditOrigin = _taskEditStamp(task);
       window._archivedEditId = null; // обычное открытие сбрасывает пометку архивной задачи
       document.getElementById('taskArchiveContext').classList.add('hidden');
       document.getElementById('taskArchiveRestoreBtn').classList.add('hidden');
@@ -39320,6 +39607,11 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
         showToast('Задача больше не найдена. Правки не сохранены; новую задачу можно создать отдельно.', 'warn', 6000);
         return false;
       }
+      const currentTask = editingId ? editingTasks.find(t => String(t.id) === editingId) : null;
+      if (_taskEditOrigin !== _taskEditStamp(currentTask)) {
+        showToast('План или задача изменились. Скопируйте свои правки и откройте карточку заново.', 'warn', 8000);
+        return false;
+      }
       const _taskUndoSnap = (typeof captureUndoState === 'function') ? captureUndoState() : null; // снимок ДО правки , для Ctrl+Z
       { const _nm = (document.getElementById('taskName').value || '').trim();
         if (!_nm) { validateTaskForm(true); showToast('Введите название задачи', 'warn', 3500); const _f = document.getElementById('taskName'); if (_f) _f.focus(); return false; } }
@@ -39387,13 +39679,13 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
        if (_today) { if (!id) taskObj.created = _today; taskObj.updated = _today; } }
 
       const estimateDays = parseEstimateDays(taskObj.estimate);
-      const estimatedEnd = !!(estimateDays && taskObj.start && !taskObj.end);
-      if (estimateDays && taskObj.start) {
-        // Оценка заполняет окончание только если оно пустое; явно заданную дату (в т.ч. однодневную start==end) не трогаем.
-        if (!taskObj.end) {
-          taskObj.end = daysToDate(dateToDays(taskObj.start) + estimateDays - 1);
-        }
-      }
+      // Редактирование названия или статуса не превращает расчётную дату в плановую.
+      const scheduleChanged = !currentTask || (currentTask.start || '') !== taskObj.start
+        || String(currentTask.estimate ?? '').trim() !== taskObj.estimate;
+      const span = scheduleChanged && estimateDays && taskObj.start && !taskObj.end
+        ? _spSpan(taskObj.start, estimateDays, taskObj.resource.trim()) : null;
+      const estimatedEnd = !!span?.end;
+      if (estimatedEnd) taskObj.end = span.end;
 
       const archivedEdit = (window._archivedEditId != null && taskObj.id === window._archivedEditId);
       if (archivedEdit) {
@@ -39422,6 +39714,7 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
           // Сохраняем поля, которых нет в форме (метрики, влияние, спринт, created и пр. из Jira),
           // накладывая значения формы поверх прежней задачи , иначе правка теряла метаданные.
           roadmapData[idx] = Object.assign({}, prev, taskObj);
+          setManualTaskSection(roadmapData[idx], taskObj.section, prev.section);
         } else roadmapData.push(taskObj);
       } else { recordStatusDates(taskObj,'',taskObj.status,taskObj.created); roadmapData.push(taskObj); }
 
@@ -39457,6 +39750,8 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
     }
 
     function closeModal() {
+      _taskEditOrigin = null;
+      _taskDirty = false;
       document.getElementById('taskModal').classList.add('hidden');
       if (typeof _taskAnchorPending !== 'undefined' && _taskAnchorPending) setTimeout(_openPendingTaskAnchor, 0);
     }
@@ -40803,10 +41098,13 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
     function getEpicLinkKey(issue) { const v = firstNonEmpty(issue, EPIC_LINK_COLS); return jiraKeyOf(v) || (window.tempKeyById && window.tempKeyById[String(v).trim()]) || ''; }
     function getEpicNameField(issue) { return firstNonEmpty(issue, EPIC_NAME_COLS); }
     function getParentKey(issue) {
+      let missingDirectId = false;
       for (const col of PARENT_COLS) {
         const value = String(issue[col] ?? '').trim();
+        if (missingDirectId && col.includes('Parent Link')) break;
         const key = jiraKeyOf(value) || (/^\d+$/.test(value) && window.tempKeyById?.[value]);
         if (key) return key;
+        if (/^\d+$/.test(value)) missingDirectId = true;
       }
       return '';
     }
@@ -40842,10 +41140,12 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       const issueType = firstNonEmpty(issue, ['Тип задачи', 'Тип запроса', 'Тип проблемы', 'Issue Type', 'Issue type']) || '';
       const selfRank = jiraHierarchyRankFromType(issueType);
       const selfKey = jiraKeyOf(firstNonEmpty(issue, ['Ключ проблемы', 'Issue key', 'Key']));
-      if (window.tempHierarchyConflicts?.has(selfKey)) return {initiativeKey:'', epicKey:'', storyKey:'', directParent:'', conflict:true};
+      const explicitParent = getParentKey(issue);
+      // В частичной выгрузке может не быть строки с нужным Issue id. Это не пустое поле Parent.
+      const unresolvedId = !explicitParent && PARENT_COLS.some(col => /^\d+$/.test(String(issue[col] ?? '').trim()));
+      if (unresolvedId || window.tempHierarchyConflicts?.has(selfKey)) return {initiativeKey:'', epicKey:'', storyKey:'', directParent:'', conflict:true, unresolvedId};
       const typeRankOf = (k) => jiraHierarchyRankFromType((window.tempTypeByKey && window.tempTypeByKey[k]) || '');
       let directParent = (selfKey && window.tempHierarchyParent && window.tempHierarchyParent[selfKey]) || '';
-      const explicitParent = getParentKey(issue);
       if (!directParent && explicitParent && typeRankOf(explicitParent) === selfRank - 1) directParent = explicitParent;
 
       let initiativeKey = '';
@@ -40979,7 +41279,7 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       const parentLink = _hp2.storyKey;
       const _hierRank = jiraHierarchyRankFromType(issueType);
       const _jiraParentKey = _hp2.conflict ? '' : _hp2.directParent || getParentKey(issue) || (_hierRank === 1 ? _hp2.initiativeKey : (_hierRank === 2 ? epicLink : (_hierRank === 3 ? parentLink : '')));
-      const parentBlocked = _hierRank === 3 && (_hp2.conflict || (!_jiraParentKey && PARENT_COLS.some(col => Object.hasOwn(issue,col))));
+      const parentBlocked = _hierRank === 3 && !_hp2.unresolvedId && (_hp2.conflict || (!_jiraParentKey && PARENT_COLS.some(col => Object.hasOwn(issue,col))));
       let epicName = getEpicNameField(issue);
       const linkedEpic = epicLink || parentLink;
       if (!epicName && linkedEpic && window.tempEpicDict && window.tempEpicDict[linkedEpic]) {
@@ -42411,6 +42711,7 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       const scopeEl = jiraGetEl('jiraImportScope'); if (scopeEl) scopeEl.value = scope;
       jiraGetEl('jiraJql').value = cfg.jql || (scope === 'keys' ? jiraDefaultKeysJql() : jiraDefaultJql(cfg.proj || ''));
       jiraSetImportScope(scope, false);
+      _jiraFormContext.savedForm = JSON.stringify(jiraReadForm());
       jiraUpdateQueryDisclosure(true);
       const tok = jiraGetEl('jiraToken'); if (tok) tok.value = '';
       { const _se = jiraGetEl('jiraSyncEvery'); if (_se) _se.value = parseInt(getJiraCfg().syncEvery, 10) || 0; }
@@ -42436,7 +42737,15 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
         if (btn) { btn.setAttribute('aria-pressed', t === which ? 'true' : 'false'); btn.setAttribute('data-active', t === which ? '1' : '0'); btn.classList.toggle('font-semibold', t === which); btn.classList.toggle('font-medium', t !== which); btn.classList.toggle('hover:text-slate-900', t !== which); btn.classList.toggle('bg-white', t === which); btn.classList.toggle('shadow-sm', t === which); btn.classList.toggle('text-indigo-700', t === which); btn.classList.toggle('text-slate-500', t !== which); }
       });
     }
-    function jiraPersistForm() { const f = jiraReadForm(); saveJiraCfg({ base: f.base, proj: f.proj, jql: f.jql, scope: f.scope }); return f; }
+    function jiraPersistForm() {
+      const f = jiraReadForm();
+      const session = typeof _jiraFormContext !== 'undefined' && _jiraFormContext;
+      const snapshot = JSON.stringify(f);
+      if (session && session.savedForm === snapshot) return f;
+      saveJiraCfg({ base: f.base, proj: f.proj, jql: f.jql, scope: f.scope });
+      if (session) session.savedForm = snapshot;
+      return f;
+    }
     // ИМПОРТ: открыть задачи для штатного CSV-экспорта в Jira (через текущую сессию).
     // Итоговый JQL: если поле пустое или это авто-шаблон , пересобираем из поля «Проекты» (чтобы все проекты учитывались).
     function jiraEffectiveJql(f) {
@@ -44611,7 +44920,7 @@ function syncBodyScrollLock() {
         <div class="startup-heading">
           <div class="flex items-center gap-2 flex-wrap">
             <h2 id="startupTitle" tabindex="-1" class="text-lg sm:text-xl font-semibold text-slate-800 leading-tight">Дорожная карта продукта</h2>
-            <span class="update-version-pair"><span id="appVersionBadge" title="23.11.2026">v18.8</span><button id="startupCheckUpdates" type="button" class="rm-btn rm-btn-ghost rm-btn-icon candidate-version-update" data-update-state="idle" aria-label="Проверить обновления" aria-describedby="startupUpdateResult" title="Проверить обновления. План и PIN не отправляются." onclick="checkPublicUpdate('startup')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#rm-icon-19f3fbbcef75"></use></svg></button></span>
+            <span class="update-version-pair"><span id="appVersionBadge" title="23.12.2026">v18.9</span><button id="startupCheckUpdates" type="button" class="rm-btn rm-btn-ghost rm-btn-icon candidate-version-update" data-update-state="idle" aria-label="Проверить обновления" aria-describedby="startupUpdateResult" title="Проверить обновления. План и PIN не отправляются." onclick="checkPublicUpdate('startup')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#rm-icon-19f3fbbcef75"></use></svg></button></span>
           </div>
           <div id="startupUpdateResult" class="candidate-header-result" role="status" aria-live="polite"></div>
         </div>
@@ -44664,7 +44973,39 @@ function syncBodyScrollLock() {
          <p class="text-sm">Сроки, задачи и связи в одном рабочем файле.</p>
 
    <div class="info-release-latest">
-    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 px-1">Что нового в v18.8</h4>
+    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 px-1">Что нового в v18.9</h4>
+    <div class="info-release-grid grid gap-3 mb-6">
+     <article data-release-card="updated-bars" class="info-release-card rn-card rn-solid">
+      <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-65e05fcf6517"></use></svg><h5 class="min-w-0 rn-title">Правки с Доски сразу видны в плане</h5><span class="info-release-badge">ГАНТ</span></div>
+      <p class="text-xs text-slate-600">Вернитесь в Список после правки задачи. Название, статус и раздел обновятся и в строке, и на Ганте.</p>
+     </article>
+     <article data-release-card="move-branches" class="info-release-card rn-card rn-solid">
+      <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-93a24762eb6b"></use></svg><h5 class="min-w-0 rn-title">Вложенные разделы остаются вместе</h5><span class="info-release-badge">РАЗДЕЛЫ</span></div>
+      <p class="text-xs text-slate-600">При перестановке раздела его ветка движется целиком. Поиск раскрывает свёрнутый раздел с найденной задачей.</p>
+     </article>
+     <article data-release-card="date-projection" class="info-release-card rn-card rn-solid">
+      <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-450d2277a5fb"></use></svg><h5 class="min-w-0 rn-title">Расчётные даты отмечены знаком ≈</h5><span class="info-release-badge">СРОКИ</span></div>
+      <p class="text-xs text-slate-600">Если есть только одна дата и оценка, Гант покажет вторую дату по рабочему календарю. В план она сама не запишется.</p>
+     </article>
+     <article data-release-card="bar-grips" class="info-release-card rn-card rn-solid">
+      <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-68e5f5e19a51"></use></svg><h5 class="min-w-0 rn-title">Менять срок и связывать задачи стало проще</h5><span class="info-release-badge">СВЯЗИ</span></div>
+      <p class="text-xs text-slate-600">Потяните за край полосы, чтобы изменить срок, или за кружок рядом, чтобы связать задачи. Название не мешает.</p>
+     </article>
+     <article data-release-card="jira-parents" class="info-release-card rn-card rn-solid">
+      <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-50abf2aea050"></use></svg><h5 class="min-w-0 rn-title">Частичный импорт сохраняет вложенность</h5><span class="info-release-badge">JIRA</span></div>
+      <p class="text-xs text-slate-600">Если в выгрузке нет родителя с указанным номером, задача остаётся в своём разделе. Ручная группировка сохраняется.</p>
+     </article>
+    </div>
+   </div>
+
+  <details class="info-history">
+   <summary class="flex items-center justify-between gap-3 px-1 py-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer select-none">
+    <span>Показать историю версий</span>
+    <svg aria-hidden="true" class="info-history-chevron w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+   </summary>
+   <div class="mt-4 space-y-5">
+   <div class="info-release-previous">
+    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 px-1">Что было в v18.8</h4>
     <div class="info-release-grid grid gap-3 mb-6">
      <article data-release-card="board-filter-reset" class="info-release-card rn-card rn-solid">
       <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-65e05fcf6517"></use></svg><h5 class="min-w-0 rn-title">Один сброс вместо двух подсказок</h5><span class="info-release-badge">ДОСКА</span></div>
@@ -44688,13 +45029,6 @@ function syncBodyScrollLock() {
      </article>
     </div>
    </div>
-
-  <details class="info-history">
-   <summary class="flex items-center justify-between gap-3 px-1 py-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer select-none">
-    <span>Показать историю версий</span>
-    <svg aria-hidden="true" class="info-history-chevron w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-   </summary>
-   <div class="mt-4 space-y-5">
    <div class="info-release-previous">
     <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 px-1">Что было в v18.7</h4>
     <div class="info-release-grid grid gap-3 mb-6">
@@ -49912,7 +50246,8 @@ function normalizeUiChrome(root) {
     });
     surface.querySelectorAll('form > .border-t, form .rm-section').forEach(function (section) { section.classList.add('rm-form-section'); });
     surface.querySelectorAll('[id$="Badge"]').forEach(function (badge) {
-      if (badge.id === 'appVersionBadge') return;
+      // Версия, тип и запас времени — текстовые метки со своими цветами.
+      if (['appVersionBadge', 'modalTypeBadge', 'modalCritPathBadge'].includes(badge.id)) return;
       badge.classList.add('rm-counter');
       badge.classList.add(/health|error|warn|risk/i.test(badge.id || '') ? 'rm-counter-danger' : 'rm-counter-neutral');
     });
