@@ -19,7 +19,8 @@ def blk(s, a, b):
 sa, sm = read(app), read(main)
 checks = [
   ('_jiraComputeRowDiff', '    function _jiraComputeRowDiff(', '    function _jiraBuildImportPreviewRows('),
-  ('diffHtml', '        const diffHtml = (r.diffs && r.diffs.length)', \"      }).join('');\\n      modal.innerHTML=\")
+  ('openJiraImportPreview', '    function openJiraImportPreview(', '    function closeJiraImportPreview('),
+  ('diffHtml', '        const diffHtml = ', '      modal.innerHTML=')
 ]
 for name, a, b in checks:
   ba, bm = blk(sa, a, b), blk(sm, a, b)

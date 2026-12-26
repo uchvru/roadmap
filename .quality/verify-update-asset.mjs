@@ -43,7 +43,9 @@ export const historicalUpdateAssets=Object.freeze({
   // Exact v18.7 bytes verified against GitHub Release and Pages.
   'updates/roadmap-v18.7.roadmap-update':'85e350ff390c44c53642859f2cf328f3421bbc3f3b74d46a858e10b568943ac6',
   // Exact v18.8 bytes verified against GitHub Release and Pages.
-  'updates/roadmap-v18.8.roadmap-update':'3662a69bf084feaf60493f937c11af0bf0b802edfdf64fb6fd3b068ed4abe892'
+  'updates/roadmap-v18.8.roadmap-update':'3662a69bf084feaf60493f937c11af0bf0b802edfdf64fb6fd3b068ed4abe892',
+  // Exact v18.9 bytes verified against GitHub Release and Pages.
+  'updates/roadmap-v18.9.roadmap-update':'454adf3a0f1f114d2a3a30caffc86e96bd7d8d4067158e4ea3b2f614e4562e34'
 });
 export function verifyHistoricalUpdateAsset(path,text){
   if(!Object.hasOwn(historicalUpdateAssets,path)||typeof text!=='string'||Buffer.byteLength(text)>16*1024*1024

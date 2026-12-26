@@ -32,7 +32,8 @@ if (!existsSync(main)) {
 const sourceMain = read(main, 'roadmap.html');
 const checks = [
   ['расчёт Smart Diff', '    function _jiraComputeRowDiff(', '    function _jiraBuildImportPreviewRows('],
-  ['визуальная разметка Smart Diff', '        const diffHtml = (r.diffs && r.diffs.length)', "      }).join('');\n      modal.innerHTML="],
+  ['визуальная разметка Smart Diff', '    function openJiraImportPreview(', '    function closeJiraImportPreview('],
+  ['строки различий Smart Diff', '        const diffHtml = ', '      modal.innerHTML='],
 ];
 for (const [label, start, end] of checks) {
   const left = block(sourceApp, start, end, label, 'roadmap/app.html');
