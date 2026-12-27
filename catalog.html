@@ -171,6 +171,21 @@ footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size
   :focus-visible{outline-color:var(--link)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.navpill,.tw,.zoomtag{transition:none}}
+.site-locale:not([hidden]){display:inline-flex;align-items:center;gap:2px;flex:none;color:var(--mut);padding:3px;background:var(--paper,var(--bg));border:1px solid var(--line);border-radius:28px}
+.site-locale svg{margin:0 6px}
+.site-locale button{min-width:40px;height:36px;border:0;border-radius:24px;font:600 13px/1 Arial,Helvetica,sans-serif;cursor:pointer;background:transparent;color:var(--ink)}
+.site-locale button:hover{background:var(--pale,var(--soft-fill));color:var(--link)}
+.site-locale button[aria-pressed=true]{color:white;background:var(--brand)}
+.site-locale button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+@media(pointer:coarse){.site-locale button{min-width:44px;height:44px}}
+@media(forced-colors:active){.site-locale button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}}
+@media(max-width:440px){
+  .brand{gap:8px}
+  .brand .home{font-size:0;gap:0}
+  .brand .home .logo{height:36px;width:36px}
+  .brand .demo{white-space:nowrap;font-size:13px;padding-inline:10px}
+}
+@media(max-width:365px){.brand .demo{font-size:12px;padding-inline:7px}.site-locale svg{margin:0 3px}}
 </style></head><body>
 <a class=skip href=#main-content>К каталогу функций</a>
 <header class=hero><div class=heroIn>
@@ -179,6 +194,13 @@ footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size
    <span class=logo aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round><path d="M4 7h9M4 12h14M4 17h6"/></svg></span>
    Roadmap
   </a>
+  <div class="site-locale" role="group" aria-label="Язык" hidden>
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19M4.6 6.4Q12 10 19.4 6.4M4.6 17.6Q12 14 19.4 17.6"/>
+    </svg>
+    <button type="button" lang="ru" aria-label="Русский" title="Русский" aria-pressed="true">RU</button>
+    <button type="button" lang="en" aria-label="English" title="English" aria-pressed="false">EN</button>
+  </div>
   <a class=demo href="app.html">Открыть демо</a>
  </div>
  <h1>Что можно сделать в Roadmap</h1>
@@ -272,10 +294,10 @@ footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size
   <div>Автор проекта<strong>Владимир Учинин</strong>Владелец продукта / Product Owner</div>
   <a class=foot-author-link href="mailto:uchv@ya.ru">uchv@ya.ru</a>
  </div>
-<div class=foot>Roadmap v19.2 · Владимир Учинин</div></footer>
+<div class=foot>Roadmap v19.4 · Владимир Учинин</div></footer>
 <script>
 function setPressed(btn,on){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');}
-function syncGlobalTheme(){var cards=[].slice.call(document.querySelectorAll('.card'));var light=cards.length>0&&cards.every(function(c){return c.querySelector('.sB').style.display==='none';});var dark=cards.length>0&&cards.every(function(c){return c.querySelector('.sA').style.display==='none';});document.querySelectorAll('#gsw .tw').forEach(function(b,k){setPressed(b,k===0?light:dark);});document.getElementById('catalogThemeLabel').textContent=light||dark?'Тема':'Разные темы';}
+function syncGlobalTheme(){var cards=[].slice.call(document.querySelectorAll('.card'));var light=cards.length>0&&cards.every(function(c){return c.querySelector('.sB').style.display==='none';});var dark=cards.length>0&&cards.every(function(c){return c.querySelector('.sA').style.display==='none';});document.querySelectorAll('#gsw .tw').forEach(function(b,k){setPressed(b,k===0?light:dark);});document.getElementById('catalogThemeLabel').textContent=document.documentElement?.lang==='en'?(light||dark?'Theme':'Mixed themes'):(light||dark?'Тема':'Разные темы');}
 function thsw(btn,i){var card=btn.closest('.card');card.querySelector('.sA').style.display=i?'none':'';card.querySelector('.sB').style.display=i?'':'none';card.querySelectorAll('.thsw .tw').forEach(function(b){setPressed(b,b===btn);});syncGlobalTheme();}
 function thAll(i){document.querySelectorAll('.card').forEach(function(c){var sA=c.querySelector('.sA'),sB=c.querySelector('.sB');if(!sA||!sB)return;sA.style.display=i?'none':'';sB.style.display=i?'':'none';c.querySelectorAll('.thsw .tw').forEach(function(b,k){setPressed(b,k===i);});});syncGlobalTheme();}
 var lbReturnFocus=null;
@@ -308,6 +330,11 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
  document.addEventListener('focusin',function(e){
   menus.forEach(function(menu){if(menu.open&&!menu.contains(e.target))menu.open=false;});
  });
+ nav.addEventListener('toggle',function(e){
+  if(menus.includes(e.target)&&e.target.open){
+   e.target.lastElementChild.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+ },true);
  nav.addEventListener('click',function(e){
   var summary=e.target.closest('summary');
   if(summary)menus.forEach(function(menu){if(!menu.contains(summary))menu.open=false;});
@@ -320,6 +347,216 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
  });
 })();
 </script>
+<!-- CATALOG:ENGLISH:START -->
+<script id="catalog-english">const catalogEnglish = {
+  "1": {
+    "title": "Compare tasks and dates",
+    "description": "The list shows tasks alongside the calendar so you can see which tasks overlap and which depend on each other. Drag a bar to change its dates. If a task has no planned dates, its bar shows past status changes, not a deadline."
+  },
+  "2": {
+    "title": "Choose what to work on today",
+    "description": "The overview shows progress, overdue work, workload and data quality. The daily view brings together your tasks and questions that need an answer. Copy or print a digest of upcoming deadlines, undated work and milestones."
+  },
+  "3": {
+    "title": "Organize work by status",
+    "description": "Drag cards between Kanban columns or change the status on a card. Set a column limit to highlight excess work. Roadmap keeps the original Jira status names. Hiding a column leaves its tasks intact."
+  },
+  "4": {
+    "title": "Check if a deadline is within reach",
+    "description": "Open Dates → Forecast to see which tasks affect a date and where time is tight. Compare what-if scenarios without changing the plan. A forecast based on data with errors is provisional."
+  },
+  "5": {
+    "title": "Set the agenda and present the plan",
+    "description": "Add tasks to the agenda and discuss them in Meeting. Group the tasks you want to show and check the preview. Dragging a bar changes dates in your actual plan. You can present slides full screen.",
+    "summary": "Build an agenda and show the plan. Dragging bars changes dates in the main plan."
+  },
+  "6": {
+    "title": "Check task details",
+    "description": "Open a card to see dates, the assignee, the description, links and history. You can type a date in words or copy a link to the task."
+  },
+  "7": {
+    "title": "Check the scope of an epic or story",
+    "description": "Open an epic or story to edit its description and check overall progress. Choose “Show on plan” to expand the relevant sections and go to the tasks."
+  },
+  "8": {
+    "title": "Edit several tasks at once",
+    "description": "Select tasks to change their status, assignee or dates in one go. You can also move the selection to another section or to the archive."
+  },
+  "9": {
+    "title": "Reuse a set of tasks",
+    "description": "Choose Duplicate section in the section menu. Name the copy and set a start date or shift it by a number of days. Copied tasks get new IDs without Jira keys. Links inside the copy point to the new tasks. The original section stays intact. Undo the whole operation in one step.",
+    "summary": "Copy a section with its tasks and shift the dates. The original section stays unchanged."
+  },
+  "10": {
+    "title": "Connect tasks to a larger goal",
+    "description": "Show how an initiative breaks down into epics, stories and tasks. Expand only the levels you need. Roadmap leaves out levels that are missing from your plan."
+  },
+  "11": {
+    "title": "Find work that blocks other tasks",
+    "description": "Follow dependencies on the plan or on a printable map. Look for gaps and tasks scheduled out of order, then agree on what needs to finish first."
+  },
+  "12": {
+    "title": "Choose a time range",
+    "description": "The calendar starts in the daily view. Your working HTML file remembers the scale you choose. “Entire plan” shows all dates. “Today” takes you back to the current date."
+  },
+  "13": {
+    "title": "Choose a view",
+    "description": "The list pairs tasks with dates. The board organizes statuses and sprints. Dates helps you investigate delays, and Meeting prepares material for discussion. All four views use the same plan."
+  },
+  "14": {
+    "title": "Focus on a set of tasks",
+    "description": "Filter by project, status, assignee or release. The assignee list shows task counts, starting with the busiest people. “Current selection” applies to the filtered tasks. Figures for the entire plan have a separate label.",
+    "summary": "Filter tasks by status, project, assignee or release. Labels show which figures cover the whole plan and which cover the selection."
+  },
+  "15": {
+    "title": "Check team availability",
+    "description": "Enter roles, rates, availability and time off to review workloads. Preview the dates, knock-on effects and risks before applying workload adjustments. One undo restores every date you moved."
+  },
+  "16": {
+    "title": "Compare estimates, hours and budget",
+    "description": "Compare costs with the release budget and estimated hours with time logged by each person. Expand stages, acceptance documents and timesheets as needed. The results depend on the estimates, rates and work logs you enter."
+  },
+  "17": {
+    "title": "Connect tasks to goals and risks",
+    "description": "Record goals and metrics and link work to initiatives. Use the risk log in the next tab to discuss each risk alongside the action plan."
+  },
+  "18": {
+    "title": "Review release readiness",
+    "description": "In Meeting, choose Period review, then release progress. Check the scope, completion and pace of work. Plan backwards from a release date to see when tasks need to start."
+  },
+  "19": {
+    "title": "Recap a period",
+    "description": "In Meeting, choose Period review and open the report for a date range. Select dates to draft a summary of completed work, active tasks and risks. Use it to start an email or a team discussion."
+  },
+  "20": {
+    "title": "Choose what to share and how",
+    "description": "In Meeting, open Prepare materials. Choose Status, Plan or Period review, then select the content and format. A task selection, a report and a full-plan presentation include different details. Slide shortcuts are under Other formats and export. Keep the working HTML for further edits.",
+    "summary": "Choose meeting materials and a format for the recipient. Keep your working HTML file for editing."
+  },
+  "23": {
+    "title": "Import issues from Jira",
+    "description": "Go to Data → Import from Jira, choose a CSV file and review the changes before applying them. Include parent fields to keep epics and stories together. “Different from Jira” compares the plan with your last import on this device. Set up a direct connection separately.",
+    "summary": "Preview a CSV import and compare it with your plan. Connecting directly to Jira takes a separate setup step."
+  },
+  "25": {
+    "title": "Save and update your file",
+    "description": "The working HTML file includes the plan, archived tasks and progress history. To update a PIN-protected copy, choose a folder in Updates. Roadmap makes two backups and checks your data before replacing the app. Your plan and PIN stay on this device. Without folder access, you can download a separate copy. Undo and the activity log cover the current session. The weekly archive collects available local copies and versions.",
+    "summary": "The HTML file keeps your plan and history together. An update backs up and checks your data. The plan and PIN stay on this device. Undo works within the current session."
+  },
+  "26": {
+    "title": "Put tasks aside",
+    "description": "Move tasks you no longer need in the active plan to the archive. Restore them whenever you need them. Completing a task does not archive it automatically."
+  },
+  "27": {
+    "title": "Customize statuses and fields",
+    "description": "Open Settings → Reference lists. Add or rename statuses and mark final ones. Give custom task types names and colors, and add up to three fields of your own."
+  },
+  "28": {
+    "title": "Choose which features to show",
+    "description": "In Settings → Features, hide tools and fields you rarely use. Roadmap keeps the values in hidden fields. You can turn the features back on at any time."
+  },
+  "29": {
+    "title": "Color-code sections",
+    "description": "Choose a color for each section. It appears in the section heading and on task bars unless you color bars by status."
+  },
+  "30": {
+    "title": "Find a task or command",
+    "description": "Search tasks, sections, key dates and history entries. Open a card from the results. Press Cmd/Ctrl + K for commands, even with an empty search, or ? for keyboard shortcuts."
+  },
+  "31": {
+    "title": "Get started and see what changed",
+    "description": "Use the first-plan guide, walkthroughs or Help. The practice example opens separately and leaves your plan untouched. After a PIN-protected copy updates, What’s new opens once. Find version history in Help."
+  },
+  "32": {
+    "title": "Choose display and export themes",
+    "description": "Choose Light or Dark in interface settings. For PNG and PDF, choose Light or As shown. The export choice leaves your working theme unchanged."
+  },
+  "33": {
+    "title": "Catch errors in the plan",
+    "description": "Before discussing a deadline, check dates, dependencies, workload and missing fields. Open Dates → Check data and follow a warning to the task. You decide what to fix."
+  },
+  "34": {
+    "title": "Find a scope that fits a deadline",
+    "description": "Enter a target date to see which tasks you could leave out of the estimate. Your plan stays intact. A suitable option may not exist, and the estimated date is not a guarantee."
+  },
+  "35": {
+    "title": "Check what happens if you drop a task",
+    "description": "Before cutting a task, see which other tasks depend on it and how the deadline might change. The preview leaves every task in place."
+  },
+  "36": {
+    "title": "Spot a queue in one person’s workload",
+    "description": "See whose tasks have to wait for each other. Compare one stream of work with two parallel streams. The estimate describes that queue. It does not predict how many days the whole project will save."
+  },
+  "37": {
+    "title": "Write a short update",
+    "description": "Choose Status in the Meeting view. Summarize progress, deadlines at risk, completed work and open questions. Copy the text, print it or save it as a PDF."
+  },
+  "38": {
+    "title": "See why dates changed",
+    "description": "Task history records date changes and the reasons for them. In Meeting → Reasons for delays, monthly bars separate manual changes, cascading shifts and imports. The chart uses only the history on record."
+  },
+  "39": {
+    "title": "Compare dates with a baseline",
+    "description": "The Gantt chart shows baseline bars under the current ones. You can save an automatic snapshot when you open the file on a Monday. The file does nothing while closed. Automatic snapshots never displace manual versions. Browse saved versions without changing the plan.",
+    "summary": "Compare dates with a baseline and browse saved versions. The Monday snapshot runs only when you open the file that day."
+  },
+  "41": {
+    "title": "Trace a goal down to the tasks",
+    "description": "Follow a goal and initiative through epics, stories and tasks. Collapse levels or link tasks to initiatives. Set a Jira server address to open entries with a Jira key directly in Jira."
+  },
+  "42": {
+    "title": "Switch work modes",
+    "description": "Open the overview, forecast or full-plan presentation in Management. Return to Planning to pick up your filters where you left off. Task dates and statuses stay the same.",
+    "summary": "Management shows the full plan. Planning restores your filters."
+  },
+  "43": {
+    "title": "Create your first plan",
+    "description": "Open the first-plan guide on the start screen or in Help. Add tasks, check data and deadlines, then save the working file. Use Plan details for more settings. The guide suggests steps and leaves the decisions to you.",
+    "summary": "Set up your first plan in four steps. The guide helps you check the plan as you go."
+  },
+  "44": {
+    "title": "Assign work to sprints",
+    "description": "On the Scrum board, set a sprint goal and move tasks between sprints. The goal appears above the board. You can undo a move. Task dates and statuses stay the same. Roadmap keeps the changes locally and does not send them to Jira."
+  },
+  "45": {
+    "title": "Arrange tasks and ideas on a canvas",
+    "description": "Place tasks, sticky notes and comments on the canvas and draw arrows between them. The canvas stays with the plan. Arrows leave task dependencies and dates unchanged. Live co-editing is unavailable.",
+    "summary": "Collect ideas on a canvas inside the plan. Arrows do not create task dependencies. There is no live co-editing."
+  },
+  "46": {
+    "title": "Track weekly progress",
+    "description": "In Dates → Overview, compare completed tasks with the total scope over the last 12 weeks. Missing snapshots appear as gaps rather than zeroes. With enough history, Roadmap estimates two completion dates, p50 and p85, assuming the same pace. These are estimates. With too little history, the dates stay hidden.",
+    "summary": "Review 12 weeks of progress and reasons for delays. The forecast needs enough history and cannot guarantee a completion date."
+  },
+  "47": {
+    "title": "Exchange dates with a calendar",
+    "description": "Export milestones, cutoffs, releases and sprint boundaries to ICS. Add a reminder three days before a milestone or release. Preview an ICS import and turn events into milestones or cutoffs. There is no automatic sync. Exports exclude hidden and internal tasks.",
+    "summary": "Add milestones and releases to your calendar with three-day reminders. Preview ICS imports. There is no continuous sync."
+  },
+  "plan": {
+    "title": "Build and save a plan",
+    "lead": "Bring in Jira issues, set dates, move cards on the board, save your work and update the app."
+  },
+  "risks": {
+    "title": "Check dates and risks",
+    "lead": "Check your forecast, trace dependencies and find out why work is slipping."
+  },
+  "meeting": {
+    "title": "Prepare for a meeting",
+    "lead": "Pick a status update, part of the plan or a recap for a given period. Then choose a format."
+  },
+  "workspace": {
+    "title": "Set up your workspace",
+    "lead": "Adjust the workspace to suit your team and turn on extra tools when you need them.",
+    "navTitle": "Workspace"
+  },
+  "additional": {
+    "title": "Add optional tools",
+    "lead": "Use costs, goals and risks when they fit your process. You can create a plan without them.",
+    "navTitle": "More tools"
+  }
+};</script>
+<!-- CATALOG:ENGLISH:END -->
 <script id=catalog-search>
 (() => {
   const input = document.getElementById('featureSearch');
@@ -336,15 +573,18 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       const details = desc.querySelector('details');
       const title = card.querySelector('.nm').textContent;
       const intro = details ? desc.querySelector('p') : desc;
+      const en = catalogEnglish[card.dataset.n];
       const brief = normalize(title + ' ' + intro.textContent);
-      const full = details ? brief + ' ' + normalize(details.querySelector('p').textContent) : brief;
-      return {card, details, brief, full, expanded: false};
+      const briefEn = normalize(en.title + ' ' + (en.summary || en.description));
+      const full = [brief, briefEn, details && normalize(details.querySelector('p').textContent + ' ' + en.description)].join(' ');
+      return {card, details, brief, briefEn, full, expanded: false};
     });
     return {section, count, label: count.textContent, cards};
   });
   const total = groups.reduce((sum, group) => sum + group.cards.length, 0);
 
-  function filter() {
+  function filter(event) {
+    const english = document.documentElement.lang === 'en';
     const query = normalize(input.value);
     const words = query.split(/\s+/);
     const matches = text => words.every(word => text.includes(word));
@@ -356,7 +596,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
         if (!item.card.hidden) visible++;
         // Открываем инструкцию только для совпадений внутри нее.
         if (item.details) {
-          const show = !item.card.hidden && !matches(item.brief);
+          const show = !item.card.hidden && !matches(english ? item.briefEn : item.brief);
           if (show && !item.details.open) {
             item.details.open = true;
             item.expanded = true;
@@ -367,14 +607,16 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
         }
       }
       group.section.hidden = visible === 0;
-      group.count.textContent = query ? visible + ' из ' + group.cards.length : group.label;
+      const total = group.cards.length;
+      const label = english ? total + (total === 1 ? ' feature' : ' features') : group.label;
+      group.count.textContent = query ? visible + (english ? ' of ' : ' из ') + total : label;
       found += visible;
     }
     nav.classList.toggle('searching', !!query);
     clear.hidden = !query;
-    status.textContent = query ? 'Найдено ' + found + ' из ' + total : '';
+    status.textContent = query ? (english ? found + ' of ' + total + ' found' : 'Найдено ' + found + ' из ' + total) : '';
     empty.hidden = found > 0;
-    if (main.getBoundingClientRect().top < nav.getBoundingClientRect().bottom) {
+    if (event?.type !== 'site-language' && main.getBoundingClientRect().top < nav.getBoundingClientRect().bottom) {
       main.scrollIntoView({block:'start', behavior:'instant'});
     }
   }
@@ -401,7 +643,129 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       target.scrollIntoView();
     }
   });
+  window.addEventListener('site-language', filter);
   input.parentElement.hidden = false;
+})();
+</script>
+<script id="catalog-language">
+(() => {
+  // Bind only editorial content. Never copy form values into storage or the URL.
+  const group = document.querySelector('.site-locale');
+  const controls = [...group.querySelectorAll('button')];
+  const key = 'roadmap.language';
+  const url = new URL(location.href);
+  const requested = url.searchParams.get('lang');
+  const supported = value => value === 'en' || value === 'ru';
+  const links = [...document.querySelectorAll('a[href]')].filter(a => /^(?:catalog|index|app)\.html$/.test(a.getAttribute('href'))).map(a => [a, a.getAttribute('href')]);
+  const labels = [];
+  function bind(node, english, property = 'textContent') {
+    const russian = node[property];
+    labels.push(isEnglish => { node[property] = isEnglish ? english : russian; });
+  }
+  function attribute(node, name, english) {
+    const russian = node.getAttribute(name);
+    labels.push(isEnglish => node.setAttribute(name, isEnglish ? english : russian));
+  }
+  function text(selector, english) {
+    const nodes = document.querySelectorAll(selector);
+    nodes.forEach((node, i) => bind(node, Array.isArray(english) ? english[i] : english));
+  }
+  function part(selector, english, last = false) {
+    document.querySelectorAll(selector).forEach(node => bind(last ? node.lastChild : node.firstChild, english, 'nodeValue'));
+  }
+  function choose(lang, explicit) {
+    if (!supported(lang)) return;
+    const english = lang === 'en';
+    document.documentElement.lang = lang;
+    group.setAttribute('aria-label', english ? 'Language' : 'Язык');
+    controls.forEach(button => button.setAttribute('aria-pressed', String(button.lang === lang)));
+    labels.forEach(update => update(english));
+    for (const [link, path] of links) link.setAttribute('href', path + (explicit || english ? '?lang=' + lang : ''));
+    if (explicit) {
+      try { window.localStorage.setItem(key, lang); } catch { /* Local files may lack storage access. */ }
+      if (url.searchParams.get('lang') !== lang) {
+        try {
+          const next = new URL(location.href);
+          next.searchParams.set('lang', lang);
+          history.replaceState(history.state, '', next);
+          url.search = next.search;
+        } catch { /* Some browsers restrict file: history changes. */ }
+      }
+    }
+    window.dispatchEvent(new Event('site-language'));
+  }
+  function start() {
+    let saved;
+    try { saved = window.localStorage.getItem(key); } catch {}
+    choose(supported(requested) ? requested : saved === 'en' ? 'en' : 'ru', supported(requested));
+    controls.forEach(button => button.addEventListener('click', () => choose(button.lang, true)));
+    group.hidden = false;
+  }
+  text('title', 'Roadmap features | Tasks, calendar, Kanban and Scrum');
+  attribute(document.querySelector('meta[name=description]'), 'content', 'Explore Roadmap with examples of projects, deadlines, Kanban, Scrum, Jira, settings, saving and sharing plans.');
+  attribute(document.querySelector('meta[property="og:title"]'), 'content', 'Roadmap features');
+  attribute(document.querySelector('meta[property="og:description"]'), 'content', 'See how each feature works with examples and screenshots.');
+  text('.skip', 'Skip to the feature guide');
+  text('.demo', 'Open demo');
+  text('h1', 'What you can do in Roadmap');
+  text('.lead', 'Explore sample tasks in the light and dark themes. Select a screenshot to enlarge it. The screenshots show the Russian interface.');
+  for (const [selector, name, value] of [
+    ['.home', 'title', 'Home'],
+    ['.nav', 'aria-label', 'Feature categories'],
+    ['#featureSearch', 'placeholder', 'Find a feature'],
+    ['#featureSearch', 'aria-label', 'Search feature names and descriptions'],
+    ['#clearSearch', 'aria-label', 'Clear search'],
+    ['#catalogSections summary', 'aria-label', 'Choose a category'],
+    ['#gsw', 'aria-label', 'Theme for all screenshots'],
+    ['#gsw', 'title', 'Show all screenshots in the light or dark theme'],
+    ['.card .thsw', 'aria-label', 'Screenshot theme'],
+    ['.card .thsw', 'title', 'Show this feature in the light or dark theme'],
+    ['#lb', 'aria-label', 'Screenshot viewer'],
+    ['.lbclose', 'aria-label', 'Close viewer'],
+    ['.lbimage', 'aria-label', 'Zoom in or out'],
+    ['.avatar img', 'alt', 'Vladimir Uchinin']
+  ]) document.querySelectorAll(selector).forEach(node => attribute(node, name, value));
+  text('.tw:first-child', 'Light');
+  text('.tw:last-child', 'Dark');
+  text('.feature-details summary', 'Details');
+  text('.zoomtag', 'Enlarge');
+  text('#lbHint', 'Select the image to zoom. Press Esc or click outside to close.');
+  text('#noMatches h2', 'No results');
+  text('#noMatches p', 'Try another word or clear your search.');
+  part('.avatar', 'VU');
+  part('.author > div', 'Created by');
+  text('.author strong', 'Vladimir Uchinin');
+  part('.author > div', 'Product Owner', true);
+  text('.foot', document.querySelector('.foot').textContent.split(' · ')[0] + ' · Vladimir Uchinin');
+
+  for (const section of document.querySelectorAll('.catsec')) {
+    const copy = catalogEnglish[section.id];
+    const cards = section.querySelectorAll('.card');
+    bind(section.querySelector('.cat'), copy.title);
+    bind(section.querySelector('.group-lead'), copy.lead);
+    const pointsHere = link => link.hash === '#' + section.id;
+    bind([...document.querySelectorAll('.navpill')].find(pointsHere).querySelector('span'), copy.navTitle || copy.title);
+    bind([...document.querySelectorAll('.catalog-section-links a')].find(pointsHere), copy.title + ' · ' + cards.length);
+    for (const card of cards) {
+      const feature = catalogEnglish[card.dataset.n];
+      bind(card.querySelector('.nm'), feature.title);
+      if (feature.summary) bind(card.querySelector('.desc > p'), feature.summary);
+      bind(card.querySelector(feature.summary ? '.feature-details p' : '.desc'), feature.description);
+      for (const shot of card.querySelectorAll('.shotbtn')) {
+        const alt = feature.title + (shot.classList.contains('sA') ? ', light theme' : ', dark theme');
+        attribute(shot.querySelector('img'), 'alt', alt);
+        attribute(shot, 'aria-label', 'Enlarge: ' + alt);
+      }
+    }
+  }
+  window.addEventListener('site-language', () => {
+    const section = document.querySelector('.navpill.act')?.hash || location.hash;
+    const menu = document.getElementById('catalogSections');
+    const active = [...menu.querySelectorAll('a')].find(a => a.hash === section);
+    document.getElementById('catalogSectionLabel').textContent = (active || menu.querySelector('a')).textContent;
+    syncGlobalTheme();
+  });
+  start();
 })();
 </script>
 </body></html>
