@@ -3,43 +3,149 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="roadmap-build-date" content="2026-12-26">
-  <meta name="roadmap-publication-date" content="2026-12-26">
-  <meta name="description" content="Roadmap: планировщик задач и проектов. Список с календарем, Канбан, Скрам, задачи из Jira и настройка под вашу команду. Работает в браузере.">
-  <title>Roadmap: планировщик задач и проектов</title>
+  <meta name="roadmap-build-date" content="2026-12-27">
+  <meta name="roadmap-publication-date" content="2026-12-27">
+  <meta name="description" content="Планировщик для команды и владельца продукта. Сравните варианты спринта, проверьте сроки на диаграмме Ганта и сохраните задачи и решения в одном HTML.">
+  <title>Roadmap | План команды в одном HTML</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 10h14M9 16h10M9 22h6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Roadmap: планировщик задач и проектов">
-  <meta property="og:description" content="Задачи, календарь, Канбан, Скрам и планирование команды в одном файле.">
+  <meta property="og:title" content="Roadmap | План команды в одном HTML">
+  <meta property="og:description" content="Соберите спринт, проверьте сроки и запишите решения команды. Рабочий план открывается в браузере без интернета.">
   <meta property="og:url" content="https://uchvru.github.io/roadmap/">
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
-    :root{--ink:#0f172a;--mut:#5b6c85;--brand:#4f46e5;--line:#e6eaf1;--hero-wash:#f8f9fc;--button-primary:#4f46e5;--button-primary-hover:#4338ca;--button-secondary:#fff;--button-secondary-hover:#f1f3f8}
+    :root{
+      --ink:#10182c;--body:#42506a;--mut:#55647d;--brand:#4f46e5;--line:#dfe4ef;
+      --paper:#fff;--pale:#f6f7fc;--hero-wash:#f8f9fc;--link:#4338ca;
+      --button-primary:#4f46e5;--button-primary-hover:#4338ca;--button-secondary:#fff;
+      --gutter:clamp(20px,4vw,48px);--space:clamp(48px,6vw,84px)
+    }
     html{scroll-behavior:smooth}
-    body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f8f9fc;-webkit-font-smoothing:antialiased;line-height:1.5}
-    a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 var(--page-gutter,24px)}
-    .hero{position:relative;overflow:hidden;background:var(--hero-wash);border-bottom:1px solid var(--line)}
-    .hero .wrap{position:relative;padding:36px 24px 44px}.brand{display:flex;align-items:center;gap:12px}
-    .logo{width:52px;height:52px;border-radius:15px;background:var(--brand);display:flex;align-items:center;justify-content:center}
-    .logo svg{width:27px;height:27px;color:#fff}.vchip{font-size:12px;font-weight:600;color:#334155;padding:4px 0}
-    .herogrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start;margin-top:32px}.heroright{display:flex;justify-content:flex-end;min-width:0}
-    h1{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.6px;max-width:940px;line-height:1.18}.lead{font-size:clamp(15px,2.2vw,19px);color:#475569;max-width:760px;margin:16px 0 0}.lead b{color:var(--ink);font-weight:600}
-    .cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:13px;font-size:15px;font-weight:600;cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
-    .btn.primary{background:var(--button-primary);color:#fff}.btn.primary:hover{background:var(--button-primary-hover)}
-    .btn.ghost{background:var(--button-secondary);color:#334155;border:1px solid #d6ddec}.btn.ghost:hover{background:var(--button-secondary-hover);border-color:#a5b4fc;color:#3730a3}
-    .story-link{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:4px}.story-link:hover{color:#4338ca}.story-link:focus-visible{outline:3px solid #4338ca;outline-offset:4px}
-    .btn:focus-visible{outline:3px solid #4338ca;outline-offset:4px}
-    .vhero{width:100%;max-width:350px;background:#fff;border:1px solid #e3e9f4;border-radius:16px;padding:20px}
-    .vhero .hd{font-size:12px;font-weight:500;color:var(--mut);margin-bottom:12px}.vhero .rw{display:flex;align-items:center;gap:12px}
-    .vava{position:relative;overflow:hidden;width:64px;height:64px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:600;flex:none}
-    .vava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vhero .nm{font-size:17px;font-weight:600}.vhero .rl{font-size:13px;color:var(--mut);margin-top:4px}.vhero .lk{margin-top:16px;padding-top:16px;border-top:1px solid #eaeef6}.vhero .lk a{font-size:14px;font-weight:600;color:#4f46e5}
-    .shotwrap{margin:32px 0 0}.video{position:relative;max-width:1072px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid #d6ddec;background:#f0f3ff;line-height:0;aspect-ratio:16/9}.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}.vidnote{max-width:920px;margin:16px auto 0;text-align:center;font-size:13px;color:var(--mut)}
-    .video-cover{position:absolute;inset:0;background:var(--hero-wash);line-height:1.4}.video-cover[hidden]{display:none}.video-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}.video-start{position:absolute;left:50%;bottom:12%;translate:-50% 0;border:0;min-height:48px;height:auto;padding:12px 24px;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:0 4px 12px rgba(15,23,42,.16)}.video-start svg{width:22px;height:22px;flex:none}.video-start:disabled{cursor:wait}.video-cover[data-poster-error="true"]:before{content:"Roadmap: от задач до релиза";position:absolute;left:8%;right:8%;top:20%;font-size:clamp(22px,4vw,44px);font-weight:600;line-height:1.2}.video-help{max-width:1072px;margin:10px auto 0;font-size:13px;line-height:1.5;color:var(--mut);display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap}.video-help a{color:#4338ca;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}.video-help a:focus-visible{outline:3px solid #4338ca;outline-offset:3px}.video-status{flex-basis:100%;text-align:center}.video-status:empty{display:none}
-    @media(max-width:560px){.video-cover img{left:-480px;width:1440px;max-width:none;object-fit:cover;object-position:left 90%}.video-start{height:44px;min-height:44px;padding:0 14px;font-size:14px}}
-    section{padding:56px 0}.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.sechead{text-align:center;max-width:760px;margin:0 auto 32px}.sechead h2{font-size:clamp(24px,3.5vw,34px);font-weight:600;letter-spacing:0}.sechead p{color:var(--mut);font-size:16px;margin-top:12px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-    .card h3{font-size:17px;font-weight:600}.card p{font-size:14px;color:#52607a;margin-top:8px}
-    .outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;list-style:none}.outcomes li{min-width:0;padding-top:16px;border-top:1px solid #c7d2fe}.outcomes h3{font-size:21px;font-weight:600;line-height:1.3}.outcomes p{margin-top:12px;font-size:15px;color:#475569}
+    body{font:16px/1.53 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+    button{font:inherit}
+    a{color:inherit;text-decoration:none}
+    a:hover,summary:hover{color:var(--link)}
+    a:focus-visible,summary:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid #4338ca;outline-offset:4px}
+    :focus-visible{scroll-margin:12px}
+    h1,h2,h3,strong,b{font-weight:600}
+    :is(h2,#demo-player,#author){scroll-margin-top:22px}
+    h1,h2,h3{line-height:1.13;text-wrap:balance}
+    h1{font-size:clamp(42px,4.7vw,64px);letter-spacing:-.038em}
+    h2{font-size:clamp(29px,3vw,40px);letter-spacing:-.033em}
+    h3{font-size:20px;letter-spacing:-.012em}
+    p{color:var(--body);text-wrap:pretty}
+    .wrap{width:min(1160px,100% - var(--gutter)*2);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:10px 20px;border:1px solid transparent;border-radius:12px;font-size:15px;line-height:1.35;font-weight:600;cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
+    .btn.primary{background:var(--button-primary);color:#fff}
+    .btn.primary:hover{background:var(--button-primary-hover)}
+    .btn.ghost{background:var(--button-secondary);color:#263551;border-color:#cdd5e5}
+    .btn.ghost:hover{background:#f1f3fc;border-color:#a5b4fc;color:#3730a3}
+    .cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .cta .primary::after{content:"→" / "";font:22px/1 Arial,sans-serif}
+    .mast{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:19px 0;border-bottom:1px solid var(--line)}
+    .brand,.nav,.nav a{display:flex;align-items:center}
+    .brand{gap:11px;flex:none;font-size:21px;font-weight:600;letter-spacing:-.035em}
+    .logo{width:39px;height:39px;border-radius:11px;background:var(--brand);display:grid;place-items:center}
+    .logo svg{width:25px;height:25px;color:#fff}
+    .nav{gap:clamp(16px,2.1vw,32px);font-size:14px;color:var(--body);font-weight:500}
+    .nav a,.story-link{min-height:44px}
+    .nav-toggle{display:none}
+    .btn.purchase-open{min-height:44px;font-size:14px;padding:10px 16px}
+    .herogrid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:clamp(32px,5vw,76px);padding:var(--space) 0}
+    .herogrid>*{min-width:0}
+    .lead{max-width:455px;margin:20px 0 28px;font-size:clamp(17px,1.48vw,20px);line-height:1.52}
+    .example{border-radius:20px;background:var(--pale);border:1px solid var(--line);padding:0 24px}
+    .example figcaption,.adjust{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .example figcaption{padding:19px 0 16px;font-size:14px;color:var(--mut)}
+    .example figcaption b{font-size:18px;color:var(--ink);letter-spacing:-.02em}
+    .week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:36px repeat(4,51px);isolation:isolate;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding-bottom:8px}
+    .weekday{grid-row:1/-1;text-align:center;line-height:34px;font-size:13px;font-weight:600;color:var(--mut)}
+    .weekday+.weekday{border-left:1px solid var(--line)}
+    .week::before{content:"";grid-area:1/1/2/-1;border-bottom:1px solid var(--line)}
+    .bar,.ship{z-index:1;align-self:center;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;line-height:1.1}
+    .bar{border-radius:9px;height:38px;margin-inline:6px}
+    .bar svg{width:18px;height:18px;fill:none;stroke:currentColor}
+    .design{grid-area:2/1/3/3;color:#193e89;background:#c7ddff}
+    .build{grid-area:3/2/4/4;background:var(--brand);color:white;position:relative}
+    .verify{grid-area:4/3/5/5;color:#754017;background:#ffdea4}
+    .ship{grid-area:5/4/6/5;color:#086553}
+    .ship::before{content:"";width:13px;height:13px;border-radius:3px;background:#099576;rotate:45deg;flex:none}
+    .example[data-late] .build{grid-column-end:5}
+    .example[data-late] .verify{transform:translateX(calc(50% + 6px))}
+    .example[data-late] .ship{transform:translateX(100%)}
+    .verify,.ship{transition:transform .23s ease-out}
+    .adjust{min-height:72px;padding:10px 0;font-size:15px}
+    .adjust label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+    .adjust input{appearance:none;display:grid;align-items:center;width:40px;height:24px;background:#68748c;border-radius:16px;padding:3px;cursor:pointer;flex:none}
+    .adjust input::before{content:"";background:white;border-radius:50%;width:18px;height:18px;transition:transform .18s ease-out}
+    .adjust input:checked{background:var(--brand)}
+    .adjust input:checked::before{transform:translateX(16px)}
+    .adjust input:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+    .adjust output{font-weight:600}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .tour{background:var(--pale)}
+    .tour-grid{display:grid;grid-template-columns:.73fr 1.27fr;column-gap:clamp(32px,5vw,76px);align-items:center;padding:clamp(44px,5vw,68px) 0}
+    .tour-grid>*{min-width:0}
+    .tour h2{max-width:14em;align-self:end}
+    .tour-copy{align-self:start}
+    .shotwrap{grid-area:1/2/3/3}
+    .tour .intro{font-size:17px;margin-top:18px;max-width:390px}
+    .byline{display:flex;align-items:center;gap:14px;margin-top:26px}
+    .vava{position:relative;width:52px;height:52px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none;overflow:hidden}
+    .vava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .byline strong{display:block}
+    .byline a,.faq a,.product-roadmap-caption a,.steps a{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+    .byline a{font-size:15px}
+    .byline span{font-size:14px;color:var(--mut)}
+    .video{position:relative;width:100%;max-width:1072px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid #d6ddec;background:#f0f3ff;line-height:0;aspect-ratio:16/9}
+    .video video{display:block;width:100%;height:100%;object-fit:contain}
+    .video-cover{position:absolute;inset:0;background:#f5f7fc;line-height:1.4;color:#10182c}
+    .video-cover[hidden],.video-help[hidden]{display:none}
+    .video-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+    .video-start{position:absolute;left:50%;bottom:12%;translate:-50% 0;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:0 4px 12px rgba(15,23,42,.16)}
+    .video-start svg{width:20px;height:20px;flex:none}
+    .video-start:disabled{cursor:wait}
+    .video-cover[data-poster-error="true"]:before{content:"Обзор Roadmap";position:absolute;inset:15% 0 auto;text-align:center;font-size:clamp(19px,3vw,32px);font-weight:600}
+    .video-help{font-size:14px;color:var(--mut);display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap}
+    .video-help a{color:var(--link);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+    .video-status{text-align:center;margin-top:10px}
+    .video-status:empty{display:none}
+    main>section{padding:var(--space) 0}
+    .sechead p{margin-top:12px}
+    .cases{display:grid;grid-template-columns:.87fr 1.13fr;gap:clamp(24px,5vw,80px);margin:34px 0}
+    .cases details,.faq details{border-bottom:1px solid var(--line)}
+    summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;padding:16px 0;cursor:pointer;line-height:1.4;font-weight:600;font-size:17px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"";width:9px;height:9px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;margin:-4px 5px 0 0}
+    [open]>summary::after{rotate:225deg;margin-top:6px}
+    .cases [open]>summary,.features>summary{color:var(--link)}
+    .cases details p,.faq p{margin:0 0 20px;line-height:1.6}
+    .cases details p+p,.faq p+p{margin-top:-10px}
+    .case-example{background:var(--pale);border-radius:16px;padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;justify-content:center}
+    .case-example h3{font-size:clamp(22px,2vw,28px);line-height:1.27;color:var(--ink)}
+    .case-example p{max-width:32em}
+    .features{border-block:1px solid var(--line)}
+    .features>summary{justify-content:flex-start}
+    .outcomes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:26px 56px;padding-block:22px 36px}
+    .outcomes h3{font-size:18px}
+    .outcomes p{margin-top:8px;font-size:15px}
+    .product-roadmap{background:var(--pale)}
+    .product-roadmap-caption a{display:inline-flex;align-items:center}
+    .split{display:grid;grid-template-columns:.73fr 1.27fr;gap:clamp(24px,5vw,76px)}
+    .split h2+p{margin-top:18px;max-width:370px}
+    .steps{padding-left:1.4rem}
+    .steps li{padding-left:10px}
+    .steps li::marker{font-size:18px;color:var(--link);font-weight:600}
+    .steps li+li{margin-top:24px}
+    .steps p{margin-top:6px}
+    .questions{padding-top:0}
+    .questions .split{border-top:1px solid var(--line);padding-top:var(--space)}
+    .faq summary{font-size:18px}
+    .faq details:first-child>summary{padding-top:2px}
+    .catcta{display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .catcta p{margin-top:10px}
+    .closing{background:var(--pale);padding-block:52px}
+    .foot{font-size:14px;color:var(--mut);padding:26px 0}
     /* product-roadmap:start */
     .product-roadmap{scroll-margin-top:16px}
     .product-roadmap .sechead{margin-bottom:24px}
@@ -73,82 +179,278 @@
     .product-roadmap-point .product-roadmap-pill{margin-left:12px;width:17rem;border-color:#a5b4fc;background:#fff}
     .product-roadmap-caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 16px;margin-top:4px;color:var(--mut);font-size:.875rem}
     /* product-roadmap:end */
-    .how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto}.how .card{text-align:center}
-    .faq{max-width:760px;margin:0 auto}.faq details{border-bottom:1px solid var(--line);padding:8px 0}.faq summary{cursor:pointer;padding:12px 0;font-size:17px;font-weight:600;line-height:1.5}.faq summary:focus-visible{outline:3px solid #4338ca;outline-offset:3px}.faq p{margin:0 0 16px;font-size:15px;color:#475569;line-height:1.65}.faq a{color:#4338ca;text-decoration:underline;text-underline-offset:3px}.difference{max-width:760px;margin:0 auto}.difference p{font-size:17px;line-height:1.65;color:#475569}.difference p+p{margin-top:16px}.difference strong{color:var(--ink)}
-    .catcta{max-width:960px;margin:0 auto;background:var(--hero-wash);border:1px solid #dbe3f4;border-radius:20px;padding:32px 28px;box-shadow:none;text-align:center}.catcta p{color:var(--mut);margin:8px auto 0;max-width:680px}.catcta .cta{justify-content:center}
-    .catcta h2{font-weight:600}
-    .foot{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--mut);font-size:13px}
-    @media(max-width:900px){.herogrid{grid-template-columns:1fr;gap:24px}.heroright{justify-content:flex-start}}
-    @media(max-width:860px){.outcomes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:720px){.how{grid-template-columns:1fr}.outcomes{gap:24px}}
-    @media(max-width:560px){.outcomes{grid-template-columns:1fr}}
-    @media(max-width:560px){.cta .btn{width:100%}.vhero{max-width:none}section{padding:48px 0}}
-    .vhero .lk{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.btn.purchase-open{height:auto;min-height:44px;padding:10px 16px;font-size:14px;line-height:1.4;border:1px solid #d6ddec;text-align:center;max-width:100%}
     .purchase-dialog{margin:auto;width:calc(100% - 32px);max-width:560px;max-height:calc(100dvh - 32px);padding:24px;border:1px solid #d6ddec;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 72px rgba(15,23,42,.24);overflow:auto}
-    .purchase-dialog::backdrop{background:rgba(15,23,42,.42)}.purchase-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.purchase-head h2{font-weight:600;font-size:24px;line-height:1.3;min-width:0}.btn.purchase-close{width:44px;height:44px;flex:none;padding:0;font-size:27px;line-height:1}.purchase-note{margin:12px 0 20px;color:#475569;font-size:14px}
+    .purchase-dialog::backdrop{background:rgba(15,23,42,.42)}.purchase-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.purchase-head h2{font-weight:600;font-size:24px;line-height:1.3;min-width:0}.btn.purchase-close{width:44px;height:44px;min-height:44px;flex:none;padding:0;font-size:27px;line-height:1}.purchase-note{margin:12px 0 20px;color:#475569;font-size:14px}
     .purchase-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.purchase-dialog label{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:600;min-width:0}.purchase-wide{grid-column:1/-1}.purchase-optional{font-weight:400;color:#5b6c85}.purchase-dialog input,.purchase-dialog textarea{display:block;width:100%;min-width:0;border:1px solid #94a3b8;border-radius:9px;background:#fff;color:#0f172a;padding:10px 12px;font:400 16px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}.purchase-dialog input{min-height:44px}.purchase-dialog textarea{resize:vertical;max-height:240px}.purchase-dialog input:focus,.purchase-dialog textarea:focus{outline:2px solid #4338ca;outline-offset:-2px;box-shadow:none}.purchase-fallback summary:focus-visible,.purchase-fallback a:focus-visible{outline:3px solid #4338ca;outline-offset:3px}
     .purchase-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.purchase-dialog .btn{border:1px solid #d6ddec;transition:none}.purchase-dialog .btn.primary{border-color:transparent}.purchase-dialog .btn.primary:hover{transform:none}.purchase-fallback{border-top:1px solid var(--line);margin-top:20px;padding-top:10px}.purchase-fallback summary{min-height:44px;padding:10px 0;cursor:pointer;color:#334155;font-size:14px;font-weight:600}.purchase-fallback p{font-size:14px;color:#475569;margin:4px 0 12px}.purchase-fallback a{color:#4338ca;text-decoration:underline}.purchase-fallback .btn{margin-top:12px}.purchase-status{font-size:13px;color:#475569;min-height:40px;margin-top:12px}
     @media(max-width:560px){.purchase-dialog{padding:20px}.purchase-fields{grid-template-columns:1fr}.purchase-actions .btn{width:100%}}
     .purchase-dialog[open]{animation:purchase-in .2s cubic-bezier(.16,1,.3,1)}
     .purchase-dialog .btn{transition:color .14s,border-color .14s,background-color .14s}
     @keyframes purchase-in{from{opacity:.65}to{opacity:1}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.purchase-dialog .btn{transition:color .08s,border-color .08s}.purchase-dialog[open]{animation:none}.btn.primary:hover,.card:hover{transform:none}}
-    .author-note{margin-top:12px;font-size:13px;color:var(--mut)}.vchip,.vhero .hd{font-size:12px}.vhero .rw>div:last-child{min-width:0}.vhero .nm{overflow-wrap:anywhere}.vhero .lk{gap:12px}
-    ::selection{background:#dfe3ff;color:#0f172a}input,textarea{caret-color:var(--brand)}
-    @media(max-width:900px){.heroright{justify-content:flex-start}.heroright .vhero{max-width:none}}
-    @media(max-width:720px){:root{--page-gutter:20px}.hero .wrap{padding:24px var(--page-gutter) 28px}.herogrid{margin-top:24px}.shotwrap .wrap{padding:0 var(--page-gutter)}.video{border-radius:12px}.vidnote{font-size:12px}.hero .cta{margin-top:20px;gap:12px}.hero .cta .btn{width:auto;flex:1 1 180px;padding:0 12px;font-size:14px}}
-    .video-help[hidden]{display:none}
-    @media(pointer:coarse){.vhero .lk>a{display:inline-flex;align-items:center;min-height:44px}}
+    .contact{border:1px solid #cdd5e5;padding:0 16px;border-radius:12px;font-weight:600;color:var(--ink)}
+    .contact:hover{border-color:var(--brand)}
+    .purchase-open{margin-top:18px}
+    .product-roadmap .product-roadmap-pill-body{max-width:min(28rem,100vw - 120px)}
+    .product-roadmap .product-roadmap-lane:first-child .product-roadmap-pill{background:var(--brand);border-color:var(--brand)}
+    .product-roadmap-lane:first-child :is(h3,p,.product-roadmap-meta){color:white}
+    .product-roadmap .product-roadmap-lane:nth-child(2) .product-roadmap-pill{background:#e5e9ff}
+    .cases article p{margin:0;color:var(--body)}
+    .cases article h3{margin:8px 0 14px}
+    .cases article .kind{font-size:14px;color:var(--mut)}
+    .cases details[open] article{background:var(--pale);border-radius:12px;margin:12px 0 20px;padding:20px}
+    .cases .case-example{color:var(--body);min-height:270px}
+    .nav[hidden],.nav-toggle[hidden],.adjust label[hidden]{display:none}
+    ::selection{background:#dfe3ff;color:#0f172a}
+    input,textarea{caret-color:var(--brand)}
+    @media(min-width:961px) and (max-width:1100px){
+      .nav{gap:14px;font-size:13px}
+      .contact{padding-inline:10px}
+      .mast{gap:12px}
+      .brand{font-size:19px}
+    }
+    @media(max-width:960px){
+      .mast{flex-wrap:wrap;gap:14px;padding-block:14px}
+      .nav-toggle{display:inline-flex;min-height:44px;padding:8px 16px}
+      .nav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;font-size:15px}
+      .contact{padding:0;border:0;color:var(--link)}
+      .example{padding-inline:16px}
+      .herogrid{gap:26px}
+      .bar{margin-inline:4px;font-size:14px;gap:5px}
+      .example[data-late] .verify{transform:translateX(calc(50% + 4px))}
+      .adjust{font-size:14px}
+      .ship{font-size:14px;gap:6px}
+      .ship::before{width:11px;height:11px}
+      .cta .btn{padding-inline:14px;font-size:14px}
+      .cta .primary::after{display:none}
+      .tour-grid{grid-template-columns:.92fr 1.08fr;column-gap:30px}
+      .tour .intro{font-size:16px}
+      .catcta{flex-direction:column;align-items:flex-start}
+    }
+    @media(max-width:800px){
+      .herogrid,.tour-grid,.cases,.split{grid-template-columns:minmax(0,1fr)}
+      .herogrid{gap:36px;padding:44px 0}
+      .herogrid,.tour-grid,.split,.sechead,.cases,.features,.catcta,#release-title{max-width:600px;margin-inline:auto}
+      .tour-grid,.split,.catcta{align-items:start}
+      h1{max-width:10em;font-size:clamp(38px,7vw,54px)}
+      .lead,.tour .intro,.split h2+p{max-width:none}
+      .lead{margin:16px 0 22px}
+      .nav{max-width:600px;margin:auto}
+      .tour-grid{gap:24px}
+      .tour h2{max-width:none}
+      .shotwrap{grid-area:auto}
+      .tour .intro:first-child{margin:0}
+      .outcomes{grid-template-columns:1fr}
+      .cases{margin-block:16px 28px}
+      .split{gap:30px}
+      .questions .split{gap:24px}
+      .closing{padding-block:40px}
+      .product-roadmap .product-roadmap-pill-body{max-width:min(28rem,100vw - 144px)}
+      .product-roadmap .product-roadmap-chart{--lane:9rem}
+      .faq summary{font-size:17px}
+    }
+    @media(max-width:560px){
+      .logo{width:35px;height:35px}
+      .brand{font-size:19px}
+      .nav{grid-template-columns:1fr;gap:0}
+      .herogrid{gap:30px;padding:36px 0 40px}
+      h1{font-size:clamp(35px,10.4vw,48px)}
+      .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+      .cta .btn{padding-inline:6px;gap:4px}
+      .example{padding-inline:12px;border-radius:16px}
+      .example figcaption{font-size:12px;padding:14px 0}
+      .example figcaption b{font-size:16px}
+      .week{grid-template-rows:33px repeat(4,42px);padding-bottom:4px}
+      .weekday{line-height:32px}
+      .bar{height:32px;margin-inline:3px;gap:5px;font-size:13px}
+      .bar svg{width:15px;height:15px}
+      .ship{font-size:12px;gap:5px}
+      .ship::before{width:9px;height:9px;border-radius:2px}
+      .example[data-late] .verify{transform:translateX(calc(50% + 3px))}
+      .adjust{min-height:58px;font-size:13px;gap:0;padding:7px 0}
+      .adjust label{gap:7px}
+      .adjust input{width:36px;height:22px}
+      .adjust input::before{width:16px;height:16px}
+      .adjust input:checked::before{transform:translateX(14px)}
+      .product-roadmap .product-roadmap-pill-body{max-width:min(15.5rem,100vw - 132px)}
+      .product-roadmap .product-roadmap-chart{--lane:10rem}
+      .faq p{font-size:15px}
+      .video{border-radius:12px}
+      .video-cover img{width:172%;max-width:none;object-fit:cover;object-position:center 55%;left:-24%}
+      .video-start{min-height:44px;padding:8px 12px;font-size:14px}
+      .purchase-open{width:100%}
+    }
+    @media(max-width:365px){
+      :root{--gutter:16px}
+      .bar svg{display:none}
+      .ship{font-size:11px}
+      .ship::before{width:7px;height:7px}
+      .example figcaption{font-size:11px}
+      .example figcaption b{font-size:15px}
+      .adjust{font-size:12px}
+      .adjust label{gap:5px}
+      .product-roadmap .product-roadmap-chart{--lane:11rem}
+      .product-roadmap .product-roadmap-point .product-roadmap-pill{width:15rem}
+    }
+    @media(prefers-color-scheme:dark){
+      :root{color-scheme:dark;--paper:#121727;--pale:#1b2236;--hero-wash:#1d263b;--ink:#f4f6ff;--body:#ced6eb;--mut:#b5c0db;--line:#35425c;--link:#b4bdff}
+      .btn.primary{background:#5547d6}
+      .btn.ghost,.product-roadmap-month{background:#222d43;color:var(--ink);border-color:#546384}
+      .btn.ghost:hover,.contact:hover{background:#343e5a;color:var(--ink);border-color:var(--link)}
+      .contact{border-color:#546384}
+      .ship{color:#8ce5ca}
+      .adjust input:checked{background:#7065ee}
+      .product-roadmap-axis,.product-roadmap-range{color:var(--ink)}
+      .product-roadmap-chart{background:var(--paper)}
+      .product-roadmap-pill,.product-roadmap-point .product-roadmap-pill,.product-roadmap .product-roadmap-lane:nth-child(2) .product-roadmap-pill{background:#283254;border-color:#536593}
+      .product-roadmap-pill p,.product-roadmap-meta{color:var(--body)}
+      .product-roadmap-scroll{scrollbar-color:#6679b5 #26314a}
+      .purchase-dialog{background:var(--pale);border-color:#546384}
+      .purchase-dialog :is(.purchase-note,.purchase-optional,.purchase-status,.purchase-fallback p,.purchase-fallback summary){color:var(--body)}
+      .purchase-dialog :is(input,textarea){background:var(--paper);color:var(--ink);border-color:#7989a9;caret-color:var(--link)}
+      .purchase-dialog .purchase-fallback a{color:var(--link)}
+      .purchase-dialog :is(input,textarea):focus{outline-color:var(--link)}
+      a:focus-visible,summary:focus-visible,button:focus-visible,.btn:focus-visible,.product-roadmap-month:focus-visible,.product-roadmap-scroll:focus-visible{outline-color:#bbc6ff}
+      .purchase-fallback summary:focus-visible,.purchase-fallback a:focus-visible{outline-color:var(--link)}
+      .video-start:focus-visible{outline-color:#4338ca;background:#4338ca;box-shadow:0 0 0 4px white}
+    }
+    @media(pointer:coarse){.byline a,.faq a,.steps a{display:inline-flex;align-items:center;min-height:44px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.purchase-dialog .btn{transition:color .08s,border-color .08s}.purchase-dialog[open]{animation:none}.verify,.ship,.adjust input::before{transition:none}}
+    @media(forced-colors:active){.adjust input{appearance:auto}.adjust input::before{display:none}.bar,.ship{border:1px solid CanvasText}}
   </style>
 </head>
 <body>
-  <header class="hero"><div class="wrap">
-    <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M4 12h14M4 17h6"/></svg></div><span class="vchip">Roadmap</span></div>
-    <div class="herogrid">
-      <div>
-        <h1>Дорожная карта — Roadmap v19.0</h1>
-        <p class="lead">Задачи из Jira, сроки и команда — в одном плане. Гант, Канбан и Скрам в браузере, без установки. План сохраняется в файл.</p>
-        <div class="cta"><a class="btn primary" href="app.html">Открыть демо</a><a class="btn ghost" href="catalog.html">Каталог функций</a><a class="story-link" href="https://vc.ru/life/3012066-planirovschik-dorozhnykh-kart-v-odnom-html-fayle" target="_blank" rel="noopener">Как появился проект</a><a class="story-link" href="#product-roadmap">История развития</a></div>
+  <header class="hero">
+    <div class="wrap">
+      <div class="mast">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M4 12h14M4 17h6"/></svg></div>
+          <span class="ver">Roadmap v19.1</span>
+        </div>
+        <button class="nav-toggle btn ghost" type="button" aria-controls="sections" aria-expanded="false" hidden>Меню</button>
+        <nav class="nav" id="sections" aria-label="Разделы страницы">
+          <a href="#tour">Видео</a>
+          <a href="#release-title">Возможности</a>
+          <a class="story-link" href="#product-roadmap">История развития</a>
+          <a class="story-link" href="https://vc.ru/life/3012066-planirovschik-dorozhnykh-kart-v-odnom-html-fayle" target="_blank" rel="noopener">Как появился проект</a>
+          <a href="#faq-title">Вопросы</a>
+          <a class="contact" href="#author">Связаться с автором</a>
+        </nav>
       </div>
-      <aside class="heroright" id="author" aria-label="Связаться с автором"><div class="vhero"><div class="hd">Автор проекта</div><div class="rw"><div class="vava">ВУ<img src="avatar.jpg" alt="Владимир Учинин" width="64" height="64" onerror="this.remove()"></div><div><div class="nm">Владимир Учинин</div><div class="rl">Владелец продукта</div></div></div><div class="lk"><a href="mailto:uchv@ya.ru">uchv@ya.ru</a><button class="btn ghost purchase-open" id="purchase-open" type="button" aria-haspopup="dialog" aria-controls="purchase-dialog">Запросить рабочую версию</button></div><p class="author-note">Расскажите, для какой команды нужен план.</p></div></aside>
+      <div class="herogrid">
+        <div>
+          <h1>План команды в одном файле</h1>
+          <p class="lead">На встрече видно, кто ждет ответа и что задерживает релиз. Сохраните план в HTML и откройте его в браузере даже без интернета.</p>
+          <div class="cta">
+            <a class="btn primary" href="app.html">Открыть демо</a>
+            <a class="btn ghost" href="catalog.html">Каталог функций</a>
+          </div>
+        </div>
+        <figure class="example" id="sprint">
+          <figcaption><b>Релиз приложения</b><span>Пример спринта</span></figcaption>
+          <div class="week" aria-hidden="true">
+            <div class="weekday" style="grid-column:1">Пн</div>
+            <div class="weekday" style="grid-column:2">Вт</div>
+            <div class="weekday" style="grid-column:3">Ср</div>
+            <div class="weekday" style="grid-column:4">Чт</div>
+            <div class="weekday" style="grid-column:5">Пт</div>
+            <div class="bar design"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5z"></path></svg>Макет</div>
+            <div class="bar build"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6M10 15v6"></path></svg>Сборка</div>
+            <div class="bar verify"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Проверка</div>
+            <div class="ship">Релиз</div>
+          </div>
+          <div class="adjust">
+            <label hidden><input type="checkbox" role="switch" id="extra-day" aria-controls="sprint-result">Еще день на сборку</label>
+            <output id="sprint-result" for="extra-day" aria-live="polite" aria-atomic="true"><span class="sr">Макет с понедельника по вторник. Сборка со вторника по среду. Проверка со среды по четверг. </span><span class="release-day">Релиз в четверг</span></output>
+          </div>
+        </figure>
+      </div>
     </div>
-  </div></header>
-
-  <div class="shotwrap"><div class="wrap">
-    <div class="video" id="demo-player">
-        <video id="demo-video" controls playsinline preload="none" width="1440" height="810" poster="catalog-img/f01_light.webp" aria-label="Демонстрация возможностей Roadmap"><source src="media/roadmap-demo.mp4" type="video/mp4">Ваш браузер не воспроизводит MP4. <a href="media/roadmap-demo.mp4" download>Скачать демо-ролик</a>.</video>
-      <div class="video-cover" id="demo-cover" hidden><img id="demo-poster" src="catalog-img/f01_light.webp" width="1440" height="913" alt="" decoding="sync"><button class="btn primary video-start" id="demo-play" type="button" aria-controls="demo-video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l14-8z"/></svg><span>Смотреть ролик · 2 минуты</span></button></div>
-    </div>
-    <div id="demo-video-status" class="video-help video-status" role="status" aria-live="polite"></div>
-    <div id="demo-video-fallback" class="video-help" hidden><a href="media/roadmap-demo.mp4" target="_blank" rel="noopener">Открыть MP4 ↗</a><a href="media/roadmap-demo.mp4" download>Скачать ролик</a></div>
-  </div></div>
-
+    <div class="tour" id="tour"><div class="wrap tour-grid">
+      <h2>Откройте план на встрече</h2>
+      <div class="shotwrap">
+        <div class="video" id="demo-player">
+            <video id="demo-video" controls playsinline preload="none" width="1440" height="810" poster="catalog-img/f01_light.webp" aria-label="Демонстрация возможностей Roadmap"><source src="media/roadmap-demo.mp4" type="video/mp4">Ваш браузер не воспроизводит MP4. <a href="media/roadmap-demo.mp4" download>Скачать демо-ролик</a>.</video>
+          <div class="video-cover" id="demo-cover" hidden><img id="demo-poster" src="catalog-img/f01_light.webp" width="1440" height="913" alt="" decoding="sync"><button class="btn primary video-start" id="demo-play" type="button" aria-controls="demo-video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l14-8z"/></svg><span>Смотреть ролик · 2 минуты</span></button></div>
+        </div>
+        <div id="demo-video-status" class="video-help video-status" role="status" aria-live="polite"></div>
+        <div id="demo-video-fallback" class="video-help" hidden><a href="media/roadmap-demo.mp4" target="_blank" rel="noopener">Открыть MP4 ↗</a><a href="media/roadmap-demo.mp4" download>Скачать ролик</a></div>
+      </div>
+      <div class="tour-copy">
+        <p class="intro">Покажите команде, какие задачи связаны. Если сборка затянулась, обсудите, когда начать проверку и кто ее проведет. Запишите решение в карточке.</p>
+        <p class="intro">Файл ведет один человек. Чтобы передать работу коллеге, сохраните план и отправьте ему последнюю копию. Правки в разных копиях не объединяются.</p>
+        <aside id="author" aria-label="Связаться с автором">
+          <div class="byline">
+            <div class="vava" aria-hidden="true">ВУ<img src="avatar.jpg" alt="" width="64" height="64" onerror="this.remove()"></div>
+            <div><strong>Владимир Учинин</strong><span>Автор Roadmap · </span><a href="mailto:uchv@ya.ru">uchv@ya.ru</a></div>
+          </div>
+          <button class="btn ghost purchase-open" id="purchase-open" type="button" aria-haspopup="dialog" aria-controls="purchase-dialog">Запросить рабочую версию</button>
+        </aside>
+      </div>
+    </div></div>
+  </header>
 
   <main>
-    <section aria-labelledby="release-title"><div class="wrap"><div class="sechead"><h2 id="release-title">Что умеет Roadmap</h2><p>Отдельная задача, план проекта и работа команды в одном приложении.</p></div><ol class="outcomes">
-<li><h3>Задачи и сроки</h3><p>Весь план рядом с календарем: исполнители, статусы, связи и важные даты. Меняйте сроки перетаскиванием, находите нужное поиском и фильтрами.</p></li>
-<li><h3>Работа с Jira</h3><p>Импортируйте задачи из CSV или подключите Jira Server/Data Center по личному токену. Проверяйте изменения до импорта. В плане задачи с указанным родителем остаются в своей Story.</p></li>
-<li><h3>Канбан и Скрам</h3><p>Двигайте карточки по статусам и спринтам. Сравните варианты спринта и проверьте загрузку с учетом отпусков до переноса задач.</p></li>
-<li><h3>Сохранение и защита</h3><p>Рабочий HTML хранит программу и план вместе; PIN защищает копию. Отменяйте правки, сохраняйте версии и собирайте архив недели.</p></li>
-<li><h3>Обновление без потери плана</h3><p>В PIN-копии нажмите «Обновления» и выберите папку файла. Программа создаст два резерва, проверит данные и обновит тот же HTML. План и PIN остаются у вас. Без доступа к папке — скачивание отдельной копии.</p></li>
-<li><h3>Что сегодня и успеваем ли</h3><p>В «Моем дне» видно, кто ждет ответа и что пора проверить. Сводка и прогноз помогут разобраться с просрочками, зависимостями и перегрузом.</p></li>
-<li><h3>План и факт</h3><p>Сравнивайте базовые и текущие сроки, причины сдвигов и готовность по неделям. Таймлапс показывает изменения плана. Когда накопится история, приложение покажет две расчетные даты — по нынешнему темпу работы.</p></li>
-<li><h3>Встречи и отчеты</h3><p>На встрече запишите решение, следующий шаг, исполнителя и срок. Итоги можно выгрузить в PNG или PDF. Режим витрины листает экраны для ТВ.</p></li>
-<li><h3>Календарь и обмен</h3><p>Импортируйте события ICS или выгрузите даты с напоминанием за три дня до вехи и релиза. Передайте отчет, рабочую копию или ссылку на задачу Jira.</p></li>
-<li><h3>Настройка под команду</h3><p>Свои статусы, поля и темы. Скрывайте ненужные поля без потери значений, пользуйтесь командами и шпаргалкой клавиш.</p></li>
-<li><h3>Свободный холст</h3><p>Разложите задачи, стикеры и идеи, добавьте стрелки и комментарии. Карточки связаны с тем же планом; стрелки холста не меняют сроки.</p></li>
-<li><h3>Бюджет, цели и риски</h3><p>Сопоставьте оценки и фактические часы, расходы и бюджет. Свяжите задачи с целями и ведите риски — когда это нужно вашему процессу.</p></li>
-    </ol></div></section>
+    <section aria-labelledby="release-title"><div class="wrap">
+      <h2 id="release-title">Одна задача глазами команды</h2>
+      <div class="cases">
+        <div>
+          <details name="case" open>
+            <summary>Кто ждет моего ответа?</summary>
+            <p>Откройте «Мой день» на Канбане. Найдите вопрос, который мешает продолжить работу, и запишите ответ прямо в карточке задачи.</p>
+            <article>
+              <p class="kind">Вопрос разработчика</p>
+              <h3>«Что делать, если товара нет?»</h3>
+              <p>Владелец продукта предлагает показать доступные замены. Закрепите ответ как решение. При проверке корзины команда сможет свериться с ним.</p>
+            </article>
+          </details>
+          <details name="case">
+            <summary>Что войдет в спринт?</summary>
+            <p>В разделе «Скрам» нажмите «Собрать спринт». Отметьте задачи, без которых не достичь цели. Сравните варианты с учетом отпусков и загрузки.</p>
+            <article>
+              <p class="kind">Пример расчета загрузки</p>
+              <h3>Из пяти дней остаются два</h3>
+              <p>В пятницу разработчик в отпуске. Половину остальных четырех дней он занят в другом проекте. На корзину остается два дня. Что перенесем в следующий спринт?</p>
+            </article>
+          </details>
+          <details name="case">
+            <summary>Как проверить результат?</summary>
+            <p>В карточке задачи откройте «Вопросы и приемка». Перенесите решение в приемку, проверьте результат и запишите, что получилось.</p>
+            <article>
+              <p class="kind">Пример приемки корзины</p>
+              <h3>Покупатель видит замену?</h3>
+              <p>Откройте заказ с товаром, который закончился. Если замен нет, выберите «Нужна доработка», запишите результат и создайте связанную задачу по замечанию.</p>
+            </article>
+          </details>
+        </div>
+      </div>
+      <details class="features">
+        <summary>Все возможности по темам</summary>
+        <ol class="outcomes">
+          <li><h3>Задачи и сроки</h3><p>На диаграмме Ганта видно, какие задачи зависят друг от друга. Чтобы изменить срок, перетащите полосу задачи по календарю.</p></li>
+          <li><h3>Работа с Jira</h3><p>Загрузите CSV или подключите Jira Server/Data Center по личному токену. До импорта сравните изменения с планом. Подзадачи с указанным родителем останутся внутри своей Story.</p></li>
+          <li><h3>Канбан и Скрам</h3><p>Двигайте карточки по статусам, сравнивайте варианты спринта. Переносы можно применить и отменить вместе.</p></li>
+          <li><h3>Сохранение и защита</h3><p>В рабочем HTML хранятся программа и план. Можно отменить правки, сохранить версию, собрать архив недели и защитить копию с помощью PIN.</p></li>
+          <li><h3>Обновление без потери плана</h3><p>Перед заменой PIN-копии Roadmap создаст два резерва в зашифрованном виде и проверит данные. План и PIN остаются у вас. Без доступа к папке скачайте отдельную копию.</p></li>
+          <li><h3>План на день и прогноз</h3><p>В «Моем дне» собраны вопросы, просроченные обещания и задачи на приемку. Прогноз учитывает ваши оценки и доступность исполнителей. Точная дата не гарантирована.</p></li>
+          <li><h3>План и факт</h3><p>Сравните сроки с исходным планом, разберите причины сдвигов и посмотрите, как менялась готовность по неделям. Когда накопится история, вы увидите две расчетные даты при текущем темпе работы.</p></li>
+          <li><h3>Встречи и отчеты</h3><p>Запишите решение, исполнителя и срок. Сохраните итоги в PNG или PDF. На большом экране витрина сама переключает виды плана.</p></li>
+          <li><h3>Календарь и обмен</h3><p>Загрузите события из ICS или выгрузите даты с напоминанием за три дня до вехи и релиза. Коллеге можно отправить ссылку на задачу Jira.</p></li>
+          <li><h3>Настройка под команду</h3><p>Задайте свои статусы и поля, выберите тему. Скрытые поля сохраняют значения. Задачи и команды можно найти через поиск.</p></li>
+          <li><h3>Свободный холст</h3><p>Разложите карточки задач и стикеры на холсте. Добавьте комментарии и стрелки. Стрелки на холсте не меняют сроки задач.</p></li>
+          <li><h3>Бюджет, цели и риски</h3><p>Сопоставьте оценки с фактическими часами, а расходы с бюджетом. Укажите, для какой цели нужна задача и что может помешать ее выполнить.</p></li>
+        </ol>
+      </details>
+    </div></section>
 
     <section class="alt product-roadmap" id="product-roadmap" aria-labelledby="product-roadmap-title">
       <div class="wrap">
         <div class="sechead">
           <h2 id="product-roadmap-title">Как развивался Roadmap</h2>
-          <p>Листайте вправо от новых выпусков к ранним.</p>
+          <p><time datetime="2026-12-27">27 декабря</time> в версии 19.1 появился поиск по инструкциям в каталоге. Чтобы посмотреть прежние выпуски, выберите месяц или прокрутите шкалу вправо.</p>
         </div>
         <figure>
           <div class="product-roadmap-tools">
-            <span class="product-roadmap-range" id="product-roadmap-range" aria-label="Видимый период">Июль – ноябрь 2026</span>
+            <span class="product-roadmap-range" id="product-roadmap-range" aria-label="Видимый период">Июль – декабрь 2026</span>
             <div class="product-roadmap-nav" hidden>
               <select class="product-roadmap-month" aria-label="Перейти к месяцу" aria-controls="product-roadmap-scroll">
                 <option value="">К месяцу</option>
@@ -160,71 +462,89 @@
             </div>
           </div>
           <div class="product-roadmap-scroll" id="product-roadmap-scroll" role="region" tabindex="0" aria-label="Календарная шкала выпусков" aria-describedby="product-roadmap-range">
-            <div class="product-roadmap-chart" data-scale-start="2026-07-23" data-scale-end="2026-11-22" style="--span-days:122">
+            <div class="product-roadmap-chart" data-scale-start="2026-07-23" data-scale-end="2026-12-26" style="--span-days:156">
               <div class="product-roadmap-axis" aria-hidden="true">
-                <time datetime="2026-11-22" style="--offset:0">22 ноя</time>
-                <time datetime="2026-11-15" style="--offset:7">15 ноя</time>
-                <time datetime="2026-11-08" style="--offset:14">8 ноя</time>
-                <time datetime="2026-11-01" style="--offset:21">1 ноя</time>
-                <time datetime="2026-10-25" style="--offset:28">25 окт</time>
-                <time datetime="2026-10-18" style="--offset:35">18 окт</time>
-                <time datetime="2026-10-11" style="--offset:42">11 окт</time>
-                <time datetime="2026-10-04" style="--offset:49">4 окт</time>
-                <time datetime="2026-09-27" style="--offset:56">27 сен</time>
-                <time datetime="2026-09-20" style="--offset:63">20 сен</time>
-                <time datetime="2026-09-13" style="--offset:70">13 сен</time>
-                <time datetime="2026-09-06" style="--offset:77">6 сен</time>
-                <time datetime="2026-08-30" style="--offset:84">30 авг</time>
-                <time datetime="2026-08-23" style="--offset:91">23 авг</time>
-                <time datetime="2026-08-16" style="--offset:98">16 авг</time>
-                <time datetime="2026-08-09" style="--offset:105">9 авг</time>
-                <time datetime="2026-08-02" style="--offset:112">2 авг</time>
-                <time datetime="2026-07-23" style="--offset:122">23 июл</time>
+                <time datetime="2026-12-26" style="--offset:0">26 дек</time>
+                <time datetime="2026-12-19" style="--offset:7">19 дек</time>
+                <time datetime="2026-12-12" style="--offset:14">12 дек</time>
+                <time datetime="2026-12-05" style="--offset:21">5 дек</time>
+                <time datetime="2026-11-22" style="--offset:34">22 ноя</time>
+                <time datetime="2026-11-15" style="--offset:41">15 ноя</time>
+                <time datetime="2026-11-08" style="--offset:48">8 ноя</time>
+                <time datetime="2026-11-01" style="--offset:55">1 ноя</time>
+                <time datetime="2026-10-25" style="--offset:62">25 окт</time>
+                <time datetime="2026-10-18" style="--offset:69">18 окт</time>
+                <time datetime="2026-10-11" style="--offset:76">11 окт</time>
+                <time datetime="2026-10-04" style="--offset:83">4 окт</time>
+                <time datetime="2026-09-27" style="--offset:90">27 сен</time>
+                <time datetime="2026-09-20" style="--offset:97">20 сен</time>
+                <time datetime="2026-09-13" style="--offset:104">13 сен</time>
+                <time datetime="2026-09-06" style="--offset:111">6 сен</time>
+                <time datetime="2026-08-30" style="--offset:118">30 авг</time>
+                <time datetime="2026-08-23" style="--offset:125">23 авг</time>
+                <time datetime="2026-08-16" style="--offset:132">16 авг</time>
+                <time datetime="2026-08-09" style="--offset:139">9 авг</time>
+                <time datetime="2026-08-02" style="--offset:146">2 авг</time>
+                <time datetime="2026-07-23" style="--offset:156">23 июл</time>
               </div>
               <ol class="product-roadmap-lanes" role="list">
-                <li class="product-roadmap-lane product-roadmap-point" data-start="2026-11-22" data-end="2026-11-22" style="--offset:0;--days:0;--row:0">
+                <li class="product-roadmap-lane product-roadmap-point" data-start="2026-12-26" data-end="2026-12-26" style="--offset:0;--days:0;--row:0">
+                  <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
+                    <span class="product-roadmap-meta"><time datetime="2026-12-26">26 декабря</time><span>v19.0</span></span>
+                    <h3>Разобрать вопросы команды</h3>
+                    <p>В «Моем дне» видно, кто ждет ответа и что пора проверить.</p>
+                  </div></div>
+                </li>
+                <li class="product-roadmap-lane" data-start="2026-11-23" data-end="2026-12-24" style="--offset:2;--days:31;--row:1">
+                  <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
+                    <span class="product-roadmap-meta"><span><time datetime="2026-11-23">23 ноября</time> – <time datetime="2026-12-24">24 декабря</time></span><span>v18.7–v18.9</span></span>
+                    <h3>Сверить план с Jira</h3>
+                    <p>Список и Гант показывают задачи внутри одной Story в одинаковом порядке.</p>
+                  </div></div>
+                </li>
+                <li class="product-roadmap-lane product-roadmap-point" data-start="2026-11-22" data-end="2026-11-22" style="--offset:34;--days:0;--row:0">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><time datetime="2026-11-22">22 ноября</time><span>v18.4–v18.6</span></span>
                     <h3>Обновить файл и сохранить правки</h3>
                     <p>Черновик остается при сбое скачивания. Дата автокопии видна.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-11-18" data-end="2026-11-22" style="--offset:0;--days:4;--row:1">
+                <li class="product-roadmap-lane" data-start="2026-11-18" data-end="2026-11-22" style="--offset:34;--days:4;--row:1">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-11-18">18</time>–<time datetime="2026-11-22">22 ноября</time></span><span>v18.0–v18.3</span></span>
                     <h3>Задачи внутри Story</h3>
                     <p>Доска компактнее.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-10-21" data-end="2026-11-18" style="--offset:4;--days:28;--row:1">
+                <li class="product-roadmap-lane" data-start="2026-10-21" data-end="2026-11-18" style="--offset:38;--days:28;--row:1">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-10-21">21 октября</time> – <time datetime="2026-11-18">18 ноября</time></span><span>v17.17–v17.33</span></span>
                     <h3>Собрать отчет по выбранным задачам</h3>
                     <p>Фильтры действуют в отчете. Плановые и фактические даты раздельны.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-10-01" data-end="2026-10-18" style="--offset:35;--days:17;--row:0">
+                <li class="product-roadmap-lane" data-start="2026-10-01" data-end="2026-10-18" style="--offset:69;--days:17;--row:0">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-10-01">1</time>–<time datetime="2026-10-18">18 октября</time></span><span>v17.0–v17.15</span></span>
                     <h3>Переносить весь план одним файлом</h3>
                     <p>Задачи, архив и точки возврата в HTML. Копию можно защитить PIN.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-09-19" data-end="2026-09-27" style="--offset:56;--days:8;--row:1">
+                <li class="product-roadmap-lane" data-start="2026-09-19" data-end="2026-09-27" style="--offset:90;--days:8;--row:1">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-09-19">19</time>–<time datetime="2026-09-27">27 сентября</time></span><span>v16.1.0–v16.7.1</span></span>
                     <h3>Заметить риск срыва сроков</h3>
                     <p>Понятны причины риска и загрузка команды.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-08-19" data-end="2026-09-06" style="--offset:77;--days:18;--row:0">
+                <li class="product-roadmap-lane" data-start="2026-08-19" data-end="2026-09-06" style="--offset:111;--days:18;--row:0">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-08-19">19 августа</time> – <time datetime="2026-09-06">6 сентября</time></span><span>v15.0–v15.9</span></span>
                     <h3>Начать со своих задач из Jira</h3>
                     <p>Предпросмотр импорта и подсказки для первого плана.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-07-23" data-end="2026-07-31" style="--offset:114;--days:8;--row:1">
+                <li class="product-roadmap-lane" data-start="2026-07-23" data-end="2026-07-31" style="--offset:148;--days:8;--row:1">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-07-23">23</time>–<time datetime="2026-07-31">31 июля</time></span><span>v13.5.0–v14.6</span></span>
                     <h3>Вести дорожную карту без установки</h3>
@@ -235,7 +555,7 @@
             </div>
           </div>
           <figcaption class="product-roadmap-caption">
-            <span>Точка: один день. Полосы: периоды между выпусками.</span>
+            <span>Точка отмечает один день, полоса показывает период между выпусками.</span>
             <a class="story-link" href="RELEASE_NOTES.md">Заметки о выпусках</a>
           </figcaption>
         </figure>
@@ -312,29 +632,37 @@
       </script>
     </section>
 
-    <section class="alt" aria-labelledby="difference-title"><div class="wrap"><div class="sechead"><h2 id="difference-title">Чем удобен такой формат</h2></div><div class="difference"><p><strong>Несколько видов, одни и те же задачи.</strong> Переключайтесь между списком, календарем, Канбаном и Скрамом. Не нужно переносить задачи из одного вида в другой или вести несколько планов.</p><p><strong>От короткого списка до подробного проекта.</strong> Начните с задач и сроков. Когда понадобится — добавьте связи, спринты, сведения о команде и свои поля.</p><p><strong>Рабочий план остается у вас.</strong> Сохраненную копию можно открыть без интернета или взять на другой компьютер. Это личный рабочий файл, а не общий документ с одновременным редактированием.</p></div></div></section>
-
-    <section aria-labelledby="more-title"><div class="wrap"><div class="sechead"><h2 id="more-title">Когда нужно больше, чем список задач</h2></div><div class="difference"><p>Проверьте загрузку команды, оцените сроки с учетом связей и сравните варианты плана. Прогноз опирается на ваши оценки и доступность исполнителей, а не гарантирует дату.</p><p>Для обсуждения результатов есть сводки, отчеты и выбранные фрагменты плана. Дополнительные инструменты помогают связать работу с целями, вести риски и сопоставлять расходы с бюджетом.</p></div></div></section>
-
-    <section><div class="wrap"><div class="sechead"><h2>Как начать</h2><p>Познакомьтесь с приложением, затем соберите свой первый план.</p></div><div class="how">
-      <article class="card"><h3>1. Посмотрите пример</h3><p>В демо откройте карточку задачи, календарь, Канбан и Скрам. Выберите вид, с которым вам удобнее работать.</p></article>
-      <article class="card"><h3>2. Обсудите свой план</h3><p>Расскажите автору, как работает ваша команда. Уточните цену рабочей версии, обновления и поддержку.</p></article>
-      <article class="card"><h3>3. Начните с ближайшей недели</h3><p>Добавьте задачи или загрузите их из Jira, укажите сроки и исполнителей. Дайджест соберет ближайшие дела и просрочку. Сохраните рабочий файл.</p></article>
-    </div></div></section>
-
-    <section aria-labelledby="faq-title"><div class="wrap"><div class="sechead"><h2 id="faq-title">Перед началом работы</h2></div><div class="faq">
-      <details><summary>Можно работать вместе с командой?</summary><p>Да. Один участник ведет рабочий HTML, собирает вопросы, записывает ответы и результаты приемки. Для передачи работы сохраните файл и передайте последнюю копию. Одновременного редактирования и автоматической синхронизации между компьютерами нет.</p></details>
-      <details><summary>Нужна ли Jira?</summary><p>Нет, задачи можно добавлять вручную. Если они уже есть в Jira, начните с выгрузки CSV. Прямой обмен с Jira требует настройки; автоматический обмен работает, только если вы его включили. Переносы между спринтами в Roadmap не отправляются в Jira.</p></details>
-      <details><summary>Как не потерять изменения?</summary><p>Сохраняйте рабочий файл после правок. Он содержит программу, план, архив задач и статистику готовности. Если браузер скачал новую копию, продолжайте работу с ней. Перед очисткой проекта сохраните резервную копию: отчет не заменяет рабочий HTML, а JSON не содержит само приложение.</p></details>
-      <details><summary>Что увидит человек, которому я отправлю план?</summary><p>Можно отправить отчет, презентацию с выбранными задачами или полный рабочий файл. Перед отправкой проверьте состав: названия задач, ключи Jira и метки могут содержать внутреннюю информацию. Не публикуйте личный рабочий файл, даже с PIN. Защищенная копия шифруется при сохранении, но четырехзначный PIN можно подобрать; обычный HTML и отдельные выгрузки не защищены.</p></details>
-      <details><summary>Можно работать без интернета?</summary><p>Да, с сохраненным рабочим файлом. Интернет нужен для сайта, видео и обмена с Jira.</p></details>
-      <details><summary>Чем демо отличается от моего плана?</summary><p>В демо вымышленные задачи для знакомства. Оно не записывает изменения в ваш рабочий файл. Свой план ведите в рабочей версии; цену, обновления и поддержку можно <a href="#author">обсудить с автором</a>.</p></details>
-    </div></div></section>
-
-    <section><div class="wrap"><div class="catcta"><h2>Посмотрите, подойдет ли вам Roadmap</h2><p>Попробуйте план на примере команды или найдите в каталоге то, что поможет в вашей работе.</p><div class="cta"><a class="btn primary" href="app.html">Попробовать демо</a><a class="btn ghost" href="catalog.html">Посмотреть возможности</a></div></div></div></section>
+    <section class="alt" aria-labelledby="difference-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="difference-title">Как начать со своим проектом</h2>
+          <p>Для знакомства откройте демо с вымышленными задачами. Свой план ведите в рабочем файле.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Запросите рабочую версию</h3><p><a href="#author">Напишите автору</a> и уточните цену, условия обновления и поддержки. Расскажите, для какой команды нужен план.</p></li>
+          <li><h3>Добавьте задачи на неделю</h3><p>Введите их вручную или загрузите CSV из Jira. Укажите исполнителей и даты. На доске появятся те же задачи, что и в списке.</p></li>
+          <li><h3>Сохраните HTML</h3><p>Программа, задачи и история останутся в одном файле. Его можно открыть в браузере на другом компьютере без установки.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="questions" aria-labelledby="faq-title"><div class="wrap split">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <div class="faq">
+        <details><summary>Могут ли несколько человек править план сразу?</summary><p>Одновременного редактирования и автоматической синхронизации между компьютерами нет. Выберите одного участника, который ведет файл. Чтобы передать эту роль, отправьте коллеге последнюю сохраненную копию.</p></details>
+        <details><summary>Обязательно подключать Jira?</summary><p>Нет, можно вести задачи вручную или загрузить CSV. Для прямого подключения нужна настройка, автоматический обмен работает, только если вы его включили. Переносы между спринтами в Roadmap не отправляются в Jira.</p></details>
+        <details><summary>Как не потерять изменения?</summary><p>Сохраняйте рабочий файл после правок. Он содержит программу, план, архив задач и статистику готовности. Если браузер скачал новую копию, продолжайте работу с ней.</p><p>Перед очисткой проекта сохраните резервную копию HTML. Отчет не заменяет план, а JSON не содержит само приложение.</p></details>
+        <details><summary>Что можно отправить коллегам?</summary><p>Для обсуждения выберите задачи и выгрузите отчет или презентацию. Проверьте названия, ключи Jira и метки. Они могут содержать внутренние данные.</p><p>Полный HTML включает весь план и историю. Не публикуйте личный рабочий файл, даже с PIN. Защищенная копия шифруется при сохранении, но четырехзначный PIN можно подобрать. Помните, что обычный HTML и отдельные выгрузки не защищены.</p></details>
+        <details><summary>Когда понадобится интернет?</summary><p>Сохраненный рабочий файл открывается без сети. Подключение понадобится для сайта, видео, загрузки обновлений и обмена с Jira.</p></details>
+        <details><summary>Можно ли в демо вести свой проект?</summary><p>В демо вымышленные задачи для знакомства. Оно не записывает изменения в ваш рабочий файл. Цену рабочей версии, обновления и поддержку можно <a href="#author">обсудить с автором</a>.</p></details>
+      </div>
+    </div></section>
+    <section class="closing"><div class="wrap catcta">
+      <div><h2>Проверьте сроки в демо</h2><p>Перенесите задачу на диаграмме Ганта и проверьте сроки в карточке.</p></div>
+      <div class="cta"><a class="btn primary" href="app.html">Открыть демо</a><a class="btn ghost" href="catalog.html">Каталог функций</a></div>
+    </div></section>
   </main>
 
-  <footer class="foot"><div class="wrap">Roadmap v19.0 · Владимир Учинин</div></footer>
+  <footer class="foot"><div class="wrap">Roadmap v19.1 · Владимир Учинин</div></footer>
   <dialog class="purchase-dialog" id="purchase-dialog" aria-labelledby="purchase-title" aria-describedby="purchase-note">
     <div class="purchase-head"><h2 id="purchase-title">Запросить рабочую версию</h2><button class="btn ghost purchase-close" id="purchase-close" type="button" aria-label="Закрыть форму">&times;</button></div>
     <p class="purchase-note" id="purchase-note">Форма подготовит письмо автору для обсуждения цены и условий. Оно откроется в вашей почтовой программе, отправить его нужно самостоятельно. Это не заказ и не оплата. Сайт не отправляет и не сохраняет данные формы.</p>
@@ -495,6 +823,73 @@
           status.textContent = 'Не удалось скопировать автоматически. Текст выделен, скопируйте его вручную.';
         }
       });
+    })();
+  </script>
+  <script>
+    (() => {
+      const toggle = document.querySelector('.nav-toggle');
+      const nav = document.getElementById('sections');
+      const small = matchMedia('(max-width: 960px)');
+      function showMenu(open) {
+        toggle.hidden = !small.matches;
+        toggle.setAttribute('aria-expanded', String(open));
+        nav.hidden = small.matches && !open;
+      }
+      showMenu(false);
+      small.addEventListener('change', () => showMenu(false));
+      toggle.addEventListener('click', () => showMenu(nav.hidden));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && small.matches && !nav.hidden) {
+          showMenu(false);
+          toggle.focus();
+        }
+      });
+      document.addEventListener('click', event => {
+        if (small.matches && !toggle.contains(event.target) && !nav.hidden) showMenu(false);
+      });
+
+      const sprint = document.getElementById('sprint');
+      const extra = document.getElementById('extra-day');
+      const result = document.getElementById('sprint-result');
+      const summary = result.querySelector('.sr');
+      const initial = summary.textContent;
+      function updateSprint() {
+        sprint.toggleAttribute('data-late', extra.checked);
+        summary.textContent = extra.checked
+          ? 'Макет с понедельника по вторник. Сборка со вторника по четверг. Проверка с четверга по пятницу. '
+          : initial;
+        result.querySelector('.release-day').textContent = extra.checked ? 'Релиз в пятницу' : 'Релиз в четверг';
+      }
+      extra.closest('label').hidden = false;
+      extra.addEventListener('change', updateSprint);
+      window.addEventListener('pageshow', updateSprint);
+      updateSprint();
+
+      // With scripting disabled each explanation stays next to its example.
+      const cases = document.querySelector('.cases');
+      const answers = [...cases.querySelectorAll('details')];
+      const examples = answers.map(answer => answer.querySelector('article'));
+      const space = document.createElement('div');
+      space.className = 'case-example';
+      space.setAttribute('aria-live', 'polite');
+      space.setAttribute('aria-atomic', 'true');
+      const wide = matchMedia('(min-width: 801px)');
+      function showExample() {
+        const index = answers.findIndex(answer => answer.open);
+        if (!wide.matches) {
+          examples.forEach((example, i) => answers[i].append(example));
+          space.remove();
+          return;
+        }
+        if (!space.isConnected) {
+          examples.forEach(example => example.remove());
+          cases.append(space);
+        }
+        space.replaceChildren(index >= 0 ? examples[index] : 'Выберите вопрос, чтобы увидеть пример из работы команды.');
+      }
+      answers.forEach(answer => answer.addEventListener('toggle', showExample));
+      wide.addEventListener('change', showExample);
+      showExample();
     })();
   </script>
 </body>
