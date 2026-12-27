@@ -1,3 +1,18 @@
+# Roadmap v19.5
+
+27.12.2026 · Французский интерфейс и компактный список изменений Jira
+
+- **Roadmap на французском.** Выберите FR справа от «Архива». Язык интерфейса можно менять без интернета. Текст задач останется на языке автора.
+- **Новые и обновлённые задачи по группам.** Нажмите «Обновлено» в шапке. Откройте задачу по ключу или названию. Кнопка «Снять» убирает отметку в этой строке. В списке видно, какие поля изменились и какие задачи уже в архиве. Снятие одной или всех отметок можно отменить.
+
+На сайте и в каталоге тоже можно выбрать французский. Снимки экрана и видео остались на русском.
+
+Select FR next to Archive to use Roadmap in French, even offline. The website and feature guide also support French. The Jira list groups new and updated tasks. Open a task by its key or title, or clear a single marker directly in the list.
+
+Choisissez FR à droite des Archives pour utiliser Roadmap en français, même hors ligne. Le site et le catalogue sont aussi disponibles en français. La liste Jira distingue les nouvelles tâches des tâches mises à jour. Cliquez sur la clé ou le titre pour ouvrir la fiche. Vous pouvez retirer les marques une par une ou toutes à la fois.
+
+---
+
 # Roadmap v19.4
 
 27.12.2026 · Два языка, компактная шапка и новый фон плана

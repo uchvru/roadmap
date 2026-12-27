@@ -106,6 +106,8 @@
     .video-start svg{width:20px;height:20px;flex:none}
     .video-start:disabled{cursor:wait}
     .video-cover[data-poster-error="true"]:before{content:"Обзор Roadmap";position:absolute;inset:15% 0 auto;text-align:center;font-size:clamp(19px,3vw,32px);font-weight:600}
+    :lang(en) .video-cover[data-poster-error="true"]:before{content:"Roadmap tour"}
+    :lang(fr) .video-cover[data-poster-error="true"]:before{content:"Découvrir Roadmap"}
     .video-help{font-size:14px;color:var(--mut);display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap}
     .video-help a{color:var(--link);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
     .video-status{text-align:center;margin-top:10px}
@@ -328,25 +330,31 @@
       .mast .nav{margin-left:auto;gap:clamp(12px,1.35vw,20px)}
       .mast .site-locale{order:1}
     }
-    @media(min-width:961px) and (max-width:1080px){
+    @media(min-width:961px) and (max-width:1140px){
       .mast{gap:10px}
-      .mast .nav{gap:10px;font-size:13px}
+      .mast .nav{gap:10px;font-size:13px;line-height:1.26;text-wrap:balance}
       .mast .site-locale svg{display:none}
     }
     @media(max-width:960px){.mast .site-locale{margin-left:auto}}
-    @media(max-width:445px){
+    @media(max-width:520px){
       .mast{gap:8px}
       .mast .brand{gap:7px;font-size:16px}
       .mast .logo{width:30px;height:30px;border-radius:9px}
       .mast .nav-toggle{font-size:14px;padding-inline:9px}
       .mast .site-locale svg{margin:0 3px}
     }
-    @media(max-width:375px){
+    @media(max-width:450px){
       .mast .logo{display:none}
       .mast .brand{font-size:15px}
       .mast .nav-toggle{font-size:13px;padding-inline:7px}
     }
-    @media(max-width:340px){.mast .site-locale svg{display:none}}
+    @media(max-width:390px){.mast .site-locale svg{display:none}}
+    @media(max-width:355px){
+      .mast{gap:4px}
+      .mast .brand{max-width:76px;line-height:1.2}
+      .mast .site-locale{gap:0;padding:1px}
+      .mast .nav-toggle{padding-inline:6px}
+    }
   </style>
 </head>
 <body>
@@ -355,7 +363,7 @@
       <div class="mast">
         <div class="brand">
           <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M4 12h14M4 17h6"/></svg></div>
-          <span class="ver">Roadmap v19.4</span>
+          <span class="ver">Roadmap v19.5</span>
         </div>
         <div class="site-locale" role="group" aria-label="Язык" hidden>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -363,6 +371,7 @@
           </svg>
           <button type="button" lang="ru" aria-label="Русский" title="Русский" aria-pressed="true">RU</button>
           <button type="button" lang="en" aria-label="English" title="English" aria-pressed="false">EN</button>
+          <button type="button" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button>
         </div>
         <button class="nav-toggle btn ghost" type="button" aria-controls="sections" aria-expanded="false" hidden>Меню</button>
         <nav class="nav" id="sections" aria-label="Разделы страницы">
@@ -484,7 +493,7 @@
       <div class="wrap">
         <div class="sechead">
           <h2 id="product-roadmap-title">Как развивался Roadmap</h2>
-          <p><time datetime="2026-12-27">27 декабря</time> · В версии 19.4 шапка стала компактнее. Теперь в ней можно переключаться между русским и английским. У плана появился новый фон. Чтобы посмотреть прежние выпуски, выберите месяц на шкале.</p>
+          <p><time datetime="2026-12-27">27 декабря</time> · В версии 19.5 появился французский язык. В плане выберите FR справа от «Архива». В списке изменений из Jira новые задачи теперь видны отдельно от обновленных. Чтобы посмотреть прежние выпуски, выберите месяц на шкале.</p>
         </div>
         <figure>
           <div class="product-roadmap-tools">
@@ -614,6 +623,7 @@
           const days = (latest - oldest) / msPerDay;
           const russianDate = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'short', timeZone:'UTC'});
           const englishDate = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', timeZone:'UTC'});
+          const frenchDate = new Intl.DateTimeFormat('fr-FR', {day:'numeric', month:'short', timeZone:'UTC'});
           const monthFormat = new Intl.DateTimeFormat('ru-RU', {month:'long', timeZone:'UTC'});
           const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
           const behavior = () => reducedMotion.matches ? 'auto' : 'smooth';
@@ -635,9 +645,10 @@
             const firstDate = new Date(latest - first * msPerDay);
             const lastDate = new Date(latest - last * msPerDay);
             const firstYear = firstDate.getUTCFullYear(), lastYear = lastDate.getUTCFullYear();
-            const english = document.documentElement?.lang === 'en';
-            const format = english ? englishDate : russianDate;
-            const label = (english ? 'Visible: ' : 'На шкале: ') + format.format(firstDate) + (firstYear === lastYear ? '' : ' ' + firstYear)
+            const lang = document.documentElement?.lang;
+            const format = lang === 'fr' ? frenchDate : lang === 'en' ? englishDate : russianDate;
+            const prefix = lang === 'fr' ? 'Période visible : ' : lang === 'en' ? 'Visible: ' : 'На шкале: ';
+            const label = prefix + format.format(firstDate) + (firstYear === lastYear ? '' : ' ' + firstYear)
               + ' – ' + format.format(lastDate) + ' ' + lastYear;
             if (range.textContent !== label) range.textContent = label;
             newer.disabled = viewport.scrollLeft <= 1;
@@ -704,7 +715,7 @@
     </div></section>
   </main>
 
-  <footer class="foot"><div class="wrap">Roadmap v19.4 · Владимир Учинин</div></footer>
+  <footer class="foot"><div class="wrap">Roadmap v19.5 · Владимир Учинин</div></footer>
   <dialog class="purchase-dialog" id="purchase-dialog" aria-labelledby="purchase-title" aria-describedby="purchase-note">
     <div class="purchase-head"><h2 id="purchase-title">Запросить рабочую версию</h2><button class="btn ghost purchase-close" id="purchase-close" type="button" aria-label="Закрыть форму">&times;</button></div>
     <p class="purchase-note" id="purchase-note">Форма подготовит письмо автору для обсуждения цены и условий. Оно откроется в вашей почтовой программе, отправить его нужно самостоятельно. Это не заказ и не оплата. Сайт не отправляет и не сохраняет данные формы.</p>
@@ -730,10 +741,10 @@
       const label = button.querySelector('span');
       const status = document.getElementById('demo-video-status');
       const fallback = document.getElementById('demo-video-fallback');
-      let caption = [label.textContent, 'Watch the tour in Russian · 2 min'];
-      let notice = ['', ''];
+      let caption = [label.textContent, 'Watch the tour in Russian · 2 min', 'Vidéo en russe · 2 min'];
+      let notice = ['', '', ''];
       function renderVideoLabels() {
-        const lang = document.documentElement?.lang === 'en' ? 1 : 0;
+        const lang = {ru:0, en:1, fr:2}[document.documentElement?.lang] ?? 0;
         label.textContent = caption[lang];
         status.textContent = notice[lang];
       }
@@ -745,15 +756,15 @@
       video.inert = true;
       const canReturnFocus = () => returnFocus && (document.activeElement === document.body || document.activeElement === button);
       function clearLoading() { clearTimeout(loadingTimer); button.disabled = false; }
-      function failed(message, english) {
+      function failed(...messages) {
         attempt++;
         clearLoading();
         const restore = canReturnFocus() || document.activeElement === video;
         cover.hidden = false;
         video.inert = true;
         fallback.hidden = false;
-        caption = ['Попробовать еще раз', 'Try again'];
-        notice = [message, english];
+        caption = ['Попробовать еще раз', 'Try again', 'Réessayer'];
+        notice = messages;
         renderVideoLabels();
         if (restore) button.focus({preventScroll:true});
         returnFocus = false;
@@ -765,8 +776,8 @@
         returnFocus = document.activeElement === button;
         clearLoading();
         button.disabled = true;
-        caption = ['Загрузка ролика…', 'Loading video…'];
-        notice = ['', ''];
+        caption = ['Загрузка ролика…', 'Loading video…', 'Chargement de la vidéo…'];
+        notice = ['', '', ''];
         renderVideoLabels();
         // A failed <source> may set NETWORK_NO_SOURCE without video.error.
         if (video.error || video.networkState === video.NETWORK_NO_SOURCE || !video.currentSrc) video.load();
@@ -774,18 +785,18 @@
         loadingTimer = setTimeout(() => {
           if (currentAttempt !== attempt) return;
           video.pause();
-          failed('Загрузка занимает больше времени. Повторите запуск.', 'Loading is taking longer than expected. Try again.');
+          failed('Загрузка занимает больше времени. Повторите запуск.', 'Loading is taking longer than expected. Try again.', 'Le chargement prend plus de temps que prévu. Réessayez.');
         }, 12000);
         try { await video.play(); }
         catch (error) {
           if (currentAttempt !== attempt) return;
-          if (error.name === 'NotAllowedError') failed('Браузер заблокировал запуск. Нажмите еще раз.', 'Your browser blocked playback. Press play again.');
-          else failed('Не удалось воспроизвести ролик. Повторите запуск.', 'Couldn’t play the video. Try again.');
+          if (error.name === 'NotAllowedError') failed('Браузер заблокировал запуск. Нажмите еще раз.', 'Your browser blocked playback. Press play again.', 'Votre navigateur a bloqué la lecture. Appuyez à nouveau sur le bouton.');
+          else failed('Не удалось воспроизвести ролик. Повторите запуск.', 'Couldn’t play the video. Try again.', 'Impossible de lire la vidéo. Réessayez.');
         }
       });
       video.addEventListener('playing', () => {
         const restore = canReturnFocus();
-        clearLoading(); cover.hidden = true; notice = ['', '']; renderVideoLabels();
+        clearLoading(); cover.hidden = true; notice = ['', '', '']; renderVideoLabels();
         video.inert = false;
         fallback.hidden = true;
         if (restore) video.focus({preventScroll:true});
@@ -793,27 +804,43 @@
       });
       video.addEventListener('ended', () => {
         const restore = document.activeElement === video;
-        clearLoading(); cover.hidden = false; caption = ['Посмотреть еще раз', 'Watch again']; renderVideoLabels();
+        clearLoading(); cover.hidden = false; caption = ['Посмотреть еще раз', 'Watch again', 'Revoir la vidéo']; renderVideoLabels();
         video.inert = true;
         if (restore) button.focus({preventScroll:true});
       });
-      video.addEventListener('error', () => failed('Не удалось загрузить ролик. Повторите запуск.', 'Couldn’t load the video. Try again.'));
-      video.querySelector('source').addEventListener('error', () => failed('Не удалось загрузить ролик. Повторите запуск.', 'Couldn’t load the video. Try again.'));
+      video.addEventListener('error', () => failed('Не удалось загрузить ролик. Повторите запуск.', 'Couldn’t load the video. Try again.', 'Impossible de charger la vidéo. Réessayez.'));
+      video.querySelector('source').addEventListener('error', () => failed('Не удалось загрузить ролик. Повторите запуск.', 'Couldn’t load the video. Try again.', 'Impossible de charger la vidéo. Réessayez.'));
       video.tabIndex = 0;
     })();
   </script>
   <script>
     function buildPurchaseDraft(values) {
       const text = value => String(value || '').trim();
-      const english = typeof document !== 'undefined' && document.documentElement?.lang === 'en';
-      const subject = english ? 'Request for the full version of Roadmap' : 'Запрос рабочей версии Roadmap';
-      const lines = english
-        ? ['Hello, I’d like to ask about pricing for Roadmap, what’s included, updates and support.', '', 'Name: ' + text(values.name), 'Email: ' + text(values.email)]
-        : ['Здравствуйте! Хочу обсудить рабочую версию Roadmap: цену, состав поставки, обновления и поддержку.', '', 'Имя: ' + text(values.name), 'Электронная почта: ' + text(values.email)];
-      if (text(values.organization)) lines.push((english ? 'Organization: ' : 'Организация: ') + text(values.organization));
+      const lang = typeof document !== 'undefined' && document.documentElement?.lang;
+      const copy = {
+        ru: {
+          subject:'Запрос рабочей версии Roadmap', prefix:'Тема: ',
+          intro:'Здравствуйте! Хочу обсудить рабочую версию Roadmap: цену, состав поставки, обновления и поддержку.',
+          name:'Имя: ', email:'Электронная почта: ', organization:'Организация: '
+        },
+        en: {
+          subject:'Request for the full version of Roadmap', prefix:'Subject: ',
+          intro:'Hello, I’d like to ask about pricing for Roadmap, what’s included, updates and support.',
+          name:'Name: ', email:'Email: ', organization:'Organization: '
+        },
+        fr: {
+          subject:'Demande de renseignements sur la version complète de Roadmap', prefix:'Objet : ',
+          intro:'Bonjour, je souhaite connaître le prix et le contenu de la version complète de Roadmap ainsi que les conditions de mise à jour et d’assistance.',
+          name:'Nom : ', email:'Adresse e-mail : ', organization:'Organisation : '
+        }
+      };
+      const labels = copy[lang] || copy.ru;
+      const subject = labels.subject;
+      const lines = [labels.intro, '', labels.name + text(values.name), labels.email + text(values.email)];
+      if (text(values.organization)) lines.push(labels.organization + text(values.organization));
       if (text(values.message)) lines.push('', text(values.message));
       const body = lines.join('\n');
-      return {text: (english ? 'Subject: ' : 'Тема: ') + subject + '\n\n' + body, href: 'mailto:uchv@ya.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)};
+      return {text: labels.prefix + subject + '\n\n' + body, href: 'mailto:uchv@ya.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)};
     }
     (() => {
       const dialog = document.getElementById('purchase-dialog');
@@ -862,7 +889,11 @@
         event.preventDefault();
         if (!form.reportValidity()) return;
         updateDraft(); fallback.open = true;
-        status.textContent = document.documentElement?.lang === 'en' ? 'Your draft is ready. If your email app didn’t open, copy the text above.' : 'Письмо подготовлено. Если почтовая программа не открылась, скопируйте текст выше.';
+        status.textContent = {
+          ru:'Письмо подготовлено. Если почтовая программа не открылась, скопируйте текст выше.',
+          en:'Your draft is ready. If your email app didn’t open, copy the text above.',
+          fr:'Le brouillon est prêt. Si votre messagerie ne s’ouvre pas, copiez le texte ci-dessus.'
+        }[document.documentElement?.lang || 'ru'];
         mailto.click();
       });
       document.getElementById('purchase-copy').addEventListener('click', async () => {
@@ -872,11 +903,19 @@
         try {
           if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
           await navigator.clipboard.writeText(draft.text);
-          if (dialog.open && copyRevision === draftRevision) status.textContent = document.documentElement?.lang === 'en' ? 'Draft copied. Paste it into your email.' : 'Текст скопирован. Вставьте его в письмо автору.';
+          if (dialog.open && copyRevision === draftRevision) status.textContent = {
+            ru:'Текст скопирован. Вставьте его в письмо автору.',
+            en:'Draft copied. Paste it into your email.',
+            fr:'Brouillon copié. Collez-le dans votre courriel.'
+          }[document.documentElement?.lang || 'ru'];
         } catch {
           if (!dialog.open || copyRevision !== draftRevision) return;
           preview.focus(); preview.select();
-          status.textContent = document.documentElement?.lang === 'en' ? 'Automatic copy failed. Copy the selected text manually.' : 'Не удалось скопировать автоматически. Текст выделен, скопируйте его вручную.';
+          status.textContent = {
+            ru:'Не удалось скопировать автоматически. Текст выделен, скопируйте его вручную.',
+            en:'Automatic copy failed. Copy the selected text manually.',
+            fr:'La copie automatique a échoué. Copiez le texte sélectionné manuellement.'
+          }[document.documentElement?.lang || 'ru'];
         }
       });
     })();
@@ -889,32 +928,31 @@
       const key = 'roadmap.language';
       const url = new URL(location.href);
       const requested = url.searchParams.get('lang');
-      const supported = value => value === 'en' || value === 'ru';
+      const supported = value => ['ru','en','fr'].includes(value);
       const links = [...document.querySelectorAll('a[href]')].filter(a => /^(?:catalog|index|app)\.html$/.test(a.getAttribute('href'))).map(a => [a, a.getAttribute('href')]);
       const labels = [];
-      function bind(node, english, property = 'textContent') {
-        const russian = node[property];
-        labels.push(isEnglish => { node[property] = isEnglish ? english : russian; });
+      function bind(node, english, french, property = 'textContent') {
+        const copy = {ru:node[property], en:english, fr:french};
+        labels.push(lang => { node[property] = copy[lang]; });
       }
-      function attribute(node, name, english) {
-        const russian = node.getAttribute(name);
-        labels.push(isEnglish => node.setAttribute(name, isEnglish ? english : russian));
+      function attribute(node, name, english, french) {
+        const copy = {ru:node.getAttribute(name), en:english, fr:french};
+        labels.push(lang => node.setAttribute(name, copy[lang]));
       }
-      function text(selector, english) {
-        const nodes = document.querySelectorAll(selector);
-        nodes.forEach((node, i) => bind(node, Array.isArray(english) ? english[i] : english));
+      function text(selector, english, french) {
+        const at = (copy, i) => Array.isArray(copy) ? copy[i] : copy;
+        document.querySelectorAll(selector).forEach((node, i) => bind(node, at(english, i), at(french, i)));
       }
-      function part(selector, english, last = false) {
-        document.querySelectorAll(selector).forEach(node => bind(last ? node.lastChild : node.firstChild, english, 'nodeValue'));
+      function part(selector, english, french, last = false) {
+        document.querySelectorAll(selector).forEach(node => bind(last ? node.lastChild : node.firstChild, english, french, 'nodeValue'));
       }
       function choose(lang, explicit) {
         if (!supported(lang)) return;
-        const english = lang === 'en';
         document.documentElement.lang = lang;
-        group.setAttribute('aria-label', english ? 'Language' : 'Язык');
+        group.setAttribute('aria-label', {ru:'Язык', en:'Language', fr:'Langue'}[lang]);
         controls.forEach(button => button.setAttribute('aria-pressed', String(button.lang === lang)));
-        labels.forEach(update => update(english));
-        for (const [link, path] of links) link.setAttribute('href', path + (explicit || english ? '?lang=' + lang : ''));
+        labels.forEach(update => update(lang));
+        for (const [link, path] of links) link.setAttribute('href', path + (explicit || lang !== 'ru' ? '?lang=' + lang : ''));
         if (explicit) {
           try { window.localStorage.setItem(key, lang); } catch { /* Local files may lack storage access. */ }
           if (url.searchParams.get('lang') !== lang) {
@@ -931,59 +969,75 @@
       function start() {
         let saved;
         try { saved = window.localStorage.getItem(key); } catch {}
-        choose(supported(requested) ? requested : saved === 'en' ? 'en' : 'ru', supported(requested));
+        choose(supported(requested) ? requested : supported(saved) ? saved : 'ru', supported(requested));
         controls.forEach(button => button.addEventListener('click', () => choose(button.lang, true)));
         group.hidden = false;
       }
-      text('title', 'Roadmap | Your team’s plan in one HTML file');
-      attribute(document.querySelector('meta[name=description]'), 'content', 'Plan a sprint, check dates on a Gantt chart and keep tasks and team decisions together in one HTML file.');
-      attribute(document.querySelector('meta[property="og:title"]'), 'content', 'Roadmap | Your team’s plan in one HTML file');
-      attribute(document.querySelector('meta[property="og:description"]'), 'content', 'Plan a sprint, check deadlines and record team decisions. Open the plan in your browser, even offline.');
-      attribute(document.getElementById('sections'), 'aria-label', 'On this page');
-      text('.nav-toggle', 'Menu');
-      text('#sections a', ['Video', 'Features', 'History', 'How it started (RU)', 'FAQ', 'Contact the author']);
-      text('h1', 'Your team’s plan in one file');
-      text('.lead', 'See who needs an answer and what could delay the release. Save the plan as an HTML file and open it in your browser, even offline.');
-      text('.cta .primary', 'Open demo');
-      text('.cta .ghost', 'Feature guide');
-      text('.example figcaption b', 'App release');
-      text('.example figcaption span', 'Sample sprint');
-      text('.weekday', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']);
-      part('.bar.design', 'Design', true);
-      part('.bar.build', 'Build', true);
-      part('.bar.verify', 'Test', true);
-      text('.ship', 'Release');
-      part('.adjust label', 'Extra build day', true);
-      text('.tour h2', 'Bring the plan to your meeting');
-      attribute(document.querySelector('#demo-video'), 'aria-label', 'Roadmap video tour in Russian');
-      bind(document.querySelector('#demo-video source').nextSibling, 'Your browser cannot play MP4 files. ', 'nodeValue');
-      text('#demo-video a', 'Download the video');
-      text('#demo-video-fallback a', ['Open MP4 ↗', 'Download video']);
+      text('title', 'Roadmap | Your team’s plan in one HTML file', 'Roadmap | Le planning de votre équipe dans un fichier HTML');
+      attribute(document.querySelector('meta[name=description]'), 'content', 'Plan a sprint, check dates on a Gantt chart and keep tasks and team decisions together in one HTML file.',
+        'Préparez un sprint, vérifiez les dates sur le diagramme de Gantt et gardez les tâches et les décisions de l’équipe dans un seul fichier HTML.');
+      attribute(document.querySelector('meta[property="og:title"]'), 'content', 'Roadmap | Your team’s plan in one HTML file',
+        'Roadmap | Le planning de votre équipe dans un fichier HTML');
+      attribute(document.querySelector('meta[property="og:description"]'), 'content', 'Plan a sprint, check deadlines and record team decisions. Open the plan in your browser, even offline.',
+        'Préparez un sprint, vérifiez les délais et notez les décisions de l’équipe. Ouvrez le planning dans votre navigateur, même hors ligne.');
+      attribute(document.getElementById('sections'), 'aria-label', 'On this page', 'Sur cette page');
+      text('.nav-toggle', 'Menu', 'Menu');
+      text('#sections a', ['Video', 'Features', 'History', 'How it started (RU)', 'FAQ', 'Contact the author'], ['Vidéo', 'Fonctions', 'Historique', 'Origines du projet (RU)', 'FAQ', 'Contacter l’auteur']);
+      text('h1', 'Your team’s plan in one file', 'Le planning de votre équipe en un fichier');
+      text('.lead', 'See who needs an answer and what could delay the release. Save the plan as an HTML file and open it in your browser, even offline.',
+        'En réunion, voyez qui attend une réponse et ce qui risque de retarder la sortie. Enregistrez le planning au format HTML et ouvrez-le dans votre navigateur, même hors ligne.');
+      text('.cta .primary', 'Open demo', 'Ouvrir la démo');
+      text('.cta .ghost', 'Feature guide', 'Catalogue');
+      text('.example figcaption b', 'App release', 'Sortie de l’appli');
+      text('.example figcaption span', 'Sample sprint', 'Exemple de sprint');
+      text('.weekday', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.']);
+      part('.bar.design', 'Design', 'Maquette', true);
+      part('.bar.build', 'Build', 'Compilation', true);
+      part('.bar.verify', 'Test', 'Tests', true);
+      text('.ship', 'Release', 'Sortie');
+      part('.adjust label', 'Extra build day', 'Compilation + 1 jour', true);
+      text('.tour h2', 'Bring the plan to your meeting', 'Ouvrez le planning en réunion');
+      attribute(document.querySelector('#demo-video'), 'aria-label', 'Roadmap video tour in Russian', 'Présentation vidéo de Roadmap en russe');
+      bind(document.querySelector('#demo-video source').nextSibling, 'Your browser cannot play MP4 files. ',
+        'Votre navigateur ne lit pas les vidéos MP4. ', 'nodeValue');
+      text('#demo-video a', 'Download the video', 'Télécharger la vidéo');
+      text('#demo-video-fallback a', ['Open MP4 ↗', 'Download video'], ['Ouvrir le MP4 ↗', 'Télécharger la vidéo']);
       text('.tour .intro', [
         'Show the team which tasks depend on each other. If the build runs late, agree on when testing can start and who will do it. Record the decision on the task card.',
         'One person maintains the file. To hand it over, save the plan and send your teammate the latest copy. Changes in separate copies won’t merge.'
+      ], [
+        'Montrez à l’équipe quelles tâches dépendent les unes des autres. Si la compilation prend du retard, décidez quand les tests pourront commencer et qui s’en chargera. Notez la décision sur la fiche de la tâche.',
+        'Une personne tient le fichier à jour. Pour passer la main, enregistrez le planning et envoyez la dernière copie à votre collègue. Les modifications de copies distinctes ne fusionnent pas.'
       ]);
-      attribute(document.getElementById('author'), 'aria-label', 'Contact the author');
-      part('.vava', 'VU');
-      text('.byline strong', 'Vladimir Uchinin');
-      text('.byline span', 'Creator of Roadmap · ');
-      text('#purchase-open, #purchase-title', 'Request the full version');
+      attribute(document.getElementById('author'), 'aria-label', 'Contact the author', 'Contacter l’auteur');
+      part('.vava', 'VU', 'VU');
+      text('.byline strong', 'Vladimir Uchinin', 'Vladimir Uchinin');
+      text('.byline span', 'Creator of Roadmap · ', 'Créateur de Roadmap · ');
+      text('#purchase-open, #purchase-title', 'Request the full version', 'Demander la version complète');
 
-      text('#release-title', 'One task, three team decisions');
-      text('.cases summary', ['Who needs my answer?', 'What fits in the sprint?', 'How do we know it works?']);
+      text('#release-title', 'One task, three team decisions', 'Une tâche, trois décisions d’équipe');
+      text('.cases summary', ['Who needs my answer?', 'What fits in the sprint?', 'How do we know it works?'], ['Qui attend ma réponse ?', 'Quelles tâches retenir pour le sprint ?', 'Comment valider le résultat ?']);
       text('.cases details > p', [
         'On the Kanban board, open My day and choose Needs a decision. Copy the agenda for the team, then record each answer on the task card.',
         'In Scrum, choose Build sprint. Mark the tasks you need to reach the sprint goal. Compare options with time off and workloads in mind.',
         'Open Questions and acceptance on the task card. Turn a decision into an acceptance check, test it and record what happened.'
+      ], [
+        'Sur le tableau Kanban, ouvrez « Ma journée », puis « Décision requise ». Copiez l’ordre du jour pour l’équipe. Après la discussion, notez la réponse sur la fiche de la tâche.',
+        'Dans Scrum, cliquez sur « Préparer le sprint ». Cochez les tâches indispensables à l’objectif du sprint. Comparez les scénarios en tenant compte des congés et de la charge de travail.',
+        'Ouvrez « Questions et validation » sur la fiche de la tâche. Transformez la décision en critère de validation, faites le test et notez le résultat.'
       ]);
-      text('.cases .kind', ['A developer asks', 'Available time', 'Checking the cart']);
-      text('.cases h3', ['“What if an item is out of stock?”', 'Five days become two', 'Can the shopper see a substitute?']);
+      text('.cases .kind', ['A developer asks', 'Available time', 'Checking the cart'], ['Question du développeur', 'Temps disponible', 'Test du panier']);
+      text('.cases h3', ['“What if an item is out of stock?”', 'Five days become two', 'Can the shopper see a substitute?'], ['« Et si un article est en rupture de stock ? »', 'Il reste deux jours sur cinq', 'Le client voit-il un produit de remplacement ?']);
       text('.cases article p:last-child', [
         'The product owner suggests showing available substitutes. Pin the answer as a decision so the team can check it when testing the cart.',
         'The developer is off on Friday and spends half of the other four days on another project. That leaves two days for the cart. What can wait for the next sprint?',
         'Open an order with an out-of-stock item. If no substitutes appear, choose Needs work, record the result and create a linked task to follow up.'
+      ], [
+        'Le responsable produit propose d’afficher les produits de remplacement en stock. Enregistrez cette réponse comme décision pour que l’équipe puisse s’y référer lors des tests du panier.',
+        'Le développeur est en congé vendredi. Il consacre la moitié des quatre autres jours à un autre projet. Il reste deux jours pour le panier. Que peut-on reporter au prochain sprint ?',
+        'Ouvrez une commande avec un article en rupture de stock. Si aucun autre produit n’apparaît, choisissez « À retravailler », notez le résultat et créez une tâche liée pour corriger le problème.'
       ]);
-      text('.features > summary', 'Browse all features by topic');
+      text('.features > summary', 'Browse all features by topic', 'Toutes les fonctionnalités par thème');
       const topics = [
         ['Tasks and dates', 'See dependencies on the Gantt chart. Drag a task bar along the calendar to move its dates.'],
         ['Jira', 'Import a CSV or connect to Jira Server or Data Center with a personal token. Compare changes before importing. Subtasks with a parent stay under their story.'],
@@ -998,25 +1052,42 @@
         ['Canvas', 'Arrange task cards and sticky notes on a canvas. Add comments and arrows. Arrows leave task dates unchanged.'],
         ['Budget, goals and risks', 'Compare estimates with actual hours and costs with your budget. Record which goal a task supports and what might prevent the team from finishing it.']
       ];
-      text('.outcomes h3', topics.map(topic => topic[0]));
-      text('.outcomes p', topics.map(topic => topic[1]));
+      const topicsFr = [
+        ['Tâches et échéances', 'Repérez les dépendances sur le diagramme de Gantt. Faites glisser la barre d’une tâche pour modifier ses dates.'],
+        ['Jira', 'Importez un fichier CSV ou connectez-vous à Jira Server ou Data Center avec un jeton personnel. Comparez les modifications avant l’import. Les sous-tâches dont le parent est indiqué restent rattachées à leur story.'],
+        ['Kanban et Scrum', 'Déplacez les fiches d’un statut à l’autre et comparez les scénarios de sprint. Vous pouvez appliquer ou annuler plusieurs déplacements en une seule fois.'],
+        ['Enregistrement et protection', 'Le fichier HTML contient l’application et le planning. Annulez des modifications, enregistrez des versions, créez une archive hebdomadaire ou protégez une copie avec un code PIN.'],
+        ['Mise à jour du fichier', 'Avant de remplacer une copie protégée par code PIN, Roadmap crée deux sauvegardes chiffrées et vérifie vos données. Le planning et le code PIN restent sur votre appareil. Sans accès au dossier, téléchargez une copie distincte.'],
+        ['Journée et prévisions', '« Ma journée » réunit les questions en attente, les engagements en retard et les tâches à valider. Les prévisions dépendent de vos estimations et des disponibilités de l’équipe. Les dates peuvent changer.'],
+        ['Prévisions et résultats', 'Comparez les dates au planning de référence, analysez les retards et suivez les progrès de semaine en semaine. Si l’historique le permet, deux estimations de fin s’affichent selon votre rythme actuel.'],
+        ['Réunions et rapports', 'Notez la décision, le responsable et l’échéance. Exportez le résultat au format PNG ou PDF. En mode présentation, les vues du planning défilent sur grand écran.'],
+        ['Calendrier et partage', 'Importez les événements d’un fichier ICS ou exportez les dates avec un rappel trois jours avant chaque jalon et chaque livraison. Partagez un lien vers un ticket Jira.'],
+        ['Paramètres de l’équipe', 'Définissez vos statuts et vos champs, puis choisissez un thème. Les champs masqués conservent leurs valeurs. Utilisez la recherche pour trouver une tâche ou une commande.'],
+        ['Tableau blanc', 'Disposez les fiches et les notes sur un tableau blanc. Ajoutez des commentaires et des flèches. Ces flèches ne modifient pas les dates des tâches.'],
+        ['Budget, objectifs et risques', 'Comparez les estimations aux heures réelles et les dépenses au budget. Indiquez à quel objectif contribue chaque tâche et ce qui risque d’empêcher l’équipe de la terminer.']
+      ];
+      text('.outcomes h3', topics.map(([title]) => title), topicsFr.map(([title]) => title));
+      text('.outcomes p', topics.map(([,copy]) => copy), topicsFr.map(([,copy]) => copy));
 
-      text('#product-roadmap-title', 'How Roadmap evolved');
-      part('.product-roadmap .sechead p', ' · In version 19.4, you can switch between Russian and English in the new compact header. The plan also has a new background. Choose a month on the timeline to see earlier releases.', true);
-      attribute(document.querySelector('.product-roadmap-range'), 'aria-label', 'Visible dates');
-      attribute(document.querySelector('.product-roadmap-month'), 'aria-label', 'Go to month');
-      attribute(document.querySelector('.product-roadmap-scroll'), 'aria-label', 'Release timeline');
-      text('.product-roadmap-month option:first-child', 'Go to month');
-      text('.product-roadmap-steps button', ['Newer', 'Older']);
-      const dates = new Intl.DateTimeFormat('en-GB', {month:'short', day:'numeric', timeZone:'UTC'});
-      const months = new Intl.DateTimeFormat('en-GB', {month:'long', timeZone:'UTC'});
+      text('#product-roadmap-title', 'How Roadmap evolved', 'L’évolution de Roadmap');
+      part('.product-roadmap .sechead p', ' · Version 19.5 adds French. In your plan, choose FR to the right of Archive. The Jira change list now shows new and updated tasks in separate groups. Choose a month on the timeline to see earlier releases.',
+        ' · La version 19.5 est disponible en français. Dans votre planning, choisissez FR à droite des Archives. La liste des changements Jira distingue désormais les nouvelles tâches des tâches mises à jour. Sélectionnez un mois pour voir les versions précédentes.', true);
+      attribute(document.querySelector('.product-roadmap-range'), 'aria-label', 'Visible dates', 'Période visible');
+      attribute(document.querySelector('.product-roadmap-month'), 'aria-label', 'Go to month', 'Choisir un mois');
+      attribute(document.querySelector('.product-roadmap-scroll'), 'aria-label', 'Release timeline', 'Chronologie des versions');
+      text('.product-roadmap-month option:first-child', 'Go to month', 'Choisir un mois');
+      text('.product-roadmap-steps button', ['Newer', 'Older'], ['Plus récent', 'Plus ancien']);
+      const locales = ['en-GB','fr-FR'];
+      const dates = locales.map(locale => new Intl.DateTimeFormat(locale, {month:'short', day:'numeric', timeZone:'UTC'}));
+      const months = locales.map(locale => new Intl.DateTimeFormat(locale, {month:'long', year:'numeric', timeZone:'UTC'}));
       for (const date of document.querySelectorAll('time[datetime]')) {
-        if (/\D/.test(date.textContent)) bind(date, dates.format(new Date(date.dateTime + 'T00:00:00Z')));
+        const stamp = new Date(date.dateTime + 'T00:00:00Z');
+        if (/\D/.test(date.textContent)) bind(date, ...dates.map(format => format.format(stamp)));
       }
       for (const option of document.querySelectorAll('.product-roadmap-month option:not(:first-child)')) {
         const end = document.querySelector('.product-roadmap-chart').dataset.scaleEnd;
         const date = new Date(Date.parse(end + 'T00:00:00Z') - Number(option.getAttribute('value')) * 86400000);
-        bind(option, months.format(date) + ' ' + date.getUTCFullYear());
+        bind(option, ...months.map(format => format.format(date)));
       }
       const milestones = [
         ['Answer team questions', 'My day shows who needs a reply and what’s ready for review.'],
@@ -1029,20 +1100,37 @@
         ['Start with your Jira issues', 'Preview imports and get tips for your first plan.'],
         ['Plan without installing software', 'Gantt chart, board, dependencies and Jira CSV in one file.']
       ];
-      text('.product-roadmap-lane h3', milestones.map(item => item[0]));
-      text('.product-roadmap-lane p', milestones.map(item => item[1]));
-      text('.product-roadmap-caption span', 'A dot marks a single day. A bar spans the time between releases.');
-      text('.product-roadmap-caption a', 'Release notes (RU)');
+      const milestonesFr = [
+        ['Répondre à l’équipe', '« Ma journée » réunit les questions et les tâches à vérifier.'],
+        ['Comparer avec Jira', 'La liste et le diagramme de Gantt suivent le même ordre dans chaque story.'],
+        ['Préserver ses modifications', 'Le brouillon survit aux échecs de téléchargement. La date de sauvegarde est visible.'],
+        ['Tâches par story', 'Tableau compact.'],
+        ['Partager une sélection', 'Les rapports reprennent vos filtres et distinguent dates prévues et réelles.'],
+        ['Emporter le planning', 'Un fichier HTML contient tâches, archives et versions. Protégez-le avec un code PIN.'],
+        ['Repérer les retards', 'Identifiez les causes et la charge de l’équipe.'],
+        ['Importer depuis Jira', 'Prévisualisez l’import et suivez les conseils de démarrage.'],
+        ['Planifier sans installation', 'Gantt, tableau, dépendances et CSV Jira dans un fichier.']
+      ];
+      text('.product-roadmap-lane h3', milestones.map(([title]) => title), milestonesFr.map(([title]) => title));
+      text('.product-roadmap-lane p', milestones.map(([,copy]) => copy), milestonesFr.map(([,copy]) => copy));
+      text('.product-roadmap-caption span', 'A dot marks a single day. A bar spans the time between releases.',
+        'Un point représente un jour. Une barre indique le temps écoulé entre deux versions.');
+      text('.product-roadmap-caption a', 'Release notes (RU)', 'Notes de version (RU)');
 
-      text('#difference-title', 'Start your own project');
-      text('#difference-title + p', 'Explore the demo with sample tasks. Use the full version for your own work.');
-      text('.steps h3', ['Request the full version', 'Add this week’s tasks', 'Save the HTML file']);
-      text('.steps a', 'Contact the author');
-      part('.steps li:first-child p', ' to ask about pricing, updates and support. Tell him about the team that will use the plan.', true);
-      text('.steps li:nth-child(2) p', 'Enter tasks manually or import a CSV from Jira. Add assignees and dates. The board and list show the same tasks.');
-      text('.steps li:nth-child(3) p', 'The app, tasks and history stay together in one file. Open it in a browser on another computer without installing anything.');
-      text('#faq-title', 'Frequently asked questions');
-      text('.faq summary', ['Can several people edit the plan together?', 'Do I need Jira?', 'How do I keep my changes?', 'What can I share with colleagues?', 'When do I need an internet connection?', 'Can I use the demo for my own project?']);
+      text('#difference-title', 'Start your own project', 'Démarrer votre projet');
+      text('#difference-title + p', 'Explore the demo with sample tasks. Use the full version for your own work.',
+        'Essayez la démo avec des tâches fictives. Pour votre propre projet, utilisez la version complète.');
+      text('.steps h3', ['Request the full version', 'Add this week’s tasks', 'Save the HTML file'], ['Demandez la version complète', 'Ajoutez les tâches de la semaine', 'Enregistrez le fichier HTML']);
+      text('.steps a', 'Contact the author', 'Écrivez à l’auteur');
+      part('.steps li:first-child p', ' to ask about pricing, updates and support. Tell him about the team that will use the plan.',
+        ' pour connaître le prix et les conditions de mise à jour et d’assistance. Présentez-lui l’équipe qui utilisera le planning.', true);
+      text('.steps li:nth-child(2) p', 'Enter tasks manually or import a CSV from Jira. Add assignees and dates. The board and list show the same tasks.',
+        'Saisissez les tâches ou importez un fichier CSV depuis Jira. Indiquez les responsables et les dates. Le tableau et la liste affichent les mêmes tâches.');
+      text('.steps li:nth-child(3) p', 'The app, tasks and history stay together in one file. Open it in a browser on another computer without installing anything.',
+        'L’application, les tâches et l’historique tiennent dans un seul fichier. Ouvrez-le sur un autre ordinateur dans un navigateur, sans rien installer.');
+      text('#faq-title', 'Frequently asked questions', 'Questions fréquentes');
+      text('.faq summary', ['Can several people edit the plan together?', 'Do I need Jira?', 'How do I keep my changes?', 'What can I share with colleagues?', 'When do I need an internet connection?', 'Can I use the demo for my own project?'],
+        ['Peut-on modifier le planning à plusieurs en même temps ?', 'Jira est-il obligatoire ?', 'Comment conserver mes modifications ?', 'Que puis-je envoyer à mes collègues ?', 'Quand faut-il une connexion Internet ?', 'Puis-je gérer mon projet dans la démo ?']);
       text('.faq details:not(:last-child) p', [
         'There’s no live editing or automatic sync across computers. Choose one person to maintain the file. To hand over that role, send the latest saved copy to a teammate.',
         'No. Enter tasks manually or import a CSV. Direct access to Jira requires setup, and automatic exchange runs only when enabled. Roadmap does not send moves between sprints to Jira.',
@@ -1051,28 +1139,41 @@
         'For a discussion, select tasks and export a report or presentation. Check task names, Jira keys and labels for internal information before sharing.',
         'The full HTML file contains the entire plan and its history. Never publish your working file, even with a PIN. A protected copy is encrypted when saved, but someone could guess a four-digit PIN. Ordinary HTML files and separate exports have no protection.',
         'The saved file works offline. You need a connection for the website, video, updates and direct access to Jira.'
+      ], [
+        'Le planning ne permet ni l’édition simultanée ni la synchronisation automatique entre ordinateurs. Désignez une personne pour tenir le fichier à jour. Pour passer la main, envoyez la dernière copie enregistrée à un collègue.',
+        'Non. Vous pouvez saisir les tâches ou importer un CSV. La connexion directe à Jira nécessite une configuration. Les échanges automatiques ne démarrent que si vous les activez. Roadmap ne transmet pas à Jira les déplacements entre sprints.',
+        'Enregistrez le fichier de travail après chaque modification. Il contient l’application, le planning, les tâches archivées et l’historique de progression. Si le navigateur télécharge une nouvelle copie, poursuivez votre travail dans celle-ci.',
+        'Avant d’effacer un projet, sauvegardez le fichier HTML. Un rapport ne remplace pas le planning et l’export JSON ne contient pas l’application.',
+        'Pour une discussion, sélectionnez des tâches et exportez un rapport ou une présentation. Avant l’envoi, vérifiez que les titres, clés Jira et étiquettes ne révèlent aucune information interne.',
+        'Le fichier HTML complet contient tout le planning et son historique. Ne publiez jamais votre fichier de travail, même protégé par un code PIN. La copie protégée est chiffrée à l’enregistrement, mais un code PIN à quatre chiffres peut être deviné. Le fichier HTML ordinaire et les exports séparés ne sont pas protégés.',
+        'Le fichier enregistré fonctionne hors ligne. Une connexion est nécessaire pour accéder au site, lire la vidéo, télécharger les mises à jour ou communiquer avec Jira.'
       ]);
-      part('.faq details:last-child p', 'The demo uses sample tasks and does not save changes to your working file. For pricing, updates and support, ');
-      text('.faq details:last-child a', 'contact the author');
-      text('.closing h2', 'Try moving a deadline');
-      text('.closing p', 'Drag a task on the Gantt chart, then check the new dates on its card.');
-      text('.foot .wrap', document.querySelector('.foot .wrap').textContent.split(' · ')[0] + ' · Vladimir Uchinin');
+      part('.faq details:last-child p', 'The demo uses sample tasks and does not save changes to your working file. For pricing, updates and support, ',
+        'La démo utilise des tâches fictives. Elle n’enregistre aucune modification dans votre fichier de travail. Pour connaître les tarifs et les conditions de mise à jour et d’assistance, ');
+      text('.faq details:last-child a', 'contact the author', 'contactez l’auteur');
+      text('.closing h2', 'Try moving a deadline', 'Essayez de décaler une échéance');
+      text('.closing p', 'Drag a task on the Gantt chart, then check the new dates on its card.',
+        'Déplacez une tâche sur le diagramme de Gantt, puis vérifiez les nouvelles dates sur sa fiche.');
+      const credit = document.querySelector('.foot .wrap').textContent.split(' · ')[0] + ' · Vladimir Uchinin';
+      text('.foot .wrap', credit, credit);
 
-      attribute(document.getElementById('purchase-close'), 'aria-label', 'Close form');
-      text('#purchase-note', 'This form drafts an email to the author about pricing and terms. Your email app opens the draft for you to send. This does not place an order or take payment. The site neither submits nor stores your form details.');
-      part('label[for="purchase-name"]', 'Your name');
-      part('label[for="purchase-email"]', 'Email');
-      part('label[for="purchase-org"]', 'Organization ');
-      part('label[for="purchase-message"]', 'Your questions ');
-      text('.purchase-optional', '(optional)');
-      text('#purchase-submit', 'Open email draft');
-      text('#purchase-cancel', 'Cancel');
-      text('.purchase-fallback summary', 'If your email app didn’t open');
-      part('.purchase-fallback p', 'Write to ');
-      part('.purchase-fallback p', '. Copy the draft using the button or select the text yourself.', true);
-      part('label[for="purchase-draft"]', 'Email draft');
-      text('#purchase-copy', 'Copy draft');
-      text('#purchase-mailto', 'Prepared email');
+      attribute(document.getElementById('purchase-close'), 'aria-label', 'Close form', 'Fermer le formulaire');
+      text('#purchase-note', 'This form drafts an email to the author about pricing and terms. Your email app opens the draft for you to send. This does not place an order or take payment. The site neither submits nor stores your form details.',
+        'Ce formulaire prépare un courriel pour demander les tarifs et les conditions à l’auteur. Votre messagerie ouvre le brouillon. Vous décidez de l’envoyer. Cette demande n’entraîne ni commande ni paiement. Le site ne transmet ni ne conserve vos données.');
+      part('label[for="purchase-name"]', 'Your name', 'Votre nom');
+      part('label[for="purchase-email"]', 'Email', 'Adresse e-mail');
+      part('label[for="purchase-org"]', 'Organization ', 'Organisation ');
+      part('label[for="purchase-message"]', 'Your questions ', 'Vos questions ');
+      text('.purchase-optional', '(optional)', '(facultatif)');
+      text('#purchase-submit', 'Open email draft', 'Ouvrir le brouillon');
+      text('#purchase-cancel', 'Cancel', 'Annuler');
+      text('.purchase-fallback summary', 'If your email app didn’t open', 'Si votre messagerie ne s’ouvre pas');
+      part('.purchase-fallback p', 'Write to ', 'Écrivez à ');
+      part('.purchase-fallback p', '. Copy the draft using the button or select the text yourself.',
+        '. Copiez le brouillon avec le bouton ou sélectionnez vous-même le texte.', true);
+      part('label[for="purchase-draft"]', 'Email draft', 'Brouillon du courriel');
+      text('#purchase-copy', 'Copy draft', 'Copier le brouillon');
+      text('#purchase-mailto', 'Prepared email', 'Courriel préparé');
       start();
     })();
   </script>
@@ -1106,6 +1207,13 @@
       const initial = summary.textContent;
       function updateSprint() {
         sprint.toggleAttribute('data-late', extra.checked);
+        if (document.documentElement.lang === 'fr') {
+          summary.textContent = extra.checked
+            ? 'Maquette lundi et mardi. Compilation de mardi à jeudi. Tests jeudi et vendredi. '
+            : 'Maquette lundi et mardi. Compilation mardi et mercredi. Tests mercredi et jeudi. ';
+          result.querySelector('.release-day').textContent = extra.checked ? 'Sortie vendredi' : 'Sortie jeudi';
+          return;
+        }
         if (document.documentElement.lang === 'en') {
           summary.textContent = extra.checked
             ? 'Design on Monday and Tuesday. Build from Tuesday to Thursday. Test on Thursday and Friday. '
@@ -1144,7 +1252,11 @@
           examples.forEach(example => example.remove());
           cases.append(space);
         }
-        const prompt = document.documentElement.lang === 'en' ? 'Choose a question to see how the team handles it.' : 'Выберите вопрос, чтобы увидеть пример из работы команды.';
+        const prompt = {
+          ru:'Выберите вопрос, чтобы увидеть пример из работы команды.',
+          en:'Choose a question to see how the team handles it.',
+          fr:'Choisissez une question pour voir comment l’équipe y répond.'
+        }[document.documentElement.lang];
         space.replaceChildren(index >= 0 ? examples[index] : prompt);
       }
       answers.forEach(answer => answer.addEventListener('toggle', showExample));

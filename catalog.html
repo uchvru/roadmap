@@ -179,13 +179,15 @@ footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size
 .site-locale button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
 @media(pointer:coarse){.site-locale button{min-width:44px;height:44px}}
 @media(forced-colors:active){.site-locale button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}}
-@media(max-width:440px){
+@media(max-width:500px){
+  #catalogSectionLabel{text-wrap:balance}
   .brand{gap:8px}
   .brand .home{font-size:0;gap:0}
   .brand .home .logo{height:36px;width:36px}
   .brand .demo{white-space:nowrap;font-size:13px;padding-inline:10px}
 }
-@media(max-width:365px){.brand .demo{font-size:12px;padding-inline:7px}.site-locale svg{margin:0 3px}}
+@media(max-width:380px){.site-locale svg{display:none}.brand .demo{font-size:12px;padding-inline:7px}}
+@media(max-width:335px){.brand{gap:4px}.brand .demo{padding-inline:5px}}
 </style></head><body>
 <a class=skip href=#main-content>К каталогу функций</a>
 <header class=hero><div class=heroIn>
@@ -200,6 +202,7 @@ footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size
     </svg>
     <button type="button" lang="ru" aria-label="Русский" title="Русский" aria-pressed="true">RU</button>
     <button type="button" lang="en" aria-label="English" title="English" aria-pressed="false">EN</button>
+    <button type="button" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button>
   </div>
   <a class=demo href="app.html">Открыть демо</a>
  </div>
@@ -294,10 +297,17 @@ footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size
   <div>Автор проекта<strong>Владимир Учинин</strong>Владелец продукта / Product Owner</div>
   <a class=foot-author-link href="mailto:uchv@ya.ru">uchv@ya.ru</a>
  </div>
-<div class=foot>Roadmap v19.4 · Владимир Учинин</div></footer>
+<div class=foot>Roadmap v19.5 · Владимир Учинин</div></footer>
 <script>
 function setPressed(btn,on){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');}
-function syncGlobalTheme(){var cards=[].slice.call(document.querySelectorAll('.card'));var light=cards.length>0&&cards.every(function(c){return c.querySelector('.sB').style.display==='none';});var dark=cards.length>0&&cards.every(function(c){return c.querySelector('.sA').style.display==='none';});document.querySelectorAll('#gsw .tw').forEach(function(b,k){setPressed(b,k===0?light:dark);});document.getElementById('catalogThemeLabel').textContent=document.documentElement?.lang==='en'?(light||dark?'Theme':'Mixed themes'):(light||dark?'Тема':'Разные темы');}
+function syncGlobalTheme(){
+  const cards = [...document.querySelectorAll('.card')];
+  const light = cards.length > 0 && cards.every(c => c.querySelector('.sB').style.display === 'none');
+  const dark = cards.length > 0 && cards.every(c => c.querySelector('.sA').style.display === 'none');
+  document.querySelectorAll('#gsw .tw').forEach((b,k) => setPressed(b, k === 0 ? light : dark));
+  const labels = light || dark ? {ru:'Тема', en:'Theme', fr:'Thème'} : {ru:'Разные темы', en:'Mixed themes', fr:'Thèmes mixtes'};
+  document.getElementById('catalogThemeLabel').textContent = labels[document.documentElement?.lang] || labels.ru;
+}
 function thsw(btn,i){var card=btn.closest('.card');card.querySelector('.sA').style.display=i?'none':'';card.querySelector('.sB').style.display=i?'':'none';card.querySelectorAll('.thsw .tw').forEach(function(b){setPressed(b,b===btn);});syncGlobalTheme();}
 function thAll(i){document.querySelectorAll('.card').forEach(function(c){var sA=c.querySelector('.sA'),sB=c.querySelector('.sB');if(!sA||!sB)return;sA.style.display=i?'none':'';sB.style.display=i?'':'none';c.querySelectorAll('.thsw .tw').forEach(function(b,k){setPressed(b,k===i);});});syncGlobalTheme();}
 var lbReturnFocus=null;
@@ -557,6 +567,216 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
   }
 };</script>
 <!-- CATALOG:ENGLISH:END -->
+<!-- CATALOG:FRENCH:START -->
+<script id="catalog-french">const catalogFrench = {
+  "1": {
+    "title": "Comparer les tâches et les dates",
+    "description": "La liste place les tâches à côté du calendrier pour montrer les chevauchements et les dépendances. Faites glisser une barre pour modifier les dates. Si une tâche n’a pas de dates prévues, sa barre retrace les changements de statut sans indiquer d’échéance."
+  },
+  "2": {
+    "title": "Choisir les priorités du jour",
+    "description": "La vue d’ensemble indique l’avancement, les retards, la charge de travail et la qualité des données. « Ma journée » regroupe vos tâches et les questions en attente. Copiez ou imprimez un résumé des prochaines échéances, des tâches sans date et des jalons."
+  },
+  "3": {
+    "title": "Organiser le travail par statut",
+    "description": "Déplacez les cartes entre les colonnes du tableau Kanban ou modifiez le statut sur la fiche. Fixez une limite par colonne pour repérer les surcharges. Roadmap conserve les noms des statuts Jira. Masquer une colonne ne supprime aucune tâche."
+  },
+  "4": {
+    "title": "Vérifier si une échéance est tenable",
+    "description": "Dans Délais → Prévisions, repérez les tâches qui influencent une échéance et les périodes où le temps manque. Comparez des scénarios sans modifier le plan. Si les données comportent des erreurs, la prévision reste provisoire."
+  },
+  "5": {
+    "title": "Fixer l’ordre du jour et présenter le plan",
+    "description": "Ajoutez des tâches à l’ordre du jour pour en discuter en réunion. Regroupez celles à présenter et vérifiez l’aperçu. Faire glisser une barre change les dates dans votre plan de travail. Vous pouvez afficher les diapositives en plein écran.",
+    "summary": "Préparez l’ordre du jour et présentez le plan. Déplacer une barre modifie les dates du plan principal."
+  },
+  "6": {
+    "title": "Consulter une fiche de tâche",
+    "description": "Ouvrez la fiche pour voir les dates, le responsable, la description, les liens et l’historique. Vous pouvez saisir une date en toutes lettres ou copier un lien vers la tâche."
+  },
+  "7": {
+    "title": "Vérifier le périmètre d’une epic ou d’une story",
+    "description": "Ouvrez une epic ou une story pour modifier sa description et vérifier l’avancement global. Choisissez « Afficher sur le plan » pour déplier les sections concernées et accéder aux tâches."
+  },
+  "8": {
+    "title": "Modifier plusieurs tâches à la fois",
+    "description": "Sélectionnez les tâches pour modifier leur statut, leur responsable ou leurs dates en une seule fois. Vous pouvez aussi déplacer la sélection vers une autre section ou l’archiver."
+  },
+  "9": {
+    "title": "Réutiliser un groupe de tâches",
+    "description": "Dans le menu de la section, choisissez Dupliquer la section. Nommez la copie et fixez une date de début ou décalez les dates de plusieurs jours. Les tâches copiées reçoivent de nouveaux identifiants sans clés Jira. Les liens internes pointent vers les nouvelles tâches. La section d’origine reste intacte. Vous pouvez tout annuler en une fois.",
+    "summary": "Copiez une section avec ses tâches et décalez les dates. La section d’origine reste inchangée."
+  },
+  "10": {
+    "title": "Relier les tâches à un objectif",
+    "description": "Examinez la décomposition d’une initiative en epics, stories et tâches. Dépliez uniquement les niveaux utiles. Roadmap ignore ceux qui manquent dans le plan."
+  },
+  "11": {
+    "title": "Repérer les tâches bloquantes",
+    "description": "Suivez les dépendances dans le plan ou sur une carte imprimable. Repérez les temps morts et les tâches prévues dans le désordre, puis convenez de celles à terminer en premier."
+  },
+  "12": {
+    "title": "Choisir une période",
+    "description": "Le calendrier s’ouvre en vue quotidienne. Le fichier HTML de travail mémorise l’échelle choisie. « Plan complet » affiche toutes les dates et « Aujourd’hui » revient à la date du jour."
+  },
+  "13": {
+    "title": "Choisir une vue",
+    "description": "La liste associe tâches et dates. Le tableau organise les statuts et les sprints. La vue Délais aide à comprendre les retards et la vue Réunion à préparer les discussions. Les quatre vues utilisent le même plan."
+  },
+  "14": {
+    "title": "Filtrer les tâches",
+    "description": "Filtrez par projet, statut, responsable ou version. La liste indique le nombre de tâches par personne, en commençant par les plus sollicitées. La sélection actuelle correspond aux tâches filtrées. Un libellé distingue les chiffres du plan complet.",
+    "summary": "Filtrez par statut, projet, responsable ou version. Les libellés précisent si les chiffres couvrent toute la feuille de route ou la sélection."
+  },
+  "15": {
+    "title": "Vérifier les disponibilités de l’équipe",
+    "description": "Renseignez les rôles, les tarifs, les disponibilités et les congés pour examiner la charge de travail. Avant de la rééquilibrer, vérifiez les nouvelles dates, les effets en cascade et les risques. Une seule annulation rétablit toutes les dates déplacées."
+  },
+  "16": {
+    "title": "Comparer les estimations, les heures et le budget",
+    "description": "Comparez les coûts au budget de la version et les heures estimées au temps saisi par chaque personne. Dépliez les étapes, les procès-verbaux de réception et les feuilles de temps selon vos besoins. Le résultat dépend des estimations, des tarifs et des heures renseignés."
+  },
+  "17": {
+    "title": "Relier le travail aux objectifs et aux risques",
+    "description": "Notez les objectifs et leurs indicateurs, puis reliez les tâches aux initiatives. Dans l’onglet suivant, utilisez le registre des risques pour étudier chaque risque avec son plan d’action."
+  },
+  "18": {
+    "title": "Vérifier si la version est prête",
+    "description": "Dans Réunion, choisissez Bilan de la période, puis l’avancement de la version. Vérifiez le périmètre, le travail accompli et le rythme de l’équipe. Partez de la date de livraison pour calculer quand commencer chaque tâche."
+  },
+  "19": {
+    "title": "Faire le bilan d’une période",
+    "description": "Dans Réunion, choisissez Bilan de la période et ouvrez le rapport par dates. Sélectionnez une période pour résumer les tâches terminées, les travaux en cours et les risques. Utilisez ce texte pour un e-mail ou une discussion avec l’équipe."
+  },
+  "20": {
+    "title": "Choisir les informations à partager",
+    "description": "Dans Réunion, ouvrez la préparation des supports. Choisissez Statut, Plan ou Bilan de la période, puis le contenu et le format. Une sélection de tâches, un rapport et une présentation du plan complet ne contiennent pas les mêmes détails. Les raccourcis des diapositives figurent sous Autres formats et export. Conservez le HTML de travail pour les prochaines modifications.",
+    "summary": "Adaptez le contenu et le format au destinataire. Conservez votre fichier HTML de travail pour pouvoir le modifier."
+  },
+  "23": {
+    "title": "Importer des tickets Jira",
+    "description": "Dans Données → Importer depuis Jira, choisissez un fichier CSV et vérifiez les modifications avant de les appliquer. Incluez les champs parents pour conserver les liens entre les epics et les stories. L’option « Différences avec Jira » compare le plan au dernier import sur cet appareil. La connexion directe se configure séparément.",
+    "summary": "Comparez l’aperçu de l’import CSV à votre plan. La connexion directe à Jira se configure séparément."
+  },
+  "25": {
+    "title": "Enregistrer et mettre à jour le fichier",
+    "description": "Le fichier HTML de travail contient le plan, les tâches archivées et l’historique d’avancement. Pour mettre à jour une copie protégée par code PIN, choisissez un dossier dans Mises à jour. Roadmap crée deux sauvegardes et vérifie vos données avant de remplacer l’application. Le plan et le code PIN restent sur cet appareil. Sans accès au dossier, vous pouvez télécharger une copie distincte. L’annulation et le journal d’activité couvrent la session en cours. L’archive hebdomadaire regroupe les copies et versions locales disponibles.",
+    "summary": "Le fichier HTML contient le plan et son historique. La mise à jour sauvegarde et vérifie les données. Le plan et le code PIN restent sur cet appareil. L’annulation se limite à la session en cours."
+  },
+  "26": {
+    "title": "Mettre des tâches de côté",
+    "description": "Archivez les tâches dont vous n’avez plus besoin dans le plan actif. Vous pourrez les restaurer à tout moment. Terminer une tâche ne l’archive pas automatiquement."
+  },
+  "27": {
+    "title": "Personnaliser les statuts et les champs",
+    "description": "Dans Paramètres → Référentiels, ajoutez ou renommez les statuts et indiquez lesquels marquent la fin du travail. Attribuez un nom et une couleur à vos types de tâches et ajoutez jusqu’à trois champs personnalisés."
+  },
+  "28": {
+    "title": "Choisir les fonctions visibles",
+    "description": "Dans Paramètres → Fonctionnalités, masquez les outils et les champs rarement utilisés. Roadmap conserve les valeurs des champs masqués. Vous pouvez réactiver les fonctions à tout moment."
+  },
+  "29": {
+    "title": "Attribuer une couleur aux sections",
+    "description": "Choisissez une couleur par section. Elle apparaît dans le titre de la section et sur les barres des tâches, sauf si leur couleur dépend du statut."
+  },
+  "30": {
+    "title": "Trouver une tâche ou une commande",
+    "description": "Recherchez des tâches, des sections, des dates clés ou des entrées de l’historique. Ouvrez la fiche depuis les résultats. Utilisez Cmd/Ctrl + K pour les commandes, même si la recherche est vide, ou ? pour les raccourcis clavier."
+  },
+  "31": {
+    "title": "Prendre en main Roadmap et découvrir les nouveautés",
+    "description": "Consultez le guide du premier plan, les visites guidées ou l’aide. L’exercice s’ouvre séparément et laisse votre plan intact. Après la mise à jour d’une copie protégée par code PIN, les nouveautés s’affichent une fois. L’historique des versions se trouve dans l’aide."
+  },
+  "32": {
+    "title": "Choisir les thèmes d’affichage et d’export",
+    "description": "Sélectionnez le thème clair ou sombre dans les paramètres d’interface. Pour les fichiers PNG et PDF, choisissez le thème clair ou celui de l’écran. Ce choix ne modifie pas le thème de travail."
+  },
+  "33": {
+    "title": "Détecter les erreurs du plan",
+    "description": "Avant de discuter d’une échéance, vérifiez les dates, les dépendances, la charge et les champs manquants. Dans Délais → Vérifier les données, suivez une alerte jusqu’à la tâche concernée. Vous choisissez les corrections à apporter."
+  },
+  "34": {
+    "title": "Ajuster le périmètre à une échéance",
+    "description": "Saisissez une date cible pour voir quelles tâches vous pourriez exclure de l’estimation. Le plan reste intact. Il n’existe pas toujours de solution et la date estimée reste indicative."
+  },
+  "35": {
+    "title": "Évaluer le retrait d’une tâche",
+    "description": "Avant de retirer une tâche, vérifiez quelles autres tâches en dépendent et comment l’échéance pourrait évoluer. L’aperçu laisse toutes les tâches en place."
+  },
+  "36": {
+    "title": "Repérer une file d’attente",
+    "description": "Voyez quelles tâches attendent qu’une même personne se libère. Comparez une exécution en série à deux flux en parallèle. L’estimation porte sur cette file et ne prédit pas le nombre de jours gagnés sur l’ensemble du projet."
+  },
+  "37": {
+    "title": "Rédiger un point d’avancement",
+    "description": "Dans la vue Réunion, choisissez Statut. Résumez les progrès, les échéances menacées, les tâches terminées et les questions en suspens. Copiez le texte, imprimez-le ou enregistrez-le en PDF."
+  },
+  "38": {
+    "title": "Comprendre les changements de dates",
+    "description": "L’historique de la tâche enregistre les changements de dates et leurs motifs. Dans Réunion → Causes des retards, les barres mensuelles distinguent les modifications manuelles, les décalages en cascade et les imports. Le graphique repose uniquement sur l’historique disponible."
+  },
+  "39": {
+    "title": "Comparer les dates à un plan de référence",
+    "description": "Le diagramme de Gantt affiche les barres de référence sous les barres actuelles. Vous pouvez créer un instantané automatique à l’ouverture du fichier le lundi. Rien ne se passe si le fichier reste fermé. Les instantanés automatiques ne remplacent jamais les versions manuelles. Consultez les versions enregistrées sans modifier le plan.",
+    "summary": "Comparez les dates au plan de référence et consultez les versions enregistrées. L’instantané du lundi nécessite d’ouvrir le fichier ce jour-là."
+  },
+  "41": {
+    "title": "Suivre un objectif jusqu’aux tâches",
+    "description": "Partez d’un objectif et d’une initiative pour retrouver les epics, les stories et les tâches. Repliez des niveaux ou rattachez des tâches aux initiatives. Indiquez l’adresse du serveur Jira pour ouvrir les éléments dotés d’une clé directement dans Jira."
+  },
+  "42": {
+    "title": "Changer de mode de travail",
+    "description": "Dans le mode Direction, ouvrez la vue d’ensemble, les prévisions ou la présentation du plan complet. Revenez en mode Planification pour retrouver vos filtres. Les dates et les statuts des tâches restent inchangés.",
+    "summary": "Le mode Direction affiche le plan complet. Le mode Planification rétablit vos filtres."
+  },
+  "43": {
+    "title": "Créer son premier plan",
+    "description": "Ouvrez le guide du premier plan depuis l’accueil ou l’aide. Ajoutez des tâches, vérifiez les données et les délais, puis enregistrez le fichier de travail. Les détails du plan donnent accès à d’autres réglages. Le guide suggère des étapes et vous laisse décider.",
+    "summary": "Créez un premier plan en quatre étapes. Le guide vous aide à le vérifier au fur et à mesure."
+  },
+  "44": {
+    "title": "Répartir les tâches entre les sprints",
+    "description": "Sur le tableau Scrum, fixez un objectif de sprint et déplacez les tâches d’un sprint à l’autre. L’objectif s’affiche au-dessus du tableau. Vous pouvez annuler un déplacement. Les dates et les statuts restent inchangés. Roadmap conserve ces modifications localement, sans les envoyer à Jira."
+  },
+  "45": {
+    "title": "Organiser les idées sur un tableau blanc",
+    "description": "Disposez les tâches, les notes et les commentaires sur le tableau blanc, puis reliez-les par des flèches. Le plan conserve le tableau. Les flèches ne modifient ni les dépendances ni les dates. La modification simultanée à plusieurs est indisponible.",
+    "summary": "Rassemblez vos idées dans le plan. Les flèches ne créent aucune dépendance entre les tâches. Une seule personne peut modifier le fichier à la fois."
+  },
+  "46": {
+    "title": "Suivre les progrès chaque semaine",
+    "description": "Dans Délais → Vue d’ensemble, comparez les tâches terminées au volume total sur les 12 dernières semaines. Un blanc signale un instantané manquant, jamais un zéro. Si l’historique suffit, Roadmap estime deux dates de fin, p50 et p85, en supposant que le rythme reste stable. Sinon, ces dates restent masquées.",
+    "summary": "Examinez 12 semaines de progrès et les causes des retards. Les prévisions nécessitent un historique suffisant et ne garantissent aucune date de fin."
+  },
+  "47": {
+    "title": "Échanger des dates avec un calendrier",
+    "description": "Exportez les jalons, les dates limites, les livraisons et les bornes des sprints au format ICS. Ajoutez un rappel trois jours avant un jalon ou une livraison. Vérifiez l’aperçu de l’import ICS et convertissez les événements en jalons ou dates limites. La synchronisation est manuelle. L’export exclut les tâches masquées et internes.",
+    "summary": "Ajoutez les jalons et les livraisons au calendrier avec un rappel trois jours avant. Vérifiez les imports ICS dans l’aperçu. Il n’y a pas de synchronisation automatique."
+  },
+  "plan": {
+    "title": "Créer et enregistrer un plan",
+    "lead": "Importez les tickets Jira, fixez les échéances, déplacez les cartes du tableau, enregistrez votre travail et mettez l’application à jour."
+  },
+  "risks": {
+    "title": "Vérifier les délais et les risques",
+    "lead": "Consultez les prévisions, suivez les dépendances et identifiez les causes des retards."
+  },
+  "meeting": {
+    "title": "Préparer une réunion",
+    "lead": "Choisissez un point d’avancement, un extrait du plan ou un bilan de période, puis sélectionnez le format."
+  },
+  "workspace": {
+    "title": "Configurer l’espace de travail",
+    "lead": "Adaptez l’espace de travail à votre équipe et activez les outils supplémentaires selon vos besoins.",
+    "navTitle": "Espace de travail"
+  },
+  "additional": {
+    "title": "Ajouter des outils",
+    "lead": "Suivez les coûts, les objectifs et les risques selon vos besoins. Vous pouvez créer un plan sans ces outils.",
+    "navTitle": "Autres outils"
+  }
+};</script>
+<!-- CATALOG:FRENCH:END -->
 <script id=catalog-search>
 (() => {
   const input = document.getElementById('featureSearch');
@@ -565,7 +785,8 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
   const status = document.getElementById('matches');
   const empty = document.getElementById('noMatches');
   const main = document.getElementById('main-content');
-  const normalize = text => text.toLowerCase().replace(/\u0451/g, 'е').trim();
+  const normalize = text => text.toLowerCase().replace(/\u0451/g, 'е').replace(/œ/g, 'oe').replace(/’/g, "'")
+    .normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC').trim();
   const groups = Array.from(main.querySelectorAll('.catsec'), section => {
     const count = section.querySelector('.catsub');
     const cards = Array.from(section.querySelectorAll('.card'), card => {
@@ -573,18 +794,23 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       const details = desc.querySelector('details');
       const title = card.querySelector('.nm').textContent;
       const intro = details ? desc.querySelector('p') : desc;
-      const en = catalogEnglish[card.dataset.n];
-      const brief = normalize(title + ' ' + intro.textContent);
-      const briefEn = normalize(en.title + ' ' + (en.summary || en.description));
-      const full = [brief, briefEn, details && normalize(details.querySelector('p').textContent + ' ' + en.description)].join(' ');
-      return {card, details, brief, briefEn, full, expanded: false};
+      const brief = {ru: normalize(title + ' ' + intro.textContent)};
+      const instructions = details ? [details.querySelector('p').textContent] : [];
+      for (const [lang, copy] of [['en', catalogEnglish], ['fr', catalogFrench]]) {
+        const feature = copy[card.dataset.n];
+        brief[lang] = normalize(feature.title + ' ' + (feature.summary || feature.description));
+        if (details) instructions.push(feature.description);
+      }
+      const full = [...Object.values(brief), normalize(instructions.join(' '))].join(' ');
+      return {card, details, brief, full, expanded: false};
     });
     return {section, count, label: count.textContent, cards};
   });
   const total = groups.reduce((sum, group) => sum + group.cards.length, 0);
 
   function filter(event) {
-    const english = document.documentElement.lang === 'en';
+    const lang = document.documentElement.lang;
+    const of = {ru:' из ', en:' of ', fr:' sur '}[lang];
     const query = normalize(input.value);
     const words = query.split(/\s+/);
     const matches = text => words.every(word => text.includes(word));
@@ -596,7 +822,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
         if (!item.card.hidden) visible++;
         // Открываем инструкцию только для совпадений внутри нее.
         if (item.details) {
-          const show = !item.card.hidden && !matches(english ? item.briefEn : item.brief);
+          const show = !item.card.hidden && !matches(item.brief[lang]);
           if (show && !item.details.open) {
             item.details.open = true;
             item.expanded = true;
@@ -608,13 +834,14 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       }
       group.section.hidden = visible === 0;
       const total = group.cards.length;
-      const label = english ? total + (total === 1 ? ' feature' : ' features') : group.label;
-      group.count.textContent = query ? visible + (english ? ' of ' : ' из ') + total : label;
+      const label = {ru:group.label, en:total + (total === 1 ? ' feature' : ' features'), fr:total + (total === 1 ? ' fonction' : ' fonctions')}[lang];
+      group.count.textContent = query ? visible + of + total : label;
       found += visible;
     }
     nav.classList.toggle('searching', !!query);
     clear.hidden = !query;
-    status.textContent = query ? (english ? found + ' of ' + total + ' found' : 'Найдено ' + found + ' из ' + total) : '';
+    const count = found + of + total;
+    status.textContent = query ? {ru:'Найдено ' + count, en:count + ' found', fr:'Résultats : ' + count}[lang] : '';
     empty.hidden = found > 0;
     if (event?.type !== 'site-language' && main.getBoundingClientRect().top < nav.getBoundingClientRect().bottom) {
       main.scrollIntoView({block:'start', behavior:'instant'});
@@ -655,32 +882,30 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
   const key = 'roadmap.language';
   const url = new URL(location.href);
   const requested = url.searchParams.get('lang');
-  const supported = value => value === 'en' || value === 'ru';
+  const supported = value => ['ru','en','fr'].includes(value);
   const links = [...document.querySelectorAll('a[href]')].filter(a => /^(?:catalog|index|app)\.html$/.test(a.getAttribute('href'))).map(a => [a, a.getAttribute('href')]);
   const labels = [];
-  function bind(node, english, property = 'textContent') {
-    const russian = node[property];
-    labels.push(isEnglish => { node[property] = isEnglish ? english : russian; });
+  function bind(node, en, fr, property = 'textContent') {
+    const copy = {ru:node[property], en, fr};
+    labels.push(lang => { node[property] = copy[lang]; });
   }
-  function attribute(node, name, english) {
-    const russian = node.getAttribute(name);
-    labels.push(isEnglish => node.setAttribute(name, isEnglish ? english : russian));
+  function attribute(node, name, en, fr) {
+    const copy = {ru:node.getAttribute(name), en, fr};
+    labels.push(lang => node.setAttribute(name, copy[lang]));
   }
-  function text(selector, english) {
-    const nodes = document.querySelectorAll(selector);
-    nodes.forEach((node, i) => bind(node, Array.isArray(english) ? english[i] : english));
+  function text(selector, en, fr) {
+    document.querySelectorAll(selector).forEach(node => bind(node, en, fr));
   }
-  function part(selector, english, last = false) {
-    document.querySelectorAll(selector).forEach(node => bind(last ? node.lastChild : node.firstChild, english, 'nodeValue'));
+  function part(selector, en, fr, last = false) {
+    document.querySelectorAll(selector).forEach(node => bind(last ? node.lastChild : node.firstChild, en, fr, 'nodeValue'));
   }
   function choose(lang, explicit) {
     if (!supported(lang)) return;
-    const english = lang === 'en';
     document.documentElement.lang = lang;
-    group.setAttribute('aria-label', english ? 'Language' : 'Язык');
+    group.setAttribute('aria-label', {ru:'Язык', en:'Language', fr:'Langue'}[lang]);
     controls.forEach(button => button.setAttribute('aria-pressed', String(button.lang === lang)));
-    labels.forEach(update => update(english));
-    for (const [link, path] of links) link.setAttribute('href', path + (explicit || english ? '?lang=' + lang : ''));
+    labels.forEach(update => update(lang));
+    for (const [link, path] of links) link.setAttribute('href', path + (explicit || lang !== 'ru' ? '?lang=' + lang : ''));
     if (explicit) {
       try { window.localStorage.setItem(key, lang); } catch { /* Local files may lack storage access. */ }
       if (url.searchParams.get('lang') !== lang) {
@@ -697,64 +922,67 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
   function start() {
     let saved;
     try { saved = window.localStorage.getItem(key); } catch {}
-    choose(supported(requested) ? requested : saved === 'en' ? 'en' : 'ru', supported(requested));
+    choose(supported(requested) ? requested : supported(saved) ? saved : 'ru', supported(requested));
     controls.forEach(button => button.addEventListener('click', () => choose(button.lang, true)));
     group.hidden = false;
   }
-  text('title', 'Roadmap features | Tasks, calendar, Kanban and Scrum');
-  attribute(document.querySelector('meta[name=description]'), 'content', 'Explore Roadmap with examples of projects, deadlines, Kanban, Scrum, Jira, settings, saving and sharing plans.');
-  attribute(document.querySelector('meta[property="og:title"]'), 'content', 'Roadmap features');
-  attribute(document.querySelector('meta[property="og:description"]'), 'content', 'See how each feature works with examples and screenshots.');
-  text('.skip', 'Skip to the feature guide');
-  text('.demo', 'Open demo');
-  text('h1', 'What you can do in Roadmap');
-  text('.lead', 'Explore sample tasks in the light and dark themes. Select a screenshot to enlarge it. The screenshots show the Russian interface.');
-  for (const [selector, name, value] of [
-    ['.home', 'title', 'Home'],
-    ['.nav', 'aria-label', 'Feature categories'],
-    ['#featureSearch', 'placeholder', 'Find a feature'],
-    ['#featureSearch', 'aria-label', 'Search feature names and descriptions'],
-    ['#clearSearch', 'aria-label', 'Clear search'],
-    ['#catalogSections summary', 'aria-label', 'Choose a category'],
-    ['#gsw', 'aria-label', 'Theme for all screenshots'],
-    ['#gsw', 'title', 'Show all screenshots in the light or dark theme'],
-    ['.card .thsw', 'aria-label', 'Screenshot theme'],
-    ['.card .thsw', 'title', 'Show this feature in the light or dark theme'],
-    ['#lb', 'aria-label', 'Screenshot viewer'],
-    ['.lbclose', 'aria-label', 'Close viewer'],
-    ['.lbimage', 'aria-label', 'Zoom in or out'],
-    ['.avatar img', 'alt', 'Vladimir Uchinin']
-  ]) document.querySelectorAll(selector).forEach(node => attribute(node, name, value));
-  text('.tw:first-child', 'Light');
-  text('.tw:last-child', 'Dark');
-  text('.feature-details summary', 'Details');
-  text('.zoomtag', 'Enlarge');
-  text('#lbHint', 'Select the image to zoom. Press Esc or click outside to close.');
-  text('#noMatches h2', 'No results');
-  text('#noMatches p', 'Try another word or clear your search.');
-  part('.avatar', 'VU');
-  part('.author > div', 'Created by');
-  text('.author strong', 'Vladimir Uchinin');
-  part('.author > div', 'Product Owner', true);
-  text('.foot', document.querySelector('.foot').textContent.split(' · ')[0] + ' · Vladimir Uchinin');
+  text('title', 'Roadmap features | Tasks, calendar, Kanban and Scrum', 'Fonctionnalités de Roadmap | Tâches, calendrier, Kanban et Scrum');
+  attribute(document.querySelector('meta[name=description]'), 'content', 'Explore Roadmap with examples of projects, deadlines, Kanban, Scrum, Jira, settings, saving and sharing plans.', 'Découvrez comment gérer vos projets et vos délais, utiliser Kanban, Scrum et Jira, configurer Roadmap, enregistrer et partager vos plans.');
+  attribute(document.querySelector('meta[property="og:title"]'), 'content', 'Roadmap features', 'Fonctionnalités de Roadmap');
+  attribute(document.querySelector('meta[property="og:description"]'), 'content', 'See how each feature works with examples and screenshots.', 'Découvrez chaque fonction à travers des exemples et des captures d’écran.');
+  text('.skip', 'Skip to the feature guide', 'Accéder au catalogue');
+  text('.demo', 'Open demo', 'Voir la démo');
+  text('h1', 'What you can do in Roadmap', 'Que faire avec Roadmap ?');
+  text('.lead', 'Explore sample tasks in the light and dark themes. Select a screenshot to enlarge it. The screenshots show the Russian interface.', 'Consultez des exemples de tâches en thème clair ou sombre. Cliquez sur une capture pour l’agrandir. Les captures montrent l’interface en russe.');
+  for (const [selector, name, en, fr] of [
+    ['.home', 'title', 'Home', 'Accueil'],
+    ['.nav', 'aria-label', 'Feature categories', 'Catégories de fonctions'],
+    ['#featureSearch', 'placeholder', 'Find a feature', 'Rechercher'],
+    ['#featureSearch', 'aria-label', 'Search feature names and descriptions', 'Rechercher dans les noms et descriptions des fonctions'],
+    ['#clearSearch', 'aria-label', 'Clear search', 'Effacer la recherche'],
+    ['#catalogSections summary', 'aria-label', 'Choose a category', 'Choisir une catégorie'],
+    ['#gsw', 'aria-label', 'Theme for all screenshots', 'Thème de toutes les captures'],
+    ['#gsw', 'title', 'Show all screenshots in the light or dark theme', 'Afficher toutes les captures en thème clair ou sombre'],
+    ['.card .thsw', 'aria-label', 'Screenshot theme', 'Thème de la capture'],
+    ['.card .thsw', 'title', 'Show this feature in the light or dark theme', 'Afficher cette fonction en thème clair ou sombre'],
+    ['#lb', 'aria-label', 'Screenshot viewer', 'Visionneuse de captures'],
+    ['.lbclose', 'aria-label', 'Close viewer', 'Fermer la visionneuse'],
+    ['.lbimage', 'aria-label', 'Zoom in or out', 'Agrandir ou réduire'],
+    ['.avatar img', 'alt', 'Vladimir Uchinin', 'Vladimir Uchinin']
+  ]) document.querySelectorAll(selector).forEach(node => attribute(node, name, en, fr));
+  text('.tw:first-child', 'Light', 'Clair');
+  text('.tw:last-child', 'Dark', 'Sombre');
+  text('.feature-details summary', 'Details', 'Détails');
+  text('.zoomtag', 'Enlarge', 'Agrandir');
+  text('#lbHint', 'Select the image to zoom. Press Esc or click outside to close.', 'Cliquez sur l’image pour l’agrandir. Appuyez sur Échap ou cliquez en dehors pour fermer.');
+  text('#noMatches h2', 'No results', 'Aucun résultat');
+  text('#noMatches p', 'Try another word or clear your search.', 'Essayez un autre mot ou effacez votre recherche.');
+  part('.avatar', 'VU', 'VU');
+  part('.author > div', 'Created by', 'Auteur du projet');
+  text('.author strong', 'Vladimir Uchinin', 'Vladimir Uchinin');
+  part('.author > div', 'Product Owner', 'Responsable produit', true);
+  const credit = document.querySelector('.foot').textContent.split(' · ')[0] + ' · Vladimir Uchinin';
+  text('.foot', credit, credit);
 
   for (const section of document.querySelectorAll('.catsec')) {
-    const copy = catalogEnglish[section.id];
+    const en = catalogEnglish[section.id], fr = catalogFrench[section.id];
     const cards = section.querySelectorAll('.card');
-    bind(section.querySelector('.cat'), copy.title);
-    bind(section.querySelector('.group-lead'), copy.lead);
+    bind(section.querySelector('.cat'), en.title, fr.title);
+    bind(section.querySelector('.group-lead'), en.lead, fr.lead);
     const pointsHere = link => link.hash === '#' + section.id;
-    bind([...document.querySelectorAll('.navpill')].find(pointsHere).querySelector('span'), copy.navTitle || copy.title);
-    bind([...document.querySelectorAll('.catalog-section-links a')].find(pointsHere), copy.title + ' · ' + cards.length);
+    bind([...document.querySelectorAll('.navpill')].find(pointsHere).querySelector('span'), en.navTitle || en.title, fr.navTitle || fr.title);
+    bind([...document.querySelectorAll('.catalog-section-links a')].find(pointsHere), en.title + ' · ' + cards.length, fr.title + ' · ' + cards.length);
     for (const card of cards) {
-      const feature = catalogEnglish[card.dataset.n];
-      bind(card.querySelector('.nm'), feature.title);
-      if (feature.summary) bind(card.querySelector('.desc > p'), feature.summary);
-      bind(card.querySelector(feature.summary ? '.feature-details p' : '.desc'), feature.description);
+      const en = catalogEnglish[card.dataset.n], fr = catalogFrench[card.dataset.n];
+      bind(card.querySelector('.nm'), en.title, fr.title);
+      if (en.summary) bind(card.querySelector('.desc > p'), en.summary, fr.summary);
+      bind(card.querySelector(en.summary ? '.feature-details p' : '.desc'), en.description, fr.description);
       for (const shot of card.querySelectorAll('.shotbtn')) {
-        const alt = feature.title + (shot.classList.contains('sA') ? ', light theme' : ', dark theme');
-        attribute(shot.querySelector('img'), 'alt', alt);
-        attribute(shot, 'aria-label', 'Enlarge: ' + alt);
+        const light = shot.classList.contains('sA');
+        const alt = en.title + (light ? ', light theme' : ', dark theme');
+        const legende = fr.title + (light ? ', thème clair' : ', thème sombre');
+        attribute(shot.querySelector('img'), 'alt', alt, legende);
+        attribute(shot, 'aria-label', 'Enlarge: ' + alt, 'Agrandir : ' + legende);
       }
     }
   }

@@ -2,7 +2,7 @@
 
 Инструкция текущего интерфейса. Номер и дата версии — в окне «Обновления».
 
-В шапке плана и на стартовом экране нажмите **EN** или **RU** рядом с глобусом. На узком экране отображается язык, на который можно переключиться. В план и его историю выбор языка не записывается. В каталоге и демо действует тот же переключатель.
+Выберите **RU**, **EN** или **FR** на стартовом экране или в шапке справа от «Архива». На узком экране нажмите код текущего языка и выберите язык из списка. Браузер запомнит выбор. Названия задач, комментарии и история останутся на исходном языке. Переключатель есть также на сайте, в каталоге и на экране ввода PIN.
 
 На телефоне ищите настройки и архив в ряду под поиском. Фон вокруг плана меняется вместе с темой. При печати и экспорте изображения рисунок скрывается.
 
@@ -10,13 +10,22 @@
 
 On a phone, look for Settings and Archive below the search field. The background follows your theme. It stays out of printouts and exported images.
 
-1. Open the HTML file in a current browser. No server or installation is required. Select **EN** next to the globe. On a small screen the button shows the language you can switch to.
+1. Open the HTML file in a current browser. No server or installation is required. Select **EN** to the right of Archive. On a small screen, tap the current language code and choose **English**.
 2. Explore the [feature guide](catalog.html?lang=en) or [demo](app.html?lang=en). Demo edits are temporary. To work on your own plan, start with a clean copy of Roadmap.
 3. Choose **Import data** to open a JSON copy or import issues from Jira. To start from scratch, choose **Blank plan**. Save any existing work before resetting a plan.
 4. Choose **Add** to create a task. Give it a name, assign an owner and add dates. You can enter dates such as `2027-01-15`, `in 2 weeks` or `end of quarter`. Review the calculated date before saving.
 5. In **Tools**, open **My day and backlog** and choose **Needs a decision**. Review open questions, copy a numbered message and send it through your usual channel. Paste the replies, check how the numbers match and confirm. One undo reverses the batch.
 6. In **Sprint**, compare two drafts to see missing goal tasks, scheduling conflicts and dependencies. Keep a single working copy. Roadmap does not merge simultaneous edits to separate files.
 7. Save your working HTML after editing. Keep an independent backup and store the PIN separately. If your file is protected, use **Check for updates** inside that file. Replacing it with an empty copy would lose the embedded plan. Screenshots and the walkthrough video in the feature guide use Russian.
+
+## Prise en main en français
+
+1. Ouvrez le fichier HTML et choisissez **FR** sur l’écran d’accueil ou à droite des archives. Sur mobile, touchez le code de la langue actuelle et sélectionnez **Français**.
+2. Explorez [la démo](app.html?lang=fr) et [le catalogue](catalog.html?lang=fr). Les modifications de la démo sont temporaires.
+3. Choisissez **Importer des données** pour ouvrir une copie JSON ou importer des tâches Jira. Pour repartir de zéro, enregistrez d’abord votre travail, puis choisissez **Plan vierge**.
+4. Cliquez sur **Ajouter** pour créer une tâche. Indiquez son nom, son responsable et ses dates. Essayez `dans 2 semaines` ou `fin du trimestre`. Vérifiez la date proposée avant de l’appliquer.
+5. Dans **Outils**, ouvrez **Ma journée et backlog** puis **Décision requise**. Copiez les questions à poser à l’équipe. Relisez les réponses avant de les enregistrer.
+6. Enregistrez régulièrement le fichier HTML et conservez une copie de sauvegarde. Gardez le code PIN séparément. Roadmap ne synchronise pas les modifications entre plusieurs copies.
 
 ## Содержание
 
