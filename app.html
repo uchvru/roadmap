@@ -5840,9 +5840,7 @@
    body.theme-dark #roadmap-root > section { background-color:#1a2332 !important; }
    /* Текст (подсвечиваем для темного фона, контраст AA) */
    body.theme-dark { --donut-pct:#cbd5e1; --donut-pct-done:#34d399; --donut-frac:#94a3b8; --donut-track:#334155; --fc-prm:#e2e8f0; --tl-lbl-bg:#1a2332; --tl-lbl-fg:#aab6c6; --tl-lbl-fg2:#8694a8; --sp-cur-bg:#20264a; --sp-cur-bd:#4d5bb0; --sp-cur-fg:#c7d2fe; --sp-bg:#212d3d; --sp-bd:#34465a; --sp-fg:#aab6c6; }
-   body.theme-dark #depMenu { background:#1a2332 !important; border-color:#323f50 !important; }
    body.theme-dark #depMenu .border-slate-100 { border-color:#323f50 !important; }
-   body.theme-dark #depMenu button:hover { background:#212d3d !important; }
    body.theme-dark .text-slate-900 { color:#f1f5f9 !important; }
    body.theme-dark :is(.text-slate-800,.rn-title) { color:#e2e8f0 !important; }
    body.theme-dark :is(.text-slate-700,.rn-tag-slate,.rn-tag-slate-300) { color:#cbd5e1 !important; }
@@ -6230,8 +6228,10 @@
 
    .rm-popover .rm-menu-heading,
    .rm-popover > div[class*="uppercase"][class*="tracking"] { letter-spacing:0; }
-   .rm-popover .rm-menu-action { width:100%; min-height:2.75rem; }
-   .rm-popover .rm-menu-danger { color:var(--rm-danger) !important; }
+   .rm-popover .rm-menu-action { width:100%; min-height:2.75rem; cursor:pointer; transition-property:background-color,color; }
+   details:not([open])>.rm-popover{display:none}
+   details>.rm-popover>.rm-menu-action{min-height:44px;font-size:var(--rm-font-sm);white-space:normal;text-align:left}
+   .rm-popover .rm-menu-danger { color:var(--rm-danger-text,var(--rm-danger-hover)) !important; }
    #cutoffClusterPopover .rm-cutoff-edit { flex:1 1 0; width:0; min-width:0; }
    #cutoffClusterPopover .rm-cutoff-delete { flex:0 0 44px; width:44px; min-width:44px; }
 
@@ -6608,25 +6608,27 @@
    body[data-list-density="compact"] #tasks-list-container > div[id^="header-left-"],body[data-list-density="compact"] #bars-container > div[id^="header-right-"] { height:46px; }
    body[data-list-density="compact"] { --rm-task-row-base:48px; }
    #tasks-list-container { --rm-tree-step:22px; }
-   #tasks-list-container .task-list-row { height:var(--rm-task-row-base,56px); min-height:var(--rm-task-row-base,56px); padding-left:calc(20px + var(--rm-task-indent,0px)); }
-   #bars-container .task-timeline-row { height:var(--rm-task-row-height,var(--rm-task-row-base,56px)); min-height:var(--rm-task-row-base,56px); }
+   #tasks-list-container .task-list-row { height:var(--rm-task-row-base,52px); min-height:var(--rm-task-row-base,52px); padding-left:calc(20px + var(--rm-task-indent,0px)); }
+   #bars-container .task-timeline-row { height:var(--rm-task-row-height,var(--rm-task-row-base,52px)); min-height:var(--rm-task-row-base,52px); }
    .task-list-row .task-row-content { padding-right:.5rem; }
    .task-actions-disclosure { position:relative; flex:none; margin-right:.375rem; }
    .task-actions-trigger { display:flex; align-items:center; justify-content:center; width:2rem; height:2rem; color:var(--rm-muted); border-radius:var(--rm-radius-sm); cursor:pointer; }
    .task-actions-trigger:hover,.task-actions-trigger[aria-expanded="true"] { color:var(--rm-text); background:var(--rm-selected-bg); }
-   .task-list-row .task-row-actions { padding:.375rem; top:100%; bottom:auto; right:0; gap:.25rem; background:var(--rm-surface); border:1px solid var(--rm-border); border-radius:var(--rm-radius-sm); box-shadow:var(--rm-shadow-sm); opacity:1; pointer-events:auto; z-index:150; }
+   .task-list-row .task-row-actions { padding:.375rem; top:100%; bottom:auto; right:0; gap:.25rem; background:var(--rm-surface); border:1px solid var(--rm-border); border-radius:var(--rm-radius-sm); box-shadow:var(--rm-popover-shadow); opacity:1; pointer-events:auto; z-index:150; }
+   .task-row-actions button{border:0;box-shadow:none;background:transparent}
+   .task-row-actions button:hover{background:var(--rm-surface-soft)}
    .task-actions-disclosure[data-open="false"] .task-row-actions { display:none; }
    @media (max-width:1023px), (pointer:coarse) {
      #tasks-list-container { --rm-tree-step:12px; }
      #tasks-list-container .task-list-row {
        height:auto; display:grid; grid-template-columns:auto minmax(0,1fr) auto;
-       gap:.5rem .375rem; align-items:start; padding: .625rem .75rem .625rem calc(12px + var(--rm-task-indent,0px));
+       gap:2px 6px; align-items:start; padding:6px 10px 4px calc(10px + var(--rm-task-indent,0px));
      }
      .task-list-row > .bulk-cb { grid-column:1; grid-row:1; margin:.125rem .25rem 0 0; }
      .task-list-row .task-row-content { grid-column:2 / 4; grid-row:1; padding:0; overflow:visible; }
      .task-list-row .task-row-copy { width:100%; overflow:visible; }
      .task-list-row .js-task-name { white-space:normal; overflow:visible; overflow-wrap:anywhere; line-height:1.4; }
-     .task-list-row .task-meta-line { flex-wrap:wrap; overflow:visible; margin-top:.375rem; }
+     .task-list-row .task-meta-line { flex-wrap:wrap; overflow:visible; margin-top:3px; }
      .task-list-row .task-meta-line > * { max-width:100%; min-width:0; white-space:normal; overflow-wrap:anywhere; }
      .task-list-row .task-actions-disclosure { display:contents; }
      .task-list-row .task-actions-trigger { display:none; }
@@ -6666,7 +6668,7 @@
      #planFilterBar { padding:.5rem; gap:.5rem; flex-wrap:wrap; }
      .timeline-empty-state { width:min(100vw,36rem); }
      .pres-edit-row .pres-row-actions { opacity:1; }
-     #toastHost { bottom:calc(4.75rem + env(safe-area-inset-bottom)) !important; }
+     body:not(:has(#settingsModal:not(.hidden))) #toastHost { bottom:calc(4.75rem + env(safe-area-inset-bottom)) !important; }
      #planWorkspaceHeader .plan-workspace-navigation { gap:.375rem; flex-wrap:nowrap; }
      #planWorkspaceHeader .plan-command-bar { min-width:0; flex:1; }
      #planWorkspaceHeader #moreMenuBtn { padding-inline:.5rem; gap:.25rem; }
@@ -6682,7 +6684,7 @@
    .rm-toast .rm-toast-action { flex:none; min-height:44px; color:inherit; background:var(--rm-surface-soft); border:1px solid var(--rm-border); }
    .rm-toast .rm-toast-action:hover { color:var(--rm-selected-text); background:var(--rm-selected-bg); }
    @media (max-width:1023px), (pointer:coarse) {
-     #tasks-list-container > .section-list-header { height:auto !important; min-height:54px; padding:.625rem .75rem .625rem calc(12px + var(--ng-x,0px)) !important; flex-wrap:wrap; gap:.5rem; }
+     #tasks-list-container > .section-list-header { height:auto !important; min-height:54px; padding:4px 8px 4px calc(10px + var(--ng-x,0px)) !important; flex-wrap:wrap; gap:2px; }
      .section-list-header > .section-heading { flex-basis:calc(100% - 2rem); margin-right:0; }
      .section-list-header .section-heading-line { flex-wrap:wrap; gap:.375rem; }
      .section-list-header .section-heading-line > .truncate { flex-basis:100%; white-space:normal; overflow:visible; font-size:.875rem; line-height:1.45; overflow-wrap:anywhere; }
@@ -6873,7 +6875,7 @@
    .rm-popover .rm-menu-action {
      min-height:2.75rem; padding:.5rem .625rem !important; gap:.625rem !important;
      border:1px solid transparent; border-radius:var(--rm-radius-sm) !important;
-     color:var(--rm-text); font-size:var(--rm-font-md); line-height:var(--rm-line-tight);
+     color:var(--rm-text); font-size:var(--rm-font-sm); line-height:var(--rm-line-tight);
    }
    .rm-popover .rm-menu-action:hover { border-color:transparent; background:var(--rm-surface-soft) !important; }
    .rm-popover .rm-menu-action[aria-pressed="true"] { color:var(--rm-selected-text); background:var(--rm-selected-bg) !important; }
@@ -6886,9 +6888,7 @@
      width:min(23rem,calc(100vw - 1rem)) !important; max-height:min(76vh,42rem);
      padding:.625rem !important; border-radius:var(--rm-popover-radius) !important;
    }
-   body #dataMenu.rm-popover,body #presetMenu.rm-popover,
-   body #releaseFilterMenu.rm-popover,body #zoomMenu.rm-popover,body #depLinesMenu.rm-popover,
-   body #sortMenu.rm-popover,body #taskMovePanel.rm-popover,body [data-filter-panel].rm-popover,
+   body .rm-popover:not(.rm-drawer-popover),
    #filterToolsWrap,#headerInsightsPanel {
      border-radius:var(--rm-popover-radius) !important;
    }
@@ -7156,34 +7156,18 @@
      right:.375rem !important; width:var(--rm-hit-target) !important; height:var(--rm-hit-target) !important;
      min-width:var(--rm-hit-target) !important; min-height:var(--rm-hit-target) !important; padding:0 !important;
    }
-   #archiveModal .archive-row {
-     display:grid; grid-template-columns:auto minmax(0,1fr);
-     align-items:center; gap:.75rem;
-   }
-   #archiveModal .archive-task-button.rm-btn {
-     display:block; width:100%; min-width:0; min-height:3.5rem;
-     padding:.625rem .75rem; text-align:left;
-   }
-   #archiveModal .archive-task-button:only-child{grid-column:1/-1}
+   #archiveModal .rm-dialog-content{padding-block:6px!important}
+   #archiveModal .rm-dialog-header{min-height:48px!important;padding-block:4px!important}
+   #archiveModal .archive-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px}
+   #archiveModal .archive-task-button.rm-btn{display:block;width:100%;min-width:0;min-height:44px;padding:5px 4px;text-align:left}
+   .archive-task-button:only-child{grid-column:1/-1}
    #archivePeriodBtn[aria-expanded=true]>svg{transform:rotate(180deg)}
-   #archiveModal .archive-task-copy { display:block; min-width:0; }
-   #archiveModal .archive-task-title {
-     display:flex; align-items:baseline; gap:.375rem; min-width:0;
-     color:var(--rm-text); font-size:var(--rm-font-sm); font-weight:600;
-   }
-   #archiveModal .archive-task-key { flex:none; color:var(--rm-muted); font-family:var(--rm-font-mono); font-size:var(--rm-font-xs); }
-   #archiveModal .archive-task-name { min-width:0;overflow-wrap:anywhere;white-space:normal }
-   #archiveModal .archive-task-meta {
-     display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;margin-top:.25rem;
-     color:var(--rm-muted); font-size:var(--rm-font-xs);font-weight:400;line-height:1.4;
-   }
-   #archiveModal .archive-task-meta > span { min-width:0; }
-   #archiveModal .archive-task-section,#archiveModal .archive-task-resource{overflow-wrap:anywhere}
-   #archiveModal .archive-task-dates { white-space:nowrap; font-variant-numeric:tabular-nums; }
-   #archiveModal .archive-task-status {
-     justify-self:start; white-space:normal; overflow-wrap:anywhere; padding:.1875rem .5rem;
-     border-radius:.5rem; background:var(--rm-surface-soft); color:var(--rm-muted); font-weight:600;
-   }
+   .archive-task-copy{display:grid;grid-template-columns:minmax(0,1fr) 7rem 6rem;align-items:center;gap:2px 8px;white-space:normal;overflow-wrap:anywhere;color:var(--rm-muted);font:400 var(--rm-font-xs)/1.4 var(--rm-font-sans)}
+   .archive-task-title{display:block;color:var(--rm-text);font-size:var(--rm-font-sm);font-weight:600}
+   .archive-task-key{color:var(--rm-muted);font-size:var(--rm-font-xs)}
+   .archive-task-meta{display:flex;flex-wrap:wrap;gap:0 10px}
+   .archive-task-dates,.archive-task-when{font-variant-numeric:tabular-nums}
+   .archive-task-status{justify-self:start;background:var(--rm-surface-soft);border-radius:6px;padding:2px 6px;font-weight:600}
    #archiveModal .archive-footer { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.75rem; }
    #archiveModal .archive-footer-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; min-width:0; }
    #archiveModal .archive-footer-primary { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.5rem; }
@@ -7273,9 +7257,8 @@
      #settingsModal .rm-settings-card { align-items:flex-start; }
      #settingsModal .rm-settings-card input,#settingsModal .rm-settings-card select { width:100% !important; }
      #settingsModal #settingsContent { border-radius:0 !important; }
-     #archiveModal .archive-row{gap:6px;padding:2px 8px}
-     #archiveModal .archive-task-button.rm-btn{padding:6px}
-     #archiveModal .archive-task-title{display:block}
+     .archive-task-copy{display:flex;flex-wrap:wrap}
+     .archive-task-copy>span:first-child{width:100%}
      #archiveModal .archive-footer-actions,#archiveModal .archive-footer-primary { align-items:stretch; }
      #archiveModal .archive-footer-actions > button,#archiveModal .archive-footer-primary > button { flex:1 1 12rem; }
      #jiraImportPreviewModal .jira-import-preview-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -7363,7 +7346,7 @@
    #teamWorkModal .tw-task:is(:hover,:focus-visible) { background:var(--rm-surface-soft) !important; }
    /* RM_SHARED_FOCUS_END */
 
-   /* Все окна, шторки и меню имеют один радиус и одну тень. */
+   /* Меню используют собственные радиус и тень, в том числе внутри диалогов. */
    .rm-dialog-surface.rm-dialog-surface,
    .rm-right-drawer-surface.rm-right-drawer-surface,
    .rm-side-sheet.rm-side-sheet,
@@ -7375,6 +7358,7 @@
      box-shadow:var(--rm-dialog-shadow) !important;
    }
    .rm-popover.rm-popover { box-shadow:var(--rm-popover-shadow) !important; }
+   body .rm-popover:not(.rm-drawer-popover) { border-color:var(--rm-border) !important; }
    body.theme-dark .rm-dialog-surface,
    body.theme-dark .rm-right-drawer-surface,
    body.theme-dark .rm-side-sheet,
@@ -7817,9 +7801,9 @@
      }
      #ganttMain > .export-left-col {
        width:100% !important;
-       min-width:0;
-       max-width:none;
-       flex:0 0 auto;
+       min-width:0 !important;
+       max-width:none !important;
+       flex:0 0 auto !important;
        border-right:0;
      }
      #planWorkspaceHeader #zoomControl,
@@ -7859,6 +7843,7 @@
      scrollbar-gutter:stable;
    }
    body .rm-adaptive-popover.hidden { display:none !important; }
+   #sectionActionsMenu.rm-adaptive-popover { max-height:calc(100dvh - 1rem); overscroll-behavior:contain; }
    .rm-adaptive-popover .rm-menu-action {
      min-height:var(--rm-hit-target);
      font-size:var(--rm-font-sm);
@@ -7991,7 +7976,6 @@
      body .rm-adaptive-popover.rm-adaptive-popover {
        position:fixed !important; inset:auto .5rem max(.5rem,env(safe-area-inset-bottom)) .5rem !important;
        width:auto !important; max-width:none !important; max-height:min(62dvh,32rem) !important;
-       border-radius:var(--rm-dialog-radius) !important;
      }
      #taskDetailsToggle,#taskAdvancedToggle,#taskTalkToggle,#taskLinksToggle { flex-wrap:wrap; }
      #taskDetailsHint,#taskAdvancedHint,#taskTalkHint,#taskLinksHint {
@@ -8106,8 +8090,8 @@
      #customFieldsModal .rm-dialog-header > div:first-child > div:last-child > span:first-child button,
      #goalsModal .rm-dialog-header > div:first-child > div:last-child > span:first-child button,
      #raidModal .rm-dialog-header > div:first-child > div:last-child > span:first-child button { min-width:0; padding-inline:.375rem; }
-     #customFieldsModal .rm-dialog-header h3,#goalsModal .rm-dialog-header h3,#raidModal .rm-dialog-header h3 { grid-row:1; font-size:1rem; }
-     #customFieldsModal .rm-dialog-header p,#goalsModal .rm-dialog-header p,#raidModal .rm-dialog-header p { grid-row:3; margin:0; line-height:1.35; }
+     :is(#customFieldsModal,#goalsModal,#raidModal) .rm-dialog-header h3 { grid-row:1; font-size:1rem; }
+     :is(#customFieldsModal,#goalsModal,#raidModal) .rm-dialog-header p { grid-row:3; margin:0; line-height:1.35; }
      #insightsModal .rm-dialog-header > div:first-child,#resourceModal .rm-dialog-header > div:first-child { gap:.625rem; }
      #insightsModal .rm-dialog-header + .px-6.pt-3 { padding-inline:.75rem; overflow-x:auto; scrollbar-width:thin; }
      #insightsModal .rm-dialog-header + .px-6.pt-3 button { flex:0 0 auto; white-space:nowrap; }
@@ -8163,11 +8147,11 @@
   #statusModal .rm-dialog-header > div:first-child > span:nth-child(2),#taskKindsModal .rm-dialog-header > div:first-child > span:nth-child(2){grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0;}
   #statusModal .rm-dialog-header > div:first-child > span:nth-child(2) button,#taskKindsModal .rm-dialog-header > div:first-child > span:nth-child(2) button{min-width:0;padding-inline:.375rem;}
   #statusModal .rm-dialog-header > div:first-child > h3,#taskKindsModal .rm-dialog-header > div:first-child > h3{grid-column:2;grid-row:1;align-self:center;}
-  #customFieldsModal .rm-dialog-header > div:first-child > div:last-child,#goalsModal .rm-dialog-header > div:first-child > div:last-child,#raidModal .rm-dialog-header > div:first-child > div:last-child{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.375rem;}
-  #customFieldsModal .rm-dialog-header > div:first-child > div:last-child > span:first-child,#goalsModal .rm-dialog-header > div:first-child > div:last-child > span:first-child,#raidModal .rm-dialog-header > div:first-child > div:last-child > span:first-child{grid-row:2;display:grid;width:100%;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);}
-  #customFieldsModal .rm-dialog-header > div:first-child > div:last-child > span:first-child button,#goalsModal .rm-dialog-header > div:first-child > div:last-child > span:first-child button,#raidModal .rm-dialog-header > div:first-child > div:last-child > span:first-child button{min-width:0;padding-inline:.375rem;}
-  #customFieldsModal .rm-dialog-header h3,#goalsModal .rm-dialog-header h3,#raidModal .rm-dialog-header h3{grid-row:1;}
-  #customFieldsModal .rm-dialog-header p,#goalsModal .rm-dialog-header p,#raidModal .rm-dialog-header p{grid-row:3;margin:0;line-height:1.35;overflow-wrap:anywhere;}#resourceModal .rm-dialog-header > div:first-child{overflow:hidden;}#resourceModalTitle{white-space:normal;overflow-wrap:anywhere;word-break:normal;}
+  :is(#customFieldsModal,#goalsModal,#raidModal) .rm-dialog-header > div:first-child > div:last-child{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:.375rem;}
+  :is(#customFieldsModal,#goalsModal,#raidModal) .rm-dialog-header > div:first-child > div:last-child > span:first-child{grid-row:2;display:grid;width:100%;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);}
+  :is(#customFieldsModal,#goalsModal,#raidModal) .rm-dialog-header > div:first-child > div:last-child > span:first-child button{min-width:0;padding-inline:.375rem;}
+  :is(#customFieldsModal,#goalsModal,#raidModal) .rm-dialog-header h3{grid-row:1;}
+  :is(#customFieldsModal,#goalsModal,#raidModal) .rm-dialog-header p{grid-row:3;margin:0;line-height:1.35;overflow-wrap:anywhere;}#resourceModal .rm-dialog-header > div:first-child{overflow:hidden;}#resourceModalTitle{white-space:normal;overflow-wrap:anywhere;word-break:normal;}
    #saveRecoveryStatus,#saveRecoveryStatus * {min-width:0;max-width:100%;}
    #saveRecoveryStatus [class*="text-xs"] {white-space:normal;overflow-wrap:anywhere;word-break:normal;}
   #versionsRestorePanel:not(.hidden){min-height:0;max-height:58vh;max-height:58dvh;overflow-y:auto;}
@@ -8182,7 +8166,16 @@
     #versionsBody{min-height:0;}
   }#resourceModalTitle{overflow-wrap:break-word;word-break:break-word;}
   #versionsBody{min-height:0;}
-@media (max-width:767px){
+  @media (max-width:479px) {
+    #customFieldsModal .rm-dialog-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center}
+    #customFieldsModal .rm-dialog-header :is(div:first-child,div:first-child>div:last-child){display:contents}
+    #customFieldsModal .rm-dialog-header h3{grid-column:2}
+    #customFieldsModal .rm-dialog-header div div>span:first-child,
+    #customFieldsModal .rm-dialog-header p{grid-column:1/-1}
+  }
+  @media(max-width:379px){
+    #resourceManagerList .rgrid{grid-template-columns:minmax(0,1fr)}
+    #resourceManagerList .rgrid>:nth-child(6){grid-column:1;grid-row:auto}
   }
 /* Studio: one flat visual system. Color remains meaningful for statuses and
    risks; all theme changes are screen-only and do not alter task geometry. */
@@ -8491,7 +8484,11 @@
   }
 
   body .task-date-label { color:var(--rm-selected-text); }
-  body:not(.image-export-mode) .js-task-name{font-size:13px;letter-spacing:0}
+  body:not(.image-export-mode) .js-task-name{font-size:13px;letter-spacing:0;line-height:1.4}
+  .task-list-row .task-date-label{font-variant-numeric:tabular-nums}
+  .section-heading-line,.task-meta-line{gap:2px 5px}
+  .section-heading-meta{gap:2px 6px}
+  .section-heading-summary{min-width:0;max-width:100%}
   #settingsModal [aria-label="Оформление интерфейса"] { flex-wrap:wrap; max-width:100%; }
   #settingsModal .rm-segmented[aria-label="Оформление интерфейса"] button.rm-btn { min-height:var(--rm-control-h,2.75rem); display:inline-flex; align-items:center; justify-content:center; gap:.5rem; flex:1 1 auto; }
 }
@@ -8546,9 +8543,9 @@
   body:not(.theme-dark) #summaryView .text-rose-500 { color:#be123c !important; }
   body:not(.theme-dark) #summaryView :is(.text-slate-400,.text-slate-500) { color:#526174 !important; }
   body:not(.theme-dark) #kanbanView :is(.text-slate-400,.text-slate-500) { color:#526174 !important; }
-  .section-list-header { height:auto !important; min-height:54px; align-items:flex-start; padding-top:.625rem; padding-bottom:.625rem; }
+  .section-list-header { height:auto !important; min-height:54px; align-items:center; padding-block:4px; }
   .section-list-header .section-heading-line { flex-wrap:wrap; }
-  .section-list-header .section-heading-line > .truncate { flex:1 1 140px; white-space:normal; overflow:visible; overflow-wrap:anywhere; line-height:1.45; }
+  .section-list-header .section-heading-line > .truncate { flex:1 1 120px; white-space:normal; overflow:visible; overflow-wrap:anywhere; line-height:1.45; }
   .section-list-header .section-heading-meta { flex-wrap:wrap; overflow:visible; }
   .section-timeline-header { height:var(--rm-section-row-height,54px) !important; }
   @media(min-width:1024px) and (pointer:fine) {
@@ -8558,12 +8555,14 @@
     .task-list-row > .drag-handle { padding-left:0; width:16px; }
   }
   @media screen and (min-width:1024px) and (pointer:fine) {
-    body:not(.image-export-mode) .section-list-header { flex-wrap:wrap; row-gap:.375rem; }
+    body:not(.image-export-mode) .section-list-header { flex-wrap:wrap; row-gap:2px; padding-right:6px; }
     body:not(.image-export-mode) .section-list-header > .section-heading { flex-basis:12rem; }
     body:not(.image-export-mode) .section-list-header > .section-heading-summary { margin-left:auto; }
+    .section-heading-summary .section-totals{flex-direction:column;align-items:flex-end;gap:3px}
+    .section-heading-line>.truncate{min-width:min(100%,120px)}
     /* Truncate the line, not an arbitrary chip: risk can precede resource/release metadata. */
-    body:not(.image-export-mode) .task-meta-line { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-inline:4px; box-sizing:border-box; }
-    body:not(.image-export-mode) .task-meta-line > :not(.hidden):not([hidden]) { display:inline-block; vertical-align:middle; margin-right:.375rem; }
+    body:not(.image-export-mode) .task-meta-line { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-inline:0 4px; box-sizing:border-box; }
+    body:not(.image-export-mode) .task-meta-line > :not(.hidden):not([hidden]) { display:inline-block; vertical-align:middle; margin-right:4px; }
     body:not(.image-export-mode) .task-meta-line > :is(.flex,.inline-flex):not(.hidden):not([hidden]) { display:inline-flex; }
     body:not(.image-export-mode) .task-meta-line:focus-within { text-overflow:clip; }
   }
@@ -8864,7 +8863,7 @@ body .candidate-body .overview-task{display:grid;grid-template-columns:minmax(0,
 #archiveModal .archive-service-menu{position:relative;justify-self:start}
 #archiveModal .archive-service-menu>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid var(--rm-border);border-radius:var(--rm-radius-md);color:var(--rm-text);background:var(--rm-surface)}
 #archiveModal .archive-service-menu>summary::-webkit-details-marker{display:none}
-#archiveModal .archive-service-menu[open]>.archive-footer-actions{display:grid;max-height:30dvh;overflow:auto;margin-top:.5rem}
+#archiveModal .archive-service-menu[open]>.archive-footer-actions{display:grid;gap:0;max-height:30dvh;overflow:auto;margin-top:.5rem}
 #archiveModal .archive-service-menu .archive-footer-actions>button{width:100%;justify-content:flex-start;min-height:44px}
 @media(max-width:767px){
  body.compact-workspace #appHeader #dataMenuBtn{min-width:44px;padding-inline:6px}
@@ -9016,6 +9015,9 @@ body .candidate-body .overview-task{display:grid;grid-template-columns:minmax(0,
 #unsavedFileStatus{display:inline-flex;flex:1 0 136px;gap:6px;align-items:center;justify-content:center;min-width:136px;min-height:20px;white-space:nowrap;font-size:12px;font-weight:600;color:var(--rm-text)}
 #unsavedFileStatus[data-dirty="false"]{visibility:hidden}
 #unsavedFileStatus[data-active="false"]{display:none}
+.flex>#unsavedFileStatus{flex:none;padding:0}
+#jiraImportMarks{background:var(--rm-selected-bg);color:var(--rm-selected-text)}
+#jiraImportMarks:hover{text-decoration:underline}
 #unsavedFileStatus::before{content:"";width:10px;height:10px;flex:none;border-radius:50%;background:#f59e0b;border:1px solid #92400e;box-shadow:0 0 0 2px var(--rm-surface)}
 #taskListHeader{flex-direction:column;align-items:stretch;justify-content:center;gap:0}
 #taskListToolbar{align-self:stretch;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:thin;padding:3px;scroll-padding-inline:4px}
@@ -9024,7 +9026,7 @@ body .candidate-body .overview-task{display:grid;grid-template-columns:minmax(0,
     body:has(#taskListHeader>#taskListCaption) :is(#timeline-header,.gantt-pinned-viewport>.gantt-pinned-calendar){height:88px}
 #taskListCaption{display:flex;align-items:center;gap:8px;min-width:0;height:20px;flex-shrink:0;font-size:12px;line-height:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--rm-muted)}
 #sprintBandSpacer #taskListCaption{height:100%;padding:0 20px}
-@media(max-width:767px){#unsavedFileStatus{flex-basis:100%;min-height:28px;justify-content:flex-start;padding:0 12px}body[data-app-view="summary"] #unsavedFileStatus{flex-basis:136px;padding:0}}
+@media(max-width:767px){#jiraImportMarks{min-height:44px}#unsavedFileStatus{flex-basis:100%;min-height:28px;justify-content:flex-start;padding:0 12px}body[data-app-view="summary"] #unsavedFileStatus{flex-basis:136px;padding:0}}
 #downloadReceipt{pointer-events:auto;width:min(380px,calc(100vw - 32px));max-width:100%;padding:16px;background:var(--rm-surface);color:var(--rm-text);border:1px solid var(--rm-border);border-radius:12px;box-shadow:var(--rm-shadow);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 #downloadReceipt[hidden]{display:none}
 #downloadReceipt p{margin:0 0 8px}
@@ -9218,7 +9220,7 @@ body.theme-dark #teamWorkModal :is(.tw-error,.tw-warn){color:#fcd19a}
                 <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" d="M4 7h9M4 12h14M4 17h6"></path></svg>
               </span>
             </button>
-            <button type="button" id="appVerChip" onclick="openInfoModal()" class="relative no-image-export cursor-pointer transition-colors" title="Что нового">v19.1</button>
+            <button type="button" id="appVerChip" onclick="openInfoModal()" class="relative no-image-export cursor-pointer transition-colors" title="Что нового">v19.2</button>
           </div>
         <div class="relative max-w-md min-w-0">
         <h1 id="titleContainer" class="min-w-0">
@@ -9563,7 +9565,10 @@ body.theme-dark #teamWorkModal :is(.tw-error,.tw-warn){color:#fcd19a}
     </nav>
       <nav id="productContextNav" aria-label="Виды плана" class="no-print no-image-export"></nav>
       <div id="planHistoryFallback" class="no-print no-image-export"></div>
-      <span id="unsavedFileStatus" data-active="false" data-dirty="false" role="status" aria-live="polite"><span id="unsavedFileLabel"></span></span>
+      <div id="planNotices" class="contents grow min-w-0 max-w-full flex-wrap items-center justify-center gap-1">
+        <button type="button" id="jiraImportMarks" data-feat="jira" aria-haspopup="dialog" aria-controls="jiraChangesModal" onclick="openJiraChangesModal()" class="hidden shrink-0 whitespace-nowrap text-xs font-semibold rounded-lg px-2 h-9 cursor-pointer">Обновлено</button>
+        <span id="unsavedFileStatus" data-active="false" data-dirty="false" role="status" aria-live="polite"><span id="unsavedFileLabel"></span></span>
+      </div>
       <div class="hidden md:flex items-center gap-1 bg-white/95 backdrop-blur border border-slate-200 rounded-lg p-0.5 shadow-sm no-print no-image-export" id="zoomControl" data-app-context="list">
         <button type="button" onclick="scrollTimeline(-1)" aria-label="Прокрутить таймлайн влево" title="Прокрутить влево" class="h-7 w-7 flex items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg></button>
         <button type="button" onclick="scrollTimeline(1)" aria-label="Прокрутить таймлайн вправо" title="Прокрутить вправо" class="h-7 w-7 flex items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-4ff154a90119"></use></svg></button>
@@ -10055,7 +10060,7 @@ body.theme-dark #teamWorkModal :is(.tw-error,.tw-warn){color:#fcd19a}
   </div>
 
   <!-- ROADMAP_MODULES:START -->
-<script data-roadmap-modules="v19.1">
+<script data-roadmap-modules="v19.2">
 if (window.__roadmapLearningIsolationError) throw new Error('Learning initialization stopped');
 /* Generated from _Служебное/src/modules.manifest.json. Do not edit this block. */
 (function () {
@@ -14193,7 +14198,7 @@ if (typeof globalThis !== 'undefined') {
   namespace.lockerRuntime = lockerRuntime;
 }
 
-/* module:locker-ui sha256:b0488acd2dac7ae68a477cf2b9f6c46e0185ddf9bca8a5ba25ac07313911dea0 */
+/* module:locker-ui sha256:79893e044912b220789219aaf0e16a1127df535d4de4850321195adf75671985 */
 // Native Roadmap dialog. Secrets live only in this dialog's closure, never in project storage.
 let lockerCleanAppHtml = '';
 if (typeof document !== 'undefined') {
@@ -14276,7 +14281,34 @@ function createLockerDialog(host) {
 
   const el = id => node.querySelector('#'+id);
   let sourceMode = 'current', busy = false, result = null, resultPasswords = null, shareText = '', closed = false, credentialsDelivered = false;
-  const message = text => { el('lockerMessage').textContent = text; };
+  const status = el('lockerMessage');
+  let invalidField = null;
+  function message(text) {
+    if (invalidField) {
+      invalidField.removeAttribute('aria-invalid');
+      invalidField.removeAttribute('aria-describedby');
+      invalidField = null;
+      el('lockerResult').before(status);
+    }
+    status.textContent = text;
+  }
+  function fieldError(id, text) {
+    return Object.assign(new Error(text), {field:el(id)});
+  }
+  function showError(error) {
+    message(error.message);
+    if (!error.field) {
+      status.scrollIntoView({block:'nearest'});
+      return;
+    }
+    // Keep the explanation next to its input, even in a short scrollable dialog.
+    invalidField = error.field;
+    invalidField.after(status);
+    invalidField.setAttribute('aria-invalid','true');
+    invalidField.setAttribute('aria-describedby','lockerMessage');
+    invalidField.focus({preventScroll:true});
+    invalidField.scrollIntoView({block:'center'});
+  }
   const invalidate = () => {
     result = null; resultPasswords = null; shareText = ''; credentialsDelivered = false;
     el('lockerShareText').value = '';
@@ -14284,6 +14316,7 @@ function createLockerDialog(host) {
   };
   // Editing the next draft must never destroy access to files already written.
   const draftChanged = () => {
+    if (invalidField) message('');
     if (!result) return;
     el('lockerResultTitle').textContent = 'Предыдущий подготовленный пакет';
     message('Параметры изменены. Ссылки, пароли и повторное сохранение ниже относятся к предыдущему пакету. Новый пакет появится только после сборки.');
@@ -14318,10 +14351,13 @@ function createLockerDialog(host) {
     const value = {};
     profiles.forEach((p,i) => {
       value[p.name] = el('lockerPassword-'+i).value;
-      if (value[p.name] !== el('lockerConfirm-'+i).value) throw new Error('Пароли не совпадают: '+p.name);
+      if (value[p.name] !== el('lockerConfirm-'+i).value) throw fieldError('lockerConfirm-'+i,'Пароли не совпадают: '+p.name);
     });
     const validation = engine.validatePasswords(value);
-    if (!validation.valid) throw new Error(validation.errors.map(e => e.message).join(' '));
+    if (!validation.valid) {
+      const first = validation.errors[0];
+      throw fieldError('lockerPassword-'+profiles.findIndex(p => p.name===first.name),first.message);
+    }
     return Object.freeze(value);
   }
   function sources() {
@@ -14329,9 +14365,9 @@ function createLockerDialog(host) {
     const parts = {};
     for (const id of ['app','data','single']) {
       const state = reader.getState(id);
-      if (state.pending) throw new Error('Дождитесь чтения файлов.');
-      if (state.error) throw new Error(state.error);
-      if (!state.text) throw new Error('Выберите все три исходных файла.');
+      if (state.pending) throw fieldError('lockerFile-'+id,'Дождитесь чтения файлов.');
+      if (state.error) throw fieldError('lockerFile-'+id,state.error);
+      if (!state.text) throw fieldError('lockerFile-'+id,'Выберите все три исходных файла.');
       parts[id] = state.text;
     }
     return { appHtml:parts.app, dataText:parts.data, singleHtml:parts.single };
@@ -14344,10 +14380,25 @@ function createLockerDialog(host) {
   async function directory() {
     return typeof window.showDirectoryPicker === 'function' ? window.showDirectoryPicker({mode:'readwrite'}) : null;
   }
+  function folderAddress() {
+    const address = el('lockerBaseUrl').value;
+    try {
+      const base = new URL(address);
+      if (/[\s?#]/.test(address) || base.protocol!=='https:' || base.username || base.password || base.search || base.hash) throw new Error();
+      return address;
+    } catch {
+      throw fieldError('lockerBaseUrl','Укажите HTTPS-адрес папки без логина, пароля, параметров и фрагмента.');
+    }
+  }
   async function refreshShare() {
     if (closed || !result || !resultPasswords) return false;
-    const current = result, baseUrl = el('lockerBaseUrl').value;
-    const text = await engine.buildShareText(current,{baseUrl,passwords:resultPasswords});
+    const current = result, baseUrl = folderAddress();
+    let text;
+    try { text = await engine.buildShareText(current,{baseUrl,passwords:resultPasswords}); }
+    catch (error) {
+      if (closed || current !== result || baseUrl !== el('lockerBaseUrl').value) return false;
+      throw error;
+    }
     if (closed || current !== result || baseUrl !== el('lockerBaseUrl').value) return false;
     shareText = text;
     el('lockerShareText').value = shareText;
@@ -14364,10 +14415,8 @@ function createLockerDialog(host) {
     try {
       secret = passwords(); payload = sources();
       // Validate destination before any writes; actual links use the package token later.
-      const address = el('lockerBaseUrl').value;
-      const base = new URL(address);
-      if (/[\s?#]/.test(address) || base.protocol!=='https:' || base.username || base.password || base.search || base.hash) throw new Error('Укажите HTTPS-адрес папки без пароля, параметров и фрагмента.');
-    } catch (error) { message(error.message); return; }
+      folderAddress();
+    } catch (error) { showError(error); return; }
     if (result && !credentialsDelivered && !allowReplace) {
       host.confirmDiscard(() => build(true), 'replace');
       return;
@@ -14410,7 +14459,10 @@ function createLockerDialog(host) {
   for (const id of ['app','data','single']) el('lockerFile-'+id).addEventListener('change',() => { draftChanged(); reader.read(id,el('lockerFile-'+id).files[0]||null); });
   profiles.forEach((p,i) => { for (const prefix of ['lockerPassword-','lockerConfirm-']) el(prefix+i).addEventListener('input',draftChanged); });
   el('lockerPresentation').addEventListener('change',draftChanged);
-  el('lockerBaseUrl').addEventListener('input',() => { shareText=''; el('lockerShareText').value=''; });
+  el('lockerBaseUrl').addEventListener('input',() => {
+    if (invalidField===el('lockerBaseUrl')) message('');
+    shareText=''; el('lockerShareText').value='';
+  });
   el('lockerCurrentMode').addEventListener('click',() => setMode('current'));
   el('lockerFilesMode').addEventListener('click',() => setMode('files'));
   el('lockerSaveAgain').addEventListener('click',async () => {
@@ -14422,13 +14474,25 @@ function createLockerDialog(host) {
   });
   el('lockerSaveTxt').addEventListener('click',async () => {
     try { if (await refreshShare()) { download(new Blob(['\uFEFF'+shareText],{type:'text/plain;charset=utf-8'}),'roadmap-access-'+result.token+'.txt'); credentialsDelivered=true; message('TXT передан браузеру для скачивания. Проверьте, что он сохранен вне папки Git.'); } }
-    catch (error) { message(error.message); }
+    catch (error) { showError(error); }
   });
   el('lockerCopyTxt').addEventListener('click',async () => {
+    try { if (!await refreshShare()) return; }
+    catch (error) { showError(error); return; }
+    const current = result, text = shareText;
     try {
-      if (!await refreshShare()) return;
-      await navigator.clipboard.writeText(shareText); credentialsDelivered=true; message('Ссылки и пароли скопированы. Отправляйте только нужным получателям.');
-    } catch (error) { el('lockerShareText').focus(); el('lockerShareText').select(); message('Автокопирование недоступно. Текст выделен: нажмите Ctrl+C или Cmd+C.'); }
+      await navigator.clipboard.writeText(shareText);
+    } catch {
+      if (closed || current !== result || text !== shareText) return;
+      el('lockerShareText').focus();
+      el('lockerShareText').select();
+      message('Автокопирование недоступно. Текст выделен: нажмите Ctrl+C или Cmd+C.');
+      status.scrollIntoView({block:'nearest'});
+      return;
+    }
+    if (closed || current !== result || text !== shareText) return;
+    credentialsDelivered=true;
+    message('Ссылки и пароли скопированы. Отправляйте только нужным получателям.');
   });
   function close(force = false) {
     if (busy) { message('Дождитесь завершения подготовки файлов.'); return false; }
@@ -16113,7 +16177,7 @@ if (typeof globalThis !== 'undefined') {
   Object.assign(globalThis.RoadmapModules, {jiraTeamFields, prepareJiraTeamImport});
 }
 
-/* module:team-work sha256:88d213cca7147a3750e1d63c8ecdfb8584ec5d9d8051811bca07ce0787c880d9 */
+/* module:team-work sha256:db5ca72bd0c2f9c76fcab46aca99c6fc6b8623d8d572bd84f9d02dfaf065fa0d */
 // Local work on a shared screen. Only explicit edits enter the project snapshot.
 const twText = v => typeof v === 'string' ? v.trim() : '';
 const twObject = v => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -16304,9 +16368,10 @@ function mountTeamWork(host,params,api) {
   const mode=Object.hasOwn(modes,params.mode)?params.mode:'daily';
   const fallback=['mine','questions','help','late','accept','prepare','daily','all'].find(id=>day[id].length)||'all';
   const filter=Object.hasOwn(views,params.filter)?params.filter:fallback;
-  let query=params.query||'',limit=40,allMeeting=!!params.allMeeting;
+  let query=params.query||'',allMeeting=!!params.allMeeting;
+  let limit=Number.isSafeInteger(params.limit)&&params.limit>40?params.limit:40;
   const meeting=view==='meet';
-  const origin=()=>({view,mode,filter,query,allMeeting});
+  const origin=()=>({view,mode,filter,query,allMeeting,limit,retroId:params.retroId,back:params.back});
   const dayRows=()=>{
     if(!meeting)return day[filter];
     if(allMeeting&&mode==='daily'){
@@ -16618,7 +16683,7 @@ if(typeof globalThis!=='undefined'){
   Object.assign(globalThis.RoadmapModules,{remapTeamReferences,teamRequestText,teamRecordAnswer,buildTeamDay,mountTeamWork});
 }
 
-/* module:team-backlog sha256:9504b4bef42059bb17ea5ad26dabb119fa3ef94668057adf929adf569847f165 */
+/* module:team-backlog sha256:db2f87703090c8bc5d2db667574097b173acd929fbc50652ec807f51be835edd */
 // Backlog suggestions never write into the plan. Links retain the original topic
 // because importing the next feedback CSV generates a fresh set of IDs.
 const backlogList = a => Array.isArray(a) ? a : [];
@@ -16804,8 +16869,9 @@ function mountBacklogView(host, api, params) {
     : `${link.theme} (${ambiguous?'несколько совпадений':'нет в текущем списке'})`).join(', ');
   const dueText=row=>row.due ? (backlogDate(row.task.deadline)?'Дедлайн ':'До ')+api.date(row.due) : '';
   const warnings=row=>joined([row.similar && 'Похожа на '+row.similar, row.stale && 'Без изменений '+row.age+' дн.']);
-  let model, topics, edit, pageSize=30, query='', filter='open', sort='stage';
-  const compare=new Set();
+  let model, topics, edit;
+  const privateChoices=new WeakMap();
+  const compare=new Set(backlogList(params.compare).slice(0,2));
   const filters=[
     ['open','Все открытые'],['free','Без спринта'],['first','Первая версия'],['later','Позже'],
     ['needs','Требуют уточнения'],['review','Похожие и давние']
@@ -16816,6 +16882,11 @@ function mountBacklogView(host, api, params) {
     due:(a,b)=>(a.due||'9999').localeCompare(b.due||'9999'),
     age:(a,b)=>(b.age??-1)-(a.age??-1)
   };
+  let pageSize=Number.isSafeInteger(params.pageSize)&&params.pageSize>30?params.pageSize:30;
+  let query=typeof params.query==='string'?params.query:'';
+  let filter=filters.some(([id])=>id===params.filter)?params.filter:'open';
+  let sort=Object.hasOwn(sorters,params.sort)?params.sort:'stage';
+  const origin=()=>({view:'backlog',taskId:edit.row.task.id,query,filter,sort,pageSize,compare:[...compare],back:params.back});
   function load() {
     const input=api.read();
     topics=backlogList(input.feedback).filter(t=>backlogText(t?.theme));
@@ -16895,7 +16966,7 @@ function mountBacklogView(host, api, params) {
       ${inbox.length ? `<details data-bl-inbox ${inbox.length<=3?'open':''}><summary>Входящие идеи (${inbox.length})</summary>
         <div class="tw-list">${inbox.map(({idea,links},i)=>`<div class="tw-item tw-bl-row">
           <div>${e(idea.name)}${muted(linksText(links))}</div>
-          ${readonly?'':`<div class="tw-row"><label class="tw-bl-check"><input type="checkbox" data-bl-private ${idea.internal?'checked':''}> Внутренняя задача</label>
+          ${readonly?'':`<div class="tw-row"><label class="tw-bl-check"><input type="checkbox" data-bl-private data-index="${i}" ${(privateChoices.get(idea)??idea.internal)?'checked':''}> Внутренняя задача</label>
             ${button('promote','Создать задачу',i)}</div>`}
         </div>`).join('')}</div></details>`:''}
       <div class="tw-row tw-bl-filters">
@@ -17024,11 +17095,11 @@ function mountBacklogView(host, api, params) {
     if (action==='more') { pageSize+=30;renderRows(); }
     if (action==='related') {
       const related=edit?.related[index]?.[1];
-      if (related) params.go('task',{taskId:related.id,back:{view:'backlog',taskId:edit.row.task.id}});
+      if (related) params.go('task',{taskId:related.id,back:origin()});
     }
     if (['edit','task','sprint'].includes(action) && edit && (!readonly || action!=='sprint')) {
       const taskId=edit.row.task.id;
-      params.go(action,{taskId,back:{view:'backlog',taskId}});
+      params.go(action,{taskId,back:origin()});
     }
     if (!readonly && action==='promote') {
       const selected=model.inbox[index]?.idea;
@@ -17058,7 +17129,10 @@ function mountBacklogView(host, api, params) {
   }
   function onChange(event) {
     const el=event.target;
-    if (el.matches('[data-compare]')) {
+    if (el.matches('[data-bl-private]')) {
+      const idea=model.inbox[Number(el.dataset.index)]?.idea;
+      if (idea) privateChoices.set(idea,el.checked);
+    } else if (el.matches('[data-compare]')) {
       const id=model.rows[Number(el.dataset.compare)]?.id;
       if (el.checked && compare.size<2) compare.add(id); else compare.delete(id);
       host.querySelectorAll('[data-compare]').forEach(box=>box.disabled=compare.size>=2 && !box.checked);
@@ -17083,7 +17157,7 @@ if (typeof globalThis!=='undefined') {
   });
 }
 
-/* module:sprint-planner sha256:359ca1743c4b046757549c28ba213d1f710e1239511cb275baa4c497ef4ac9b6 */
+/* module:sprint-planner sha256:015c4cc77f872e21db168c4f5a298eab7a4c8079264fadf3ef87345c30ffff05 */
 /* bundled internal import: ./date-utils.mjs */
 // A plan records choices only. Dates, calendar, people and estimates are always read from the project.
 const spDraftText = value => String(value ?? '').trim();
@@ -17449,6 +17523,12 @@ function mountSprintPlanner(host, api, params = {}) {
   const active = data.sprints.find(s => s.from && s.from <= data.today && s.to >= data.today);
   sprint = [params.sprint, source?.sprint, draft.sprint, active?.name, data.sprints[0]?.name]
     .find(name => name && data.sprints.some(s => s.name === name));
+  if (sprint && sprint === params.sprint) {
+    if (['in', 'out', 'changes'].includes(params.tab)) tab = params.tab;
+    if (typeof params.search === 'string') search = params.search;
+    if (Number.isSafeInteger(params.visible) && params.visible > 30) visible = params.visible;
+  }
+  const origin = () => ({view:'sprint', sprint, tab, search, visible, back:params.back});
   function refresh() {
     if (closed) return false;
     data = api.read();
@@ -17557,7 +17637,8 @@ function mountSprintPlanner(host, api, params = {}) {
     if (api.isCurrent && !api.isCurrent()) { status('План изменился. Откройте конструктор заново.'); clean(); return; }
     const field = node.dataset.spField, id = node.dataset.spId;
     if (event.type === 'input' || field === 'search') {
-      if (field === 'search' && model && !review) {
+      // On blur, change follows input before the click on the matching task.
+      if (field === 'search' && model && !review && search !== node.value) {
         search = node.value;
         visible = 30;
         host.querySelector('[data-sp-list]').innerHTML = taskList();
@@ -17571,7 +17652,7 @@ function mountSprintPlanner(host, api, params = {}) {
     if (action === 'settings' && !data.readOnly) { api.settings(); return; }
     if (!model) { render(); return; }
     const row = rowFor(id);
-    if (action === 'task' && row) { params.go('task', {taskId:row.task.id}); return; }
+    if (action === 'task' && row) { params.go('task', {taskId:row.task.id, back:origin()}); return; }
     if (action === 'suggest-defer' || action === 'split') {
       if (!row || review || shown?.action !== action || spDraftId(shown.id) !== id ||
           JSON.stringify(shown) !== JSON.stringify(model.suggestion)) {
@@ -17580,7 +17661,7 @@ function mountSprintPlanner(host, api, params = {}) {
         return;
       }
       if (action === 'split') {
-        params.go('backlog', {taskId:row.task.id, back:{view:'sprint', sprint}});
+        params.go('backlog', {taskId:row.task.id, back:origin()});
         return;
       }
       action = 'defer';
@@ -18993,7 +19074,7 @@ if (typeof globalThis !== 'undefined') {
     // Учебный пример открывается отдельно и не читает рабочие данные.
     const LEARNING_SCENARIO = /^#learn=(prepare|timing|present)$/.test(location.hash) ? location.hash.slice(7) : '';
     // Единый источник версии: меняем только здесь , в стартовом окне и бейдже справки проставится автоматически.
-    const APP_VERSION = '19.1';
+    const APP_VERSION = '19.2';
     const APP_VERSION_DATE = '27.12.2026';
     function applyAppVersion() {
       try { const b = document.getElementById('appVersionBadge'); if (b) { b.textContent = 'v' + APP_VERSION; b.title = APP_VERSION_DATE; } } catch (e) {}
@@ -23508,12 +23589,21 @@ if (typeof globalThis !== 'undefined') {
       if (!['Shift','Control','Alt','Meta'].includes(event.key)) document.body.dataset.inputMode = 'keyboard';
     }, true);
     function choiceMenuItems(menu) {
-      return Array.from(menu.querySelectorAll('[role="menuitemradio"],[role="menuitemcheckbox"]')).filter(function (item) { return !item.disabled && item.getAttribute('aria-hidden') !== 'true'; });
+      return Array.from(menu.querySelectorAll('[role="menuitemradio"],[role="menuitemcheckbox"],[role="menuitem"]')).filter(function (item) { return !item.disabled && item.getAttribute('aria-hidden') !== 'true'; });
     }
-    function focusChoiceMenu(menu) {
-      const items = choiceMenuItems(menu);
-      const current = items.find(function (item) { return item.getAttribute('tabindex') === '0'; }) || items[0];
-      if (current) current.focus({preventScroll:true});
+    function focusChoiceMenu(menu, current) {
+      if (!current) {
+        const items = choiceMenuItems(menu);
+        current = items.find(item => item.getAttribute('tabindex') === '0') || items[0];
+      }
+      if (!current) return;
+      current.focus({preventScroll:true});
+      // Прокручиваем только список. Прокрутка страницы закрывает меню.
+      if (menu.scrollHeight > menu.clientHeight) {
+        const box = menu.getBoundingClientRect(), row = current.getBoundingClientRect();
+        if (row.top < box.top + 4) menu.scrollTop += row.top - box.top - 4;
+        else if (row.bottom > box.bottom - 4) menu.scrollTop += row.bottom - box.bottom + 4;
+      }
     }
     function openChoiceMenuFromKey(event, trigger, menu) {
       if (!menu || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
@@ -23521,16 +23611,24 @@ if (typeof globalThis !== 'undefined') {
       if (menu.classList.contains('hidden')) trigger.click();
       const choices = choiceMenuItems(menu);
       const target = event.key === 'ArrowUp' ? choices[choices.length - 1] : choices[0];
-      if (target) target.focus({preventScroll:true});
+      if (target) focusChoiceMenu(menu, target);
     }
     function setupChoiceMenu(menu, trigger, restoreKey) {
       if (!menu || !trigger) return;
       menu.setAttribute('role', 'menu');
       const items = choiceMenuItems(menu);
+      if (menu.isConnected && !menu.classList.contains('hidden')) {
+        // Закреплённые панели могут перекрыть меню, которое открылось вверх.
+        if (menu.parentElement !== document.body) document.body.appendChild(menu);
+        menu.classList.add('no-print', 'no-image-export');
+        Object.assign(menu.style, { position:'fixed', right:'auto', marginTop:'0' });
+        items.forEach(item => item.classList.add('rm-menu-action'));
+        positionFilterPopover(menu, trigger);
+      }
       const active = items.find(function (item) { return restoreKey != null && item.getAttribute('data-choice-option') === restoreKey; })
         || items.find(function (item) { return item.getAttribute('aria-checked') === 'true'; }) || items[0];
       items.forEach(function (item) { item.setAttribute('tabindex', item === active ? '0' : '-1'); });
-      if (restoreKey != null && active && !menu.classList.contains('hidden')) active.focus({preventScroll:true});
+      if (restoreKey != null && active && !menu.classList.contains('hidden')) focusChoiceMenu(menu, active);
       menu.onfocusin = function (event) {
         const target = event.target.closest('[data-choice-option]');
         if (target && menu.contains(target)) choiceMenuItems(menu).forEach(function (item) { item.setAttribute('tabindex', item === target ? '0' : '-1'); });
@@ -23550,13 +23648,15 @@ if (typeof globalThis !== 'undefined') {
         else if (event.key === 'End') index = choices.length - 1;
         else index = (index + (event.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length;
         choices.forEach(function (item, i) { item.setAttribute('tabindex', i === index ? '0' : '-1'); });
-        choices[index].focus({preventScroll:true});
+        focusChoiceMenu(menu, choices[index]);
       };
       trigger.onkeydown = function (event) { openChoiceMenuFromKey(event, trigger, menu); };
     }
     document.addEventListener('keydown', function (event) {
-      const trigger = event.target.closest && event.target.closest('#zoomMenuBtn,#statusCompactBtn');
-      if (trigger) openChoiceMenuFromKey(event, trigger, document.getElementById(trigger.id === 'zoomMenuBtn' ? 'zoomMenu' : 'statusCompactMenu'));
+      const trigger = event.target.closest && event.target.closest('#zoomMenuBtn,#statusCompactBtn,#depLinesToggle');
+      if (!trigger) return;
+      const menuId = {zoomMenuBtn:'zoomMenu',statusCompactBtn:'statusCompactMenu',depLinesToggle:'depLinesMenu'}[trigger.id];
+      openChoiceMenuFromKey(event, trigger, document.getElementById(menuId));
     });
     function _renderZoomMenu() {
       var m = document.getElementById('zoomMenu'); if (!m) return;
@@ -23566,7 +23666,17 @@ if (typeof globalThis !== 'undefined') {
       }).join('');
       setupChoiceMenu(m, document.getElementById('zoomMenuBtn'));
     }
-    function toggleZoomMenu(e) { if (e) { e.stopPropagation(); } var m = document.getElementById('zoomMenu'), b = document.getElementById('zoomMenuBtn'); if (!m) return; if (m.classList.contains('hidden')) { _renderZoomMenu(); m.classList.remove('hidden'); if (b) b.setAttribute('aria-expanded', 'true'); if (e && e.detail === 0) focusChoiceMenu(m); } else { closeZoomMenu(true); } }
+    function toggleZoomMenu(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('zoomMenu'), btn = document.getElementById('zoomMenuBtn');
+      if (!menu || !btn) return;
+      if (!menu.classList.contains('hidden')) return closeZoomMenu(true);
+      closeAllPopovers();
+      menu.classList.remove('hidden');
+      _renderZoomMenu();
+      btn.setAttribute('aria-expanded', 'true');
+      if (e && e.detail === 0) focusChoiceMenu(menu);
+    }
     function closeZoomMenu(restoreFocus) { var m = document.getElementById('zoomMenu'), b = document.getElementById('zoomMenuBtn'); if (m) m.classList.add('hidden'); if (b) { b.setAttribute('aria-expanded', 'false'); if (restoreFocus) b.focus({preventScroll:true}); } }
     document.addEventListener('click', function (e) { var m = document.getElementById('zoomMenu'), b = document.getElementById('zoomMenuBtn'); if (m && !m.classList.contains('hidden') && b && !b.contains(e.target) && !m.contains(e.target)) closeZoomMenu(); }, true);
 
@@ -25518,7 +25628,7 @@ if (typeof globalThis !== 'undefined') {
           ${(_avgRate && _peopleNames.size) ? `<span data-adv data-feat="money" class="inline-flex items-center gap-1.5"><span class="text-slate-300" aria-hidden="true">·</span><span class="text-slate-500">средняя ставка ${_avgRate.toLocaleString('ru-RU')} ${currencySymbol()}/ч</span></span>` : ''}
           ${_ro ? '<span class="text-slate-300" aria-hidden="true">·</span><span class="text-slate-400">только просмотр</span>' : ''}
         </div>
-        ${_peopleNames.size ? `<div class="flex items-center gap-1.5">
+        ${_peopleNames.size ? `<div class="flex flex-wrap items-center gap-1.5">
           <span class="inline-flex items-center gap-0.5 bg-slate-100 rounded-lg p-0.5">${sortBtn('list', 'по списку')}${sortBtn('load', 'по нагрузке')}</span>
           <button type="button" onclick="copyResourceLoad()" aria-label="Скопировать сводку загрузки, чтобы вставить в письмо или чат" title="Скопировать сводку загрузки, чтобы вставить в письмо или чат" class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] bg-white border border-slate-200 text-slate-500 hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer transition-colors">${_copySvg}Скопировать</button>
         </div>` : ''}
@@ -25830,16 +25940,16 @@ if (typeof globalThis !== 'undefined') {
       if (!requireUnlocked()) return;
       const nameEl = document.getElementById('cfName'), typeEl = document.getElementById('cfType'), optEl = document.getElementById('cfOptions');
       const name = ((nameEl && nameEl.value) || '').trim();
-      if (!name) { showToast('Введите название поля', 'warn', 3000); return; }
+      if (!name) { showToast('Введите название поля', 'error', 3000); return; }
       const type = ['text', 'number', 'list', 'check'].includes(typeEl && typeEl.value) ? typeEl.value : 'text';
       const options = (type === 'list') ? String((optEl && optEl.value) || '').split(',').map(x => x.trim()).filter(Boolean) : [];
-      if (type === 'list' && !options.length) { showToast('Для типа «Список» укажите варианты через запятую', 'warn', 3500); return; }
+      if (type === 'list' && !options.length) { showToast('Для типа «Список» укажите варианты через запятую', 'error', 3500); return; }
       if (_cfEditId) {
         const d = (customFieldDefs || []).find(x => x && x.id === _cfEditId);
         if (d) { d.name = name; d.type = type; if (type === 'list') d.options = options; else delete d.options; }
         _cfEditId = null;
       } else {
-        if (customFieldDefs.length >= 3) { showToast('Максимум 3 своих поля', 'warn', 3000); return; }
+        if (customFieldDefs.length >= 3) { showToast('Максимум 3 своих поля', 'error', 3000); return; }
         let n = 1; while (customFieldDefs.some(x => x && x.id === 'cf' + n)) n++;
         const d = { id: 'cf' + n, name: name, type: type };
         if (type === 'list') d.options = options;
@@ -26282,8 +26392,8 @@ if (typeof globalThis !== 'undefined') {
       if (READ_ONLY_MODE) return;
       const input = document.getElementById('newResourceInput');
       const val = input.value.trim();
-      if (!val) { showToast('Введите имя ресурса', 'warn', 3000); return; }
-      if (projectResources.includes(val)) { showToast('Такой ресурс уже есть', 'warn', 3000); return; }
+      if (!val) { showToast('Введите имя ресурса', 'error', 3000); return; }
+      if (projectResources.includes(val)) { showToast('Такой ресурс уже есть', 'error', 3000); return; }
       projectResources.push(val);
       storage.set('gantt_project_resources', JSON.stringify(projectResources));
       input.value = '';
@@ -26761,8 +26871,8 @@ if (typeof globalThis !== 'undefined') {
       if (!requireUnlocked()) return;
       const inp = document.getElementById('newKindInput'); const col = document.getElementById('newKindColor');
       const val = ((inp && inp.value) || '').trim();
-      if (!val) { showToast('Введите название типа', 'warn', 3000); return; }
-      if ((projectTaskKinds || []).find(k => k.name.toLowerCase() === val.toLowerCase())) { showToast('Такой тип уже есть', 'warn', 3000); return; }
+      if (!val) { showToast('Введите название типа', 'error', 3000); return; }
+      if ((projectTaskKinds || []).find(k => k.name.toLowerCase() === val.toLowerCase())) { showToast('Такой тип уже есть', 'error', 3000); return; }
       projectTaskKinds.push({ id: 'kind_' + Date.now(), name: val.slice(0, 40), color: (col && col.value) || '#6366f1', builtin: false });
       _saveTaskKinds(); if (inp) inp.value = '';
       renderTaskKindsList(); _populateTaskKindSelect();
@@ -26828,8 +26938,8 @@ if (typeof globalThis !== 'undefined') {
       if (!requireUnlocked()) return;
       const input = document.getElementById('newStatusInput');
       const val = input.value.trim();
-      if (!val) { showToast('Введите название статуса', 'warn', 3000); return; }
-      if (projectStatuses.find(s => s.name.toLowerCase() === val.toLowerCase())) { showToast('Такой статус уже есть', 'warn', 3000); return; }
+      if (!val) { showToast('Введите название статуса', 'error', 3000); return; }
+      if (projectStatuses.find(s => s.name.toLowerCase() === val.toLowerCase())) { showToast('Такой статус уже есть', 'error', 3000); return; }
       const id = 'status_' + Date.now();
       projectStatuses.push({ id, name: val, color: 'bg-slate-100 text-slate-600', barTheme: 'bg-indigo-500 text-white' });
       storage.set('gantt_project_statuses', JSON.stringify(projectStatuses));
@@ -28378,7 +28488,7 @@ const m = document.getElementById('mineModeBtn');
       { const _bcl = document.getElementById('barColorTgl'); if (_bcl) _bcl.checked = (typeof barColorByStatus !== 'undefined') && !!barColorByStatus; }
       { const _cpt = document.getElementById('critPathTgl'); if (_cpt) _cpt.checked = (typeof showCriticalPath !== 'undefined') && !!showCriticalPath; }
       { const _cr = document.getElementById('compactRowsTgl'); if (_cr) _cr.checked = (typeof _compactRows !== 'undefined') && !!_compactRows; }
-      if (typeof settingsTab === 'function') settingsTab(_settingsTab || 'proj');
+      if (typeof settingsTab === 'function') settingsTab(_settingsTab || 'proj', !!document.getElementById('settingsModal')?.offsetWidth);
     }
     function openSettingsModal() {
       const m = document.getElementById('settingsModal'); if (!m) return;
@@ -28414,7 +28524,7 @@ const m = document.getElementById('mineModeBtn');
       const atEnd = tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 2;
       tabs.setAttribute('data-at-end', atEnd ? 'true' : 'false');
     }
-    function settingsTab(name) {
+    function settingsTab(name, refresh = false) {
       _settingsTab = name || 'proj';
       const root = document.getElementById('settingsModal'); if (!root) return;
       root.querySelectorAll('[data-settings-panel]').forEach(p => {
@@ -28439,7 +28549,7 @@ const m = document.getElementById('mineModeBtn');
         b.classList.toggle('shadow-sm', on);
         b.classList.toggle('text-slate-600', !on);
       });
-      const c = document.getElementById('settingsContent'); if (c) c.scrollTop = 0;
+      const c = document.getElementById('settingsContent'); if (c && !refresh) c.scrollTop = 0;
       if (activeTab) activeTab.scrollIntoView({block:'nearest', inline:'center'});
       if (_settingsTab === 'storage') { renderStorageDiagnostics(); renderProjectBackupStatus(); }
       requestAnimationFrame(syncSettingsTabsOverflow);
@@ -29804,20 +29914,22 @@ const m = document.getElementById('mineModeBtn');
         const statusName = (projectStatuses.find(s => s.id === t.status) || {}).name || t.status || '';
         const archiveDate = archiveDates.get(t);
         return `
-        <div class="archive-row px-4 py-2.5 hover:bg-slate-50 transition-colors group/arc">
+        <div class="archive-row px-2 hover:bg-slate-50 transition-colors group/arc">
           ${readOnly ? '' : `<label class="archive-row-select rm-touch-choice inline-flex items-center justify-center shrink-0 cursor-pointer"><input type="checkbox" class="archive-row-check w-4 h-4" data-id="${escAttr(String(t.id))}" ${selected.has(String(t.id)) ? 'checked' : ''} onchange="updateArchiveSelectionUI()" aria-label="Выбрать для восстановления: ${taskLabel}" title="Выбрать для восстановления"></label>`}
           <button type="button" class="archive-task-button rm-action rm-btn rm-btn-ghost grow min-w-0 cursor-pointer" onclick="viewArchivedTask(${Number(t.id)})" aria-label="Открыть архивную задачу: ${taskLabel}" title="Открыть карточку задачи">
             <span class="archive-task-copy">
-              <span class="archive-task-title group-hover/arc:text-indigo-700">
-                <span class="archive-task-key">${key}</span> <span class="archive-task-name">${escHtml(t.name || '')}</span>
+              <span class="min-w-0">
+                <span class="archive-task-title group-hover/arc:text-indigo-700">
+                  <span class="archive-task-key">${key}</span> <span class="archive-task-name">${escHtml(t.name || '')}</span>
+                </span>
+                <span class="archive-task-meta">
+                  ${t.section ? `<span class="archive-task-section">${escHtml(t.section)}</span>` : ''}
+                  ${t.resource ? `<span class="archive-task-resource">${escHtml(formatResourceList(t.resource))}</span>` : ''}
+                  ${t.start || t.end ? `<span class="archive-task-dates">${t.start ? (t.end ? '' : 'с ') + escHtml(formatDateString(t.start)) : ''}${t.start && t.end ? ' → ' : ''}${t.end ? (t.start ? '' : 'до ') + escHtml(formatDateString(t.end)) : ''}</span>` : ''}
+                </span>
               </span>
-              <span class="archive-task-meta">
-                ${t.section ? `<span class="archive-task-section">${escHtml(t.section)}</span>` : ''}
-                ${t.resource ? `<span class="archive-task-resource">${escHtml(formatResourceList(t.resource))}</span>` : ''}
-                ${t.start || t.end ? `<span class="archive-task-dates">${t.start ? (t.end ? '' : 'с ') + escHtml(formatDateString(t.start)) : ''}${t.start && t.end ? ' → ' : ''}${t.end ? (t.start ? '' : 'до ') + escHtml(formatDateString(t.end)) : ''}</span>` : ''}
-                ${archiveDate ? `<span title="Дата для отбора по периоду">${t._archivedAt || t.archivedAt ? 'Архив' : 'Дата'}: ${escHtml(formatDateString(archiveDate))}</span>` : ''}
-                ${statusName ? `<span class="archive-task-status">${escHtml(statusName)}</span>` : ''}
-              </span>
+              <span class="archive-task-when" title="Дата для отбора по периоду">${archiveDate ? (t._archivedAt || t.archivedAt ? 'Архив' : 'Дата') + ': ' + escHtml(formatDateString(archiveDate)) : ''}</span>
+              ${statusName ? `<span class="archive-task-status">${escHtml(statusName)}</span>` : ''}
             </span>
           </button>
         </div>`;
@@ -36115,16 +36227,28 @@ const m = document.getElementById('mineModeBtn');
       _presActionsOpen = !!open;
       var panel = document.getElementById('presExtraActions');
       var button = document.getElementById('presActionsToggle');
-      if (panel) panel.dataset.open = String(_presActionsOpen);
+      if (panel) {
+        panel.dataset.open = String(_presActionsOpen);
+        const menu = panel.querySelector?.('details');
+        if (menu && !open) menu.open = false;
+      }
       if (button) button.setAttribute('aria-expanded', String(_presActionsOpen));
     }
     document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      const menu = event.target.closest('#presExtraActions details[open]');
+      if (menu) {
+        event.preventDefault(); event.stopPropagation();
+        menu.open = false;
+        menu.querySelector('summary').focus({preventScroll:true});
+        return;
+      }
       var headerOptions = document.getElementById('presExportOptions');
-      if (event.key === 'Escape' && headerOptions && headerOptions.open && headerOptions.contains(event.target)) {
+      if (headerOptions && headerOptions.open && headerOptions.contains(event.target)) {
         event.preventDefault(); event.stopPropagation(); _presCloseHeadOptions(); return;
       }
       var panel = document.getElementById('presExtraActions');
-      if (event.key === 'Escape' && panel && (panel.contains(event.target) || event.target.closest('.pres-edit-toolbar') || event.target.id === 'presActionsToggle') && _presActionsOpen) {
+      if (panel && (panel.contains(event.target) || event.target.closest('.pres-edit-toolbar') || event.target.id === 'presActionsToggle') && _presActionsOpen) {
         event.preventDefault(); event.stopPropagation(); _presToggleActions(false);
         document.getElementById('presActionsToggle').focus();
       }
@@ -36132,6 +36256,8 @@ const m = document.getElementById('mineModeBtn');
     document.addEventListener('pointerdown', function (event) {
       var panel = document.getElementById('presExportOptions');
       if (panel && panel.open && !panel.contains(event.target)) panel.open = false;
+      const menu = document.querySelector('#presExtraActions details[open]');
+      if (menu && !menu.contains(event.target)) menu.open = false;
     });
     // ---- панель управления (не печатается) ----
     function _presCommonActionsHtml(set) {
@@ -36144,7 +36270,7 @@ const m = document.getElementById('mineModeBtn');
         + '<select id="presSetSelect" data-pres-set-select onchange="_presSetActive(this.value)" class="h-8 px-2 bg-white border border-slate-200 rounded-lg text-[12px] text-slate-700 cursor-pointer">' + opts + '</select>'
         + '<button type="button" id="presActionsToggle" class="pres-actions-toggle" aria-controls="presExtraActions" aria-expanded="' + _presActionsOpen + '" onclick="_presToggleActions(!_presActionsOpen)">Настройки и экспорт</button><div id="presExtraActions" class="pres-actions-extra" data-open="' + _presActionsOpen + '">'
         + '<p class="meeting-intro">PDF и HTML сохраняют выбранный набор, а не весь рабочий план. Перед передачей проверьте внутренние задачи и шапку.</p>'
-        + (ro ? '' : '<details class="relative"><summary class="list-none inline-flex items-center h-8 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 text-[12px] font-semibold hover:bg-slate-50 cursor-pointer">Управление набором</summary><div class="absolute left-0 top-9 z-30 w-56 bg-white border border-slate-200 rounded-xl shadow-xl p-1.5 flex flex-col gap-1"><button onclick="_presNew()" class="' + _PB + ' text-left">Новый набор</button><button onclick="_presDuplicate()" class="' + _PB + ' text-left">Дублировать</button><button onclick="_presBuildFromReleases()" class="' + _PB + ' text-left">Собрать из релизов</button><button onclick="_presRename()" class="' + _PB + ' text-left">Переименовать</button><button onclick="_presSyncDues()" class="' + _PB + ' text-left">Подтянуть сроки</button><button onclick="_presDelete()" class="' + _PB + ' text-rose-600 text-left">Удалить</button></div></details>')
+        + (ro ? '' : '<details class="relative"><summary class="list-none inline-flex items-center h-8 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 text-[12px] font-semibold hover:bg-slate-50 cursor-pointer">Управление набором</summary><div class="fixed w-60 rm-popover rm-adaptive-popover"><button onclick="_presNew()" class="rm-menu-action text-left">Новый набор</button><button onclick="_presDuplicate()" class="rm-menu-action text-left">Дублировать</button><button onclick="_presBuildFromReleases()" class="rm-menu-action text-left">Собрать из релизов</button><button onclick="_presRename()" class="rm-menu-action text-left">Переименовать</button><button onclick="_presSyncDues()" class="rm-menu-action text-left">Подтянуть сроки</button><button onclick="_presDelete()" class="rm-menu-action rm-menu-danger text-left">Удалить</button></div></details>')
         + '<div class="pres-common-exports">' + pdfBtn + htmlBtn + '</div></div></div>';
       return top;
     }
@@ -36572,6 +36698,21 @@ const m = document.getElementById('mineModeBtn');
       var previewHidden = _presMobilePane === 'preview' ? '' : ' hidden';
       var previewNote = _presEditToolbarHtml();
       v.innerHTML = head + '<div class="p-4 grow overflow-auto">' + _presMobileTabsHtml() + _presCommonActionsHtml(set) + '<div class="pres-pane-layout"><div id="presComposePane" data-pres-pane="compose" role="tabpanel" aria-labelledby="presComposeTab" tabindex="0" class="min-w-0' + composeHidden + '">' + _presControlHtml(set) + '</div><div id="presPreviewPane" data-pres-pane="preview" role="tabpanel" aria-labelledby="presPreviewTab" tabindex="0" class="pres-preview-pane min-w-0 overflow-x-auto border border-slate-200 rounded-xl bg-white p-3' + previewHidden + '">' + previewNote + _presPreviewMetaHtml(set) + _presDeckHtml(set) + '</div></div></div>';
+      const menu = v.querySelector('#presExtraActions details');
+      if (menu) {
+        const list = menu.querySelector('div');
+        const position = () => {
+          if (menu.open) positionFilterPopover(list, menu.querySelector('summary'));
+        };
+        menu.addEventListener('toggle', position);
+        menu.parentElement.closest('.overflow-auto')?.addEventListener('scroll', position, {passive:true});
+        list.addEventListener('click', event => {
+          if (event.target.closest('button')) menu.open = false;
+        }, true);
+        menu.addEventListener('focusout', event => {
+          if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+        });
+      }
       var meetingBody = v.querySelector('.grow');
       if (meetingBody) {
         meetingBody.insertAdjacentHTML('afterbegin', choices);
@@ -37196,7 +37337,7 @@ const m = document.getElementById('mineModeBtn');
       var button = document.getElementById('sumTilesMenuBtn'); if (!button) return;
       var cfg = _sumTilesCfg();
       var box = document.createElement('div'); box.id = 'sumTilesMenu';
-      box.className = 'rm-adaptive-popover fixed bg-white border border-slate-200 rounded-xl shadow-lg p-2 w-64';
+      box.className = 'rm-popover rm-adaptive-popover fixed w-64';
       box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Дополнительные показатели');
       box.innerHTML = '<div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider px-1 pb-1">Дополнительные показатели</div>' + cfg.order.map(function (k, i) {
         var on = cfg.hidden.indexOf(k) < 0;
@@ -37860,7 +38001,7 @@ const m = document.getElementById('mineModeBtn');
     function _wbToolsHtml(ro) {
       const icon=paths=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';
       const button=(label,action,paths,mode)=>`<button type="button" class="rm-btn rm-btn-ghost" title="${label}" aria-label="${label}" onclick="${action}"${mode?` data-wb-tool="${mode}" aria-pressed="${_wbUi.tool===mode}"`:''}>${icon(paths)}</button>`;
-      return `<div class="wb-tools" role="group" aria-label="Инструменты холста"><details id="wbZoomMenu"><summary aria-label="Масштаб холста" title="Масштаб холста"><output id="wbZoomValue"></output></summary><div class="wb-zoom-popover"><div class="wb-zoom" role="group" aria-label="Изменить масштаб"><span class="wb-zoom-label">Масштаб</span><button type="button" class="rm-btn rm-btn-ghost" onclick="_wbZoom(1/1.2)" aria-label="Уменьшить масштаб холста">−</button><button type="button" class="rm-btn rm-btn-ghost" onclick="_wbZoom(1.2)" aria-label="Увеличить масштаб холста">+</button></div><button type="button" class="rm-btn rm-btn-secondary" onclick="_wbFit()">Показать всё</button></div></details>`
+      return `<div class="wb-tools" role="group" aria-label="Инструменты холста"><details id="wbZoomMenu"><summary aria-label="Масштаб холста" title="Масштаб холста"><output id="wbZoomValue"></output></summary><div class="wb-zoom-popover rm-popover"><div class="wb-zoom" role="group" aria-label="Изменить масштаб"><span class="wb-zoom-label">Масштаб</span><button type="button" class="rm-btn rm-btn-ghost" onclick="_wbZoom(1/1.2)" aria-label="Уменьшить масштаб холста">−</button><button type="button" class="rm-btn rm-btn-ghost" onclick="_wbZoom(1.2)" aria-label="Увеличить масштаб холста">+</button></div><button type="button" class="rm-menu-action text-left" onclick="_wbFit()">Показать всё</button></div></details>`
         +button('Рука',"_wbSetTool('pan')",'<path d="M8 13V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v7-5a2 2 0 0 1 4 0v9c0 4-2 6-6 6h-1c-2 0-4-1-5-3l-4-5a2 2 0 0 1 3-3l1 1"/>','pan')
         +button('Выбор',"_wbSetTool('select')",'<path d="m5 3 14 10-7 1-3 7z"/>','select')
         +(ro?'':button('Стикер',"_wbAddNote('note')",'<path d="M4 4h16v10l-6 6H4zM14 20v-6h6"/>')
@@ -38808,6 +38949,7 @@ const m = document.getElementById('mineModeBtn');
     }
     function renderRoadmap(skipSave = false, options = null) {
       _syncUndoControls();
+      if (typeof renderJiraChangesChip === 'function') renderJiraChangesChip(true);
       _syncBaselineGhostControl();
       // A render-local lazy snapshot: never reuse capacity after a plan/calendar change.
       let capacityForRender;
@@ -39178,6 +39320,7 @@ const m = document.getElementById('mineModeBtn');
         try { if (zoneKind === 'normal') sectionRagDotHtml = _sectionRagDotHtml(sectionName, _aggTasks.filter(t => !t.isMilestone)); } catch (e) {}
         // Круговой % готовности , доля завершенных дочерних задач (без вех), для ВСЕХ секций
         let progressHtml = '';
+        let countedTasks = 0;
         {
           // Кольцо считаем по тому же набору, что и счетчик рядом (_aggTasks , с роллапом поддерева): без вех,
           // без скрытых/«на холде»/скрытых фильтром , иначе % и число расходятся (аудит H9-ring/M43).
@@ -39185,10 +39328,15 @@ const m = document.getElementById('mineModeBtn');
           if (realTasks.length) {
             const doneN = realTasks.filter(t => isFinalStatus(t.status)).length;
             const pct = Math.round(doneN / realTasks.length * 100);
-            progressHtml = donutHtml(pct, doneN, realTasks.length, 30);
+            countedTasks = realTasks.length;
+            progressHtml = donutHtml(pct, doneN, countedTasks, 30);
           }
         }
 
+        // Готовность уже показывает число задач. Вехи входят только в общий счётчик.
+        const sectionCounts = [];
+        if (_directChildSections.length) sectionCounts.push(_directChildSections.length + ' секц.');
+        if (countedTasks !== _aggTasks.length) sectionCounts.push(_aggTasks.length + ' всего');
         // Сумма оценок задач секции (дни) , компактный чип рядом со счетчиком задач (скрыт при нуле)
         let estChipHtml = '';
         {
@@ -39256,7 +39404,7 @@ const m = document.getElementById('mineModeBtn');
           </div>
           <div class="section-heading-summary flex items-center gap-1.5 shrink-0">
             ${_aggTasks.length > 0
-              ? `${progressHtml}<span class="${isCollapsed ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-200 text-slate-600'} text-[10px] px-1.5 py-0.5 rounded-full font-semibold tabular-nums" aria-label="Вложенных секций: ${_directChildSections.length}; задач в поддереве: ${_aggTasks.length}" title="${_directChildSections.length ? _directChildSections.length + ' дочерних секций · ' : ''}${_aggTasks.length} задач в поддереве">${_directChildSections.length ? _directChildSections.length + ' секц. · ' : ''}${_aggTasks.length}${isCollapsed ? ' свернуто' : ''}</span>`
+              ? `<span class="section-totals flex flex-wrap items-center justify-end gap-1">${progressHtml}${sectionCounts.length ? `<span class="${isCollapsed ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-200 text-slate-600'} text-[10px] px-1.5 py-0.5 rounded-full font-semibold tabular-nums" aria-label="Вложенных секций: ${_directChildSections.length}; задач в поддереве: ${_aggTasks.length}" title="${_directChildSections.length ? _directChildSections.length + ' дочерних секций · ' : ''}${_aggTasks.length} задач в поддереве">${sectionCounts.join(' · ')}</span>` : ''}</span>`
               : ''}
             ${actionsHtml}
           </div>
@@ -39968,8 +40116,8 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       if (!m) {
         m = document.createElement('div');
         m.id = 'depMenu';
-        m.className = 'hidden no-print no-image-export';
-        m.style.cssText = 'position:fixed;z-index:2500;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 10px 30px rgba(15,23,42,.18);min-width:210px;max-width:280px;overflow:hidden';
+        m.className = 'rm-popover fixed hidden no-print no-image-export';
+        m.style.cssText = 'z-index:2500;width:min(280px,100vw - 16px);max-height:calc(100dvh - 16px);overflow-wrap:anywhere';
         (document.body || document.documentElement).appendChild(m);
       }
       return m;
@@ -39989,8 +40137,8 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
         + '<div class="text-xs font-medium text-slate-700 leading-snug mt-0.5">' + escHtml(pred.name || '') + ' <span class="text-slate-400">→</span> ' + escHtml(succ.name || '') + '</div>'
         + '<div class="text-[10px] text-slate-500 mt-1">' + (TL[di.type] || di.type) + lag + '</div></div>';
       if (!ro) {
-        html += '<button type="button" onclick="closeDepMenu(); openModal(roadmapData.find(t=>t.id===' + succId + '))" class="w-full text-left px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><svg aria-hidden="true" class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-0985683e4c91"></use></svg>Изменить тип и задержку</button>'
-          + '<button type="button" onclick="_removeDependency(' + succId + ',' + predId + ')" class="w-full text-left px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 flex items-center gap-2 cursor-pointer"><svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-995cbdc86b32"></use></svg>Удалить связь</button>';
+        html += '<button type="button" onclick="closeDepMenu(); openModal(roadmapData.find(t=>t.id===' + succId + '))" class="rm-menu-action text-left flex items-center"><svg aria-hidden="true" class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-0985683e4c91"></use></svg>Изменить тип и задержку</button>'
+          + '<button type="button" onclick="_removeDependency(' + succId + ',' + predId + ')" class="rm-menu-action rm-menu-danger text-left flex items-center"><svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-995cbdc86b32"></use></svg>Удалить связь</button>';
       }
       m.innerHTML = html;
       m.classList.remove('hidden');
@@ -40313,16 +40461,12 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       const others = taskTargetSections().filter(s => s !== task.section);
       panel.innerHTML = `<div class="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Переместить в секцию</div>` +
         (others.length
-          ? others.map(s => `<button type="button" data-sec="${escAttr(s)}" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-colors cursor-pointer truncate">${escHtml(s)}</button>`).join('')
+          ? others.map(s => `<button type="button" data-sec="${escAttr(s)}" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer whitespace-normal break-words">${escHtml(s)}</button>`).join('')
           : `<div class="px-2.5 py-2 text-[10px] text-slate-500 italic">Других секций нет</div>`);
       panel.querySelectorAll('button[data-sec]').forEach(b => b.addEventListener('click', () => moveTaskToSection(taskMoveCtx, b.dataset.sec)));
       panel.classList.remove('hidden');
-      const r = (ev && ev.currentTarget ? ev.currentTarget : document.body).getBoundingClientRect();
-      const pw = panel.offsetWidth || 208;
-      let left = r.right - pw; if (left < 8) left = 8;
-      if (left + pw > window.innerWidth - 8) left = window.innerWidth - pw - 8;
-      panel.style.left = left + 'px';
-      panel.style.top = (r.bottom + 6) + 'px';
+      if (typeof normalizeUiChrome === 'function') normalizeUiChrome(panel);
+      positionFilterPopover(panel, _taskMoveTrigger || document.body);
       if (ev && ev.detail === 0) panel.querySelector('button')?.focus({preventScroll:true});
       setTimeout(() => document.addEventListener('mousedown', taskMoveOutside, true), 0);
     }
@@ -40469,7 +40613,7 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       let m = document.getElementById('sectionActionsMenu');
       if (!m) {
         m = document.createElement('div'); m.id = 'sectionActionsMenu';
-        m.className = 'fixed z-[60] hidden w-60 max-w-[80vw] bg-white rounded-xl border border-slate-200 shadow-xl py-1 text-sm'; m.setAttribute('role', 'menu');
+        m.className = 'fixed z-[60] hidden w-72 max-w-[80vw] bg-white rounded-xl border border-slate-200 shadow-xl py-1 text-sm'; m.setAttribute('role', 'menu');
         document.body.appendChild(m);
         document.addEventListener('mousedown', (e) => { if (!m.classList.contains('hidden') && !m.contains(e.target) && !(_secMenuTrigger && _secMenuTrigger.contains(e.target))) closeSectionMenu(false); }, true);
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.classList.contains('hidden')) { e.preventDefault(); closeSectionMenu(); } });
@@ -40496,8 +40640,8 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       m.innerHTML = '';
       const add = (label, path, handler, danger) => {
         const b = document.createElement('button'); b.type = 'button';
-        b.className = 'w-full flex items-center gap-2.5 px-3 py-1.5 text-left ' + (danger ? 'text-rose-600 hover:bg-rose-50' : 'text-slate-700 hover:bg-slate-100') + ' transition-colors cursor-pointer'; b.setAttribute('role', 'menuitem');
-        b.innerHTML = '<svg aria-hidden="true" class="w-4 h-4 shrink-0 ' + (danger ? 'text-rose-500' : 'text-slate-400') + '" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="' + path + '"></path></svg><span class="truncate">' + escHtml(label) + '</span>';
+        b.className = 'w-full flex items-center gap-2.5 px-3 py-1.5 text-left ' + (danger ? 'text-rose-600 hover:bg-rose-50' : 'text-slate-700 hover:bg-slate-100') + ' cursor-pointer'; b.setAttribute('role', 'menuitem');
+        b.innerHTML = '<svg aria-hidden="true" class="w-4 h-4 shrink-0 ' + (danger ? 'text-rose-500' : 'text-slate-400') + '" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="' + path + '"></path></svg><span class="min-w-0 whitespace-normal break-words">' + escHtml(label) + '</span>';
         b.addEventListener('click', () => { closeSectionMenu(); try { handler(); } catch (e) {} });
         m.appendChild(b);
       };
@@ -40519,7 +40663,9 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
         sep();
         add(sectionIsEmpty ? 'Удалить пустую секцию' : 'Удалить секцию', ic.del, () => deleteSection(sec), true);
       }
+      // Применяем стили пунктов до первого измерения и показа меню.
       m.classList.remove('hidden'); _secMenuFor = sec;
+      if (typeof normalizeUiChrome === 'function') normalizeUiChrome(m);
       _secMenuTrigger = btn;
       btn.setAttribute('aria-controls', m.id);
       btn.setAttribute('aria-expanded', 'true');
@@ -40528,6 +40674,7 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       let top = r.bottom + 4; const mh = m.offsetHeight;
       if (top + mh > window.innerHeight - 8) { const up = r.top - mh - 4; top = up > 8 ? up : Math.max(8, window.innerHeight - mh - 8); }
       m.style.left = left + 'px'; m.style.top = top + 'px';
+      m.scrollTop = 0;
       const firstAction = m.querySelector('button');
       if (firstAction) firstAction.focus({preventScroll:true});
     }
@@ -40576,7 +40723,8 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
     }
     function renderDepLinesMenu() {
       const m = document.getElementById('depLinesMenu'); if (!m) return;
-      const seg = (val, label) => `<button type="button" aria-pressed="${depLineStyle === val}" onclick="setDepLineStyle('${val}')" class="flex-1 h-7 px-2 text-[10px] font-semibold rounded-md transition-colors cursor-pointer ${depLineStyle === val ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${label}</button>`;
+      const restoreKey = m.contains(document.activeElement) ? document.activeElement.getAttribute('data-choice-option') : null;
+      const seg = (val, label) => `<button type="button" data-choice-option="${val}" role="menuitemradio" aria-checked="${depLineStyle === val}" onclick="event.stopPropagation(); setDepLineStyle('${val}')" class="flex-1 h-7 px-2 text-[10px] font-semibold rounded-md transition-colors cursor-pointer ${depLineStyle === val ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${label}</button>`;
       const check = showDependencyLines ? '<svg aria-hidden="true" class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><use href="#rm-icon-c06b0722600b"></use></svg>' : '';
       const critCheck = showCriticalPath ? '<svg aria-hidden="true" class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><use href="#rm-icon-c06b0722600b"></use></svg>' : '';
       const lineLegend = showDependencyLines ? `
@@ -40585,11 +40733,11 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
           <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 rounded-full shrink-0" style="background:#f43f5e"></span>конфликт сроков</span>
         </div>` : '';
       m.innerHTML = `
-        <button type="button" role="menuitemcheckbox" aria-checked="${showDependencyLines}" onclick="event.stopPropagation(); toggleDependencyLines()" class="w-full flex items-center gap-2 text-left text-xs px-2 py-1.5 rounded-lg hover:bg-slate-50 cursor-pointer">
+        <button type="button" data-choice-option="lines" role="menuitemcheckbox" aria-checked="${showDependencyLines}" onclick="event.stopPropagation(); toggleDependencyLines()" class="w-full flex items-center gap-2 text-left text-xs px-2 py-1.5 rounded-lg hover:bg-slate-50 cursor-pointer">
           <span class="w-4 h-4 rounded border flex items-center justify-center shrink-0 ${showDependencyLines ? 'bg-indigo-600 border-indigo-600' : 'border-slate-300 bg-white'}">${check}</span>
           <span class="text-slate-700">Показывать связи</span>
         </button>
-        <button type="button" role="menuitemcheckbox" aria-checked="${showCriticalPath}" onclick="event.stopPropagation(); setShowCriticalPath(!showCriticalPath)" class="w-full flex items-center gap-2 text-left text-xs px-2 py-1.5 rounded-lg hover:bg-slate-50 cursor-pointer" title="Подсветить самую длинную цепочку зависимостей, влияющую на финальный срок. Работает и без показа связей">
+        <button type="button" data-choice-option="critical" role="menuitemcheckbox" aria-checked="${showCriticalPath}" onclick="event.stopPropagation(); setShowCriticalPath(!showCriticalPath)" class="w-full flex items-center gap-2 text-left text-xs px-2 py-1.5 rounded-lg hover:bg-slate-50 cursor-pointer" title="Подсветить самую длинную цепочку зависимостей, влияющую на финальный срок. Работает и без показа связей">
           <span class="w-4 h-4 rounded border flex items-center justify-center shrink-0 ${showCriticalPath ? 'bg-violet-600 border-violet-600' : 'border-slate-300 bg-white'}">${critCheck}</span>
           <span class="text-slate-700">Критический путь</span>
         </button>
@@ -40598,18 +40746,19 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
         <div class="flex gap-1 px-2 pb-1">${seg('curved', 'Гибкие')}${seg('straight', 'Прямые')}</div>
         ${lineLegend}
         <div class="my-1 h-px bg-slate-100"></div>
-        <button type="button" onclick="event.stopPropagation(); if(typeof closeAllPopovers==='function')closeAllPopovers(); autoLinkByDates();" class="w-full flex items-center gap-2 text-left text-xs px-2 py-1.5 rounded-lg hover:bg-slate-50 cursor-pointer" title="Связать задачи внутри каждого раздела по их датам: каждая зависит от той, что заканчивается прямо перед ее стартом. Даты не двигаются, ручные связи сохраняются, можно отменить."><svg aria-hidden="true" class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-39b4504b7990"></use></svg><span class="text-slate-700">Связать задачи по датам</span></button>
+        <button type="button" data-choice-option="link" role="menuitem" onclick="event.stopPropagation(); if(typeof closeAllPopovers==='function')closeAllPopovers(); autoLinkByDates();" class="w-full flex items-center gap-2 text-left text-xs px-2 py-1.5 rounded-lg hover:bg-slate-50 cursor-pointer" title="Связать задачи внутри каждого раздела по их датам: каждая зависит от той, что заканчивается прямо перед ее стартом. Даты не двигаются, ручные связи сохраняются, можно отменить."><svg aria-hidden="true" class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-39b4504b7990"></use></svg><span class="text-slate-700">Связать задачи по датам</span></button>
         <div class="px-2 pt-1 pb-1 flex items-center gap-1.5 text-[10px] text-slate-500"><span class="w-3.5 h-3.5 rounded-sm shrink-0" style="border:2px solid #7c3aed"></span>критический путь (обводка полоски)</div>`;
+      setupChoiceMenu(m, document.getElementById('depLinesToggle'), restoreKey);
     }
     function toggleDepLinesMenu(e) {
       if (e) e.stopPropagation();
       const m = document.getElementById('depLinesMenu'); if (!m) return;
       const willOpen = m.classList.contains('hidden');
       closeAllPopovers();
-      if (willOpen) { renderDepLinesMenu(); m.classList.remove('hidden'); }
+      if (willOpen) { m.classList.remove('hidden'); renderDepLinesMenu(); }
       const btn = document.getElementById('depLinesToggle');
       if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-      if (willOpen && e && e.detail === 0) m.querySelector('button')?.focus({preventScroll:true});
+      if (willOpen && e && e.detail === 0) focusChoiceMenu(m, m.querySelector('button'));
     }
     function closeDepLinesMenu(restoreFocus = false) {
       const m = document.getElementById('depLinesMenu'); if (m) m.classList.add('hidden');
@@ -41038,7 +41187,11 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
     function toggleStatusCompactMenu(e) {
       if (e) e.stopPropagation(); const menu = document.getElementById('statusCompactMenu'), btn = document.getElementById('statusCompactBtn'); if (!menu || !btn) return;
       const open = menu.classList.contains('hidden');
-      if (open) { if (typeof closeAllPopovers === 'function') closeAllPopovers(); renderStatusCompactMenu(); menu.classList.remove('hidden'); const r = btn.getBoundingClientRect(); const w = Math.min(288, window.innerWidth - 16); menu.style.width = w + 'px'; menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px'; menu.style.top = (r.bottom + 6) + 'px'; }
+      if (open) {
+        closeAllPopovers();
+        menu.classList.remove('hidden');
+        renderStatusCompactMenu();
+      }
       else menu.classList.add('hidden');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open && e && e.detail === 0) focusChoiceMenu(menu);
@@ -42071,7 +42224,7 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       const raw = String(v || '').trim();
       const normalized = (typeof jiraNormBase === 'function') ? jiraNormBase(raw) : raw.replace(/\/+$/, '');
       if (raw && !normalized) {
-        showToast('Некорректный адрес Jira. Разрешён HTTPS, а HTTP — только для localhost.', 'warn', 4500);
+        showToast('Некорректный адрес Jira. Разрешён HTTPS, а HTTP — только для localhost.', 'error', 4500);
         if (typeof renderSettingsModal === 'function') renderSettingsModal();
         return;
       }
@@ -44629,28 +44782,42 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       put('jiraSummaryCompact', info ? 'Последний импорт: ' + info.full + ' (' + info.ago + ')' + (info.stale ? ' · данные устарели' : '') : 'Импорта еще не было.');
       if (details && empty) details.open = false;
     }
-    // ===== Изменения из Jira в «Инструментах» =====
-    function renderJiraChangesChip() {
+    // Метки хранятся в самом плане. Дата импорта может отсутствовать после открытия файла.
+    function renderJiraChangesChip(headerOnly = false) {
       const entry = document.getElementById('planningJiraChanges');
+      const marks = document.getElementById('jiraImportMarks');
       const allowed = !(typeof featureFlags !== 'undefined' && featureFlags.jira === false)
         && !(typeof READ_ONLY_MODE !== 'undefined' && READ_ONLY_MODE);
-      const hasJira = allowed && ((Array.isArray(roadmapData) && roadmapData.some(t => t && t.jira))
-        || (Array.isArray(archivedTasks) && archivedTasks.some(t => t && t.jira)));
+      let n = 0, hasJira = false;
+      if (allowed) {
+        for (const list of [roadmapData, archivedTasks]) {
+          if (!Array.isArray(list)) continue;
+          for (const t of list) {
+            if (t?.jira) hasJira = true;
+            if (t?._jiraChange) n++;
+          }
+        }
+      }
+      if (marks) {
+        const label = n ? 'Обновлено · ' + n : 'Обновлено';
+        if (marks.textContent !== label) marks.textContent = label;
+        marks.title = 'Открыть новые и обновлённые задачи из Jira, включая архив';
+        marks.classList.toggle('hidden', !n);
+        const notices = document.getElementById('planNotices');
+        notices?.classList.toggle('contents', !n);
+        notices?.classList.toggle('flex', !!n);
+      }
       const info = hasJira && typeof _jiraLastImportInfo === 'function' ? _jiraLastImportInfo() : null;
       if (entry) {
-        entry.classList.toggle('hidden', !info);
-        entry.classList.toggle('flex', !!info);
-      }
-      if (!info) return;
-      if (entry) {
-        const n = (Array.isArray(roadmapData) ? roadmapData : []).filter(t => t && t._jiraChange).length
-          + (Array.isArray(archivedTasks) ? archivedTasks : []).filter(t => t && t._jiraChange).length;
-        entry.title = 'Данные Jira: импорт ' + info.full + ' (' + info.ago + ')'
-          + (n > 0 ? ', ' + n + ' изменений из последнего импорта' : '') + (info.stale ? '. Данные устарели.' : '');
+        entry.classList.toggle('hidden', !info && !n);
+        entry.classList.toggle('flex', !!info || !!n);
+        entry.title = (info ? 'Данные Jira: импорт ' + info.full + ' (' + info.ago + ')' : 'Изменения из Jira')
+          + (n ? '. Задач с отметками: ' + n : '') + (info?.stale ? '. Данные устарели.' : '');
         const date = document.getElementById('planningJiraFreshDate');
-        if (date) date.textContent = info.short + (n ? ' · ' + n : '') + (info.stale ? ' · устарели' : '');
+        const text = [info?.short, n || '', info?.stale ? 'устарели' : ''].filter(Boolean).join(' · ');
+        if (date && date.textContent !== text) date.textContent = text;
       }
-      if (typeof renderJiraSyncSummary === 'function') renderJiraSyncSummary();
+      if (!headerOnly && typeof renderJiraSyncSummary === 'function') renderJiraSyncSummary();
     }
     function closeJiraChangesModal() {
       const m = document.getElementById('jiraChangesModal'); if (m) m.classList.add('hidden');
@@ -44662,19 +44829,21 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       const archived = (Array.isArray(archivedTasks) ? archivedTasks : []).filter(t => t && t._jiraChange).map(t => ({ task:t, archived:true }));
       const all = active.concat(archived);
       const news = all.filter(item => item.task._jiraChange.kind === 'new');
-      const upds = all.filter(item => item.task._jiraChange.kind === 'upd');
+      const upds = all.filter(item => item.task._jiraChange.kind !== 'new');
       const row = (item, badge) => {
         const t = item.task;
         const key = (typeof getTaskKey === 'function') ? (getTaskKey(t) || '') : (t.jira || '');
-        const fields = (t._jiraChange.fields || []).filter(Boolean);
+        const fields = Array.isArray(t._jiraChange.fields) ? t._jiraChange.fields.filter(Boolean) : [];
         const det = (t._jiraChange.kind === 'upd' && fields.length) ? '<span class="text-[10px] text-slate-500">, ' + escHtml(fields.join(', ')) + '</span>' : '';
         const archiveTag = item.archived ? '<span class="text-[10px] text-slate-400"> · в архиве</span>' : '';
-        const action = item.archived ? 'closeJiraChangesModal(); openArchiveModal()' : ('closeJiraChangesModal(); openTaskById(' + t.id + ')');
-        return '<button type="button" onclick="' + action + '" class="w-full text-left flex items-start gap-2 px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer">'
-          + badge
-          + '<span class="min-w-0 grow"><span class="text-sm font-medium text-slate-800">' + escHtml(t.name || '(без названия)') + '</span> '
-          + (key ? '<span class="font-mono text-[10px] text-slate-400">' + escHtml(key) + '</span>' : '') + archiveTag + det + '</span>'
-          + '</button>';
+        const action = item.archived ? 'closeJiraChangesModal(); openArchiveModal()' : ('closeJiraChangesModal(); openTaskById(' + Number(t.id) + ')');
+        return '<div class="flex items-center gap-1">'
+          + '<button type="button" onclick="' + action + '" class="min-w-0 grow text-left flex flex-col items-start gap-1 px-2 py-2 rounded-lg hover:bg-slate-50 cursor-pointer">'
+          + '<span class="flex items-center flex-wrap gap-1">' + badge
+          + (key ? '<span class="font-mono text-[10px] text-slate-500">' + escHtml(key) + '</span>' : '') + archiveTag + '</span>'
+          + '<span class="text-sm font-medium text-slate-800 break-words w-full">' + escHtml(t.name || '(без названия)') + det + '</span></button>'
+          + '<button type="button" class="rm-btn rm-btn-secondary shrink-0" data-jira-clear="' + escAttr(String(t.id)) + '" data-archived="' + item.archived
+          + '" aria-label="Снять отметку: ' + escAttr((key ? key + ' ' : '') + (t.name || 'задача')) + '" onclick="clearJiraChangeMarks(this)">Снять</button></div>';
       };
       const NB = '<span class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-300">новое</span>';
       const UB = '<span class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">обновлено</span>';
@@ -44686,19 +44855,47 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
         if (upds.length) html += '<div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 px-3 pt-2.5 pb-1">Обновленные: ' + upds.length + '</div>' + upds.map(item => row(item, UB)).join('');
         cont.innerHTML = html;
       }
+      const clearAll = document.getElementById('jiraClearAll');
+      if (clearAll) clearAll.disabled = !all.length;
       const m = document.getElementById('jiraChangesModal');
       if (m) { m.classList.remove('hidden'); if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock(); }
     }
-    function clearJiraChangeMarks() {
+    function clearJiraChangeMarks(button) {
       if (typeof READ_ONLY_MODE !== 'undefined' && READ_ONLY_MODE) { showToast('Только просмотр', 'info', 2000); return; }
       if (!requireUnlocked()) return;
-      (Array.isArray(roadmapData) ? roadmapData : []).forEach(t => { if (t) delete t._jiraChange; });
-      (Array.isArray(archivedTasks) ? archivedTasks : []).forEach(t => { if (t) delete t._jiraChange; });
-      try { if (typeof persistProjectState === 'function') persistProjectState(); } catch (e) {}
-      if (typeof renderRoadmap === 'function') renderRoadmap();
+      const plan = Array.isArray(roadmapData) ? roadmapData : [];
+      const archive = Array.isArray(archivedTasks) ? archivedTasks : [];
+      const marked = t => t && t._jiraChange;
+      const tasks = button ? [ (button.dataset.archived === 'true' ? archive : plan)
+        .find(t => marked(t) && String(t.id) === button.dataset.jiraClear) ].filter(Boolean) : plan.concat(archive).filter(marked);
+      if (!tasks.length) { openJiraChangesModal(); return; }
+      const list = document.getElementById('jiraChangesList');
+      const index = button ? Array.from(list.querySelectorAll('[data-jira-clear]')).indexOf(button) : -1;
+      const scroll = list?.scrollTop || 0;
+      const before = captureUndoState(), memory = _captureSnapshotMemoryStore();
+      const marks = tasks.map(t => t._jiraChange);
+      try {
+        tasks.forEach(t => { delete t._jiraChange; });
+        if (_persistProjectStateNow() !== true) throw new Error('Jira marks');
+      } catch {
+        tasks.forEach((t,i) => { t._jiraChange = marks[i]; });
+        _restoreSnapshotMemoryStore(memory);
+        showToast('Не удалось сохранить изменение. Отметки остались на месте.', 'error', 4500);
+        return;
+      }
+      renderRoadmap(true);
       renderJiraChangesChip();
-      closeJiraChangesModal();
-      showToast('Отметки изменений сняты', 'ok', 2500);
+      scheduleAutoSaveFile();
+      const remaining = button && (plan.some(marked) || archive.some(marked));
+      if (remaining) {
+        openJiraChangesModal();
+        list.scrollTop = scroll;
+        const next = list.querySelectorAll('[data-jira-clear]');
+        next[Math.min(index, next.length - 1)]?.focus();
+      } else {
+        closeJiraChangesModal();
+      }
+      offerUndo(button ? 'Отметка снята' : 'Все отметки сняты', before, remaining ? 0 : 7000);
     }
     function jiraNormBase(u) {
       let s = String(u || '').trim().replace(/\s+/g, '');
@@ -45302,10 +45499,10 @@ ${dateRangeText}${(_aggEstDays * DAY_WIDTH > bounds.width + 0.5) ? '\nЗагру
       if (typeof READ_ONLY_MODE !== 'undefined' && READ_ONLY_MODE) return;
       const token = (jiraGetEl('jiraToken').value || '').trim();
       const f = jiraPersistForm();
-      if (!f.base) { showToast('Укажите адрес Jira', 'warn', 4000); return; }
-      if (!token) { showToast('Введите токен (PAT для Server/DC или email:api_token для Cloud)', 'warn', 4500); return; }
+      if (!f.base) { showToast('Укажите адрес Jira', 'error', 4000); return; }
+      if (!token) { showToast('Введите токен (PAT для Server/DC или email:api_token для Cloud)', 'error', 4500); return; }
       const queries = jiraQueryBatches(f);
-      if (!queries.length) { showToast(f.scope === 'keys' ? 'В Ганте нет Jira-ключей' : 'Укажите проект или JQL', 'warn', 4000); return; }
+      if (!queries.length) { showToast(f.scope === 'keys' ? 'В Ганте нет Jira-ключей' : 'Укажите проект или JQL', 'error', 4000); return; }
       const statusEl = jiraGetEl('jiraApiStatus');
       const setS = (t, tone) => { if (statusEl) { statusEl.textContent = t; statusEl.className = 'text-[10px] mt-2 ' + (tone === 'err' ? 'text-rose-600' : tone === 'ok' ? 'text-emerald-600' : 'text-slate-500'); } };
       const request = jiraBeginRestRequest();
@@ -46549,7 +46746,7 @@ function syncBodyScrollLock() {
         <h3 id="archiveHeading" class="text-lg font-semibold text-slate-800">Архив задач</h3>
         <button type="button" onclick="closeArchiveModal()" class="rm-btn rm-btn-ghost rm-btn-icon rm-dialog-close" aria-label="Закрыть" title="Закрыть"><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-995cbdc86b32"></use></svg></button>
       </div>
-      <div class="p-6 overflow-y-auto flex-1 space-y-3">
+      <div class="p-6 overflow-y-auto flex-1 space-y-1">
         <div id="archiveTools" hidden>
           <div class="rm-search-field min-w-0">
             <svg aria-hidden="true" class="rm-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-e4be4941bd26"></use></svg>
@@ -46576,10 +46773,10 @@ function syncBodyScrollLock() {
       <div id="archiveFooter" class="archive-footer px-6 py-4 border-t border-slate-100">
         <details class="archive-service-menu" onkeydown="if(event.key==='Escape' &amp;&amp; this.open){event.preventDefault();event.stopPropagation();this.open=false;this.querySelector('summary').focus()}" onclick="if(event.target.closest('button'))this.open=false">
           <summary>Действия</summary>
-          <div class="archive-footer-actions">
-            <button type="button" class="rm-btn rm-btn-secondary" onclick="cleanDuplicateKeys()">Найти дубли Jira</button>
-            <button type="button" class="rm-btn rm-btn-secondary" onclick="repairProject()">Проверить и исправить план</button>
-            <button type="button" class="rm-btn rm-btn-danger hidden" id="archiveClearBtn" onclick="clearArchive()">Очистить архив…</button>
+          <div class="archive-footer-actions rm-popover">
+            <button type="button" class="rm-menu-action text-left" onclick="cleanDuplicateKeys()">Найти дубли Jira</button>
+            <button type="button" class="rm-menu-action text-left" onclick="repairProject()">Проверить и исправить план</button>
+            <button type="button" class="rm-menu-action rm-menu-danger text-left hidden" id="archiveClearBtn" onclick="clearArchive()">Очистить архив…</button>
           </div>
         </details>
         <div class="archive-footer-primary">
@@ -46971,7 +47168,7 @@ function syncBodyScrollLock() {
                   <span id="rbSecPickerLabel" class="truncate">Все секции</span>
                   <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-9d130563551b"></use></svg>
                 </button>
-                <div id="rbSecPickerMenu" class="hidden absolute left-0 mt-1 w-72 max-h-56 overflow-auto bg-white border border-slate-200 rounded-xl shadow-xl p-2 z-[1010]">
+                <div id="rbSecPickerMenu" class="rm-popover hidden absolute left-0 mt-1 w-72 max-h-56 z-[1010]">
                   <div class="flex items-center gap-2 px-1 pb-2 mb-1 border-b border-slate-100">
                     <button type="button" onclick="setRbSecAll(true)" class="text-[10px] font-medium text-indigo-600 hover:underline cursor-pointer">Все</button>
                     <span class="text-slate-300">·</span>
@@ -47100,7 +47297,7 @@ function syncBodyScrollLock() {
                 <span id="reportSecPickerLabel" class="truncate">Все секции</span>
                 <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-9d130563551b"></use></svg>
               </button>
-              <div id="reportSecPickerMenu" class="hidden absolute left-0 mt-1 w-72 max-h-64 overflow-auto bg-white border border-slate-200 rounded-xl shadow-xl p-2 z-[1010]">
+              <div id="reportSecPickerMenu" class="rm-popover hidden absolute left-0 mt-1 w-72 max-h-64 z-[1010]">
                 <div class="flex items-center gap-2 px-1 pb-2 mb-1 border-b border-slate-100">
                   <button type="button" onclick="setReportSecAll(true)" class="text-[10px] font-medium text-indigo-600 hover:underline cursor-pointer">Все</button>
                   <span class="text-slate-300">·</span>
@@ -47177,7 +47374,7 @@ function syncBodyScrollLock() {
         <div class="startup-heading">
           <div class="flex items-center gap-2 flex-wrap">
             <h2 id="startupTitle" tabindex="-1" class="text-lg sm:text-xl font-semibold text-slate-800 leading-tight">Дорожная карта продукта</h2>
-            <span class="update-version-pair"><span id="appVersionBadge" title="27.12.2026">v19.1</span><button id="startupCheckUpdates" type="button" class="rm-btn rm-btn-ghost rm-btn-icon candidate-version-update" data-update-state="idle" aria-label="Проверить обновления" aria-describedby="startupUpdateResult" title="Проверить обновления. План и PIN не отправляются." onclick="checkPublicUpdate('startup')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#rm-icon-19f3fbbcef75"></use></svg></button></span>
+            <span class="update-version-pair"><span id="appVersionBadge" title="27.12.2026">v19.2</span><button id="startupCheckUpdates" type="button" class="rm-btn rm-btn-ghost rm-btn-icon candidate-version-update" data-update-state="idle" aria-label="Проверить обновления" aria-describedby="startupUpdateResult" title="Проверить обновления. План и PIN не отправляются." onclick="checkPublicUpdate('startup')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#rm-icon-19f3fbbcef75"></use></svg></button></span>
           </div>
           <div id="startupUpdateResult" class="candidate-header-result" role="status" aria-live="polite"></div>
         </div>
@@ -47230,7 +47427,39 @@ function syncBodyScrollLock() {
          <p class="text-sm">Сроки, задачи и связи в одном рабочем файле.</p>
 
    <div class="info-release-latest">
-    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 px-1">Что нового в v19.1</h4>
+    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 px-1">Что нового в v19.2</h4>
+    <div class="info-release-grid grid gap-3 mb-6">
+     <article data-release-card="jira-import-marks" class="info-release-card rn-card rn-solid">
+      <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-65e05fcf6517"></use></svg><h5 class="min-w-0 rn-title">Что изменилось после импорта</h5><span class="info-release-badge">JIRA</span></div>
+      <p class="text-xs text-slate-600">Нажмите «Обновлено» рядом с состоянием файла. В списке можно снять одну отметку или сразу все.</p>
+     </article>
+     <article data-release-card="archive-rows" class="info-release-card rn-card rn-solid">
+      <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-853f0c288477"></use></svg><h5 class="min-w-0 rn-title">Больше задач на одном экране</h5><span class="info-release-badge">АРХИВ</span></div>
+      <p class="text-xs text-slate-600">Строки стали компактнее. На компьютере дата архивации и статус стоят в отдельных колонках.</p>
+     </article>
+     <article data-release-card="task-row-fit" class="info-release-card rn-card rn-solid">
+      <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-450d2277a5fb"></use></svg><h5 class="min-w-0 rn-title">Прогресс виден рядом с названием эпика</h5><span class="info-release-badge">СПИСОК</span></div>
+      <p class="text-xs text-slate-600">В списке меньше пустых строк. На телефоне ширина колонки подстраивается под экран, действия остаются доступны.</p>
+     </article>
+     <article data-release-card="back-to-sprint" class="info-release-card rn-card rn-solid">
+      <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-93a24762eb6b"></use></svg><h5 class="min-w-0 rn-title">Возврат к выбранному спринту</h5><span class="info-release-badge">КОМАНДА</span></div>
+      <p class="text-xs text-slate-600">Откройте задачу из поиска и вернитесь к планированию. Сохранятся выбранный спринт, вкладка и поисковый запрос.</p>
+     </article>
+     <article data-release-card="task-menu-focus" class="info-release-card rn-card rn-solid">
+      <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-50abf2aea050"></use></svg><h5 class="min-w-0 rn-title">Действия открываются без вспышки</h5><span class="info-release-badge">МЕНЮ</span></div>
+      <p class="text-xs text-slate-600">У меню задач, архива и встречи единый вид. В низком окне длинное меню можно прокрутить до последнего пункта.</p>
+     </article>
+    </div>
+   </div>
+
+  <details class="info-history">
+   <summary class="flex items-center justify-between gap-3 px-1 py-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer select-none">
+    <span>Показать историю версий</span>
+    <svg aria-hidden="true" class="info-history-chevron w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+   </summary>
+   <div class="mt-4 space-y-5">
+   <div class="info-release-previous">
+    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 px-1">Что было в v19.1</h4>
     <div class="info-release-grid grid gap-3 mb-6">
      <article data-release-card="open-team-requests" class="info-release-card rn-card rn-solid">
       <div class="info-release-card-heading rn-heading-wrap"><svg aria-hidden="true" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><use href="#rm-icon-65e05fcf6517"></use></svg><h5 class="min-w-0 rn-title">Вопросы команды легче заметить</h5><span class="info-release-badge">МОЙ ДЕНЬ</span></div>
@@ -47254,13 +47483,6 @@ function syncBodyScrollLock() {
      </article>
     </div>
    </div>
-
-  <details class="info-history">
-   <summary class="flex items-center justify-between gap-3 px-1 py-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer select-none">
-    <span>Показать историю версий</span>
-    <svg aria-hidden="true" class="info-history-chevron w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-   </summary>
-   <div class="mt-4 space-y-5">
    <div class="info-release-previous">
     <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 px-1">Что было в v19.0</h4>
     <div class="info-release-grid grid gap-3 mb-6">
@@ -51855,7 +52077,7 @@ function syncBodyScrollLock() {
       </div>
       <div id="jiraChangesList" class="p-2 overflow-y-auto grow"></div>
       <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 rounded-b-2xl flex items-center justify-between gap-3">
-        <button type="button" onclick="clearJiraChangeMarks()" class="inline-flex items-center gap-1.5 h-9 px-4 bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold rounded-xl transition-colors cursor-pointer" title="Убрать отметки новое/обновлено со всех задач">Снять отметки</button>
+        <button type="button" id="jiraClearAll" onclick="clearJiraChangeMarks()" class="inline-flex items-center gap-1.5 h-9 px-4 bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold rounded-xl transition-colors cursor-pointer" title="Снять отметки «новое» и «обновлено» в плане и архиве">Снять все отметки</button>
       </div>
     </div>
   </div>
@@ -52257,7 +52479,7 @@ document.addEventListener('keydown', function (event) {
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
 function _normalizeUiButton(button) {
-  if (!button) return;
+  if (!button || button.classList.contains('rm-menu-action')) return;
   var text = (button.textContent || '').trim();
   var label = (button.getAttribute('aria-label') || button.getAttribute('title') || '').trim().toLowerCase();
   var action = button.getAttribute('onclick') || '';

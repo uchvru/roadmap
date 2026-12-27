@@ -272,7 +272,7 @@ footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size
   <div>Автор проекта<strong>Владимир Учинин</strong>Владелец продукта / Product Owner</div>
   <a class=foot-author-link href="mailto:uchv@ya.ru">uchv@ya.ru</a>
  </div>
-<div class=foot>Roadmap v19.1 · Владимир Учинин</div></footer>
+<div class=foot>Roadmap v19.2 · Владимир Учинин</div></footer>
 <script>
 function setPressed(btn,on){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');}
 function syncGlobalTheme(){var cards=[].slice.call(document.querySelectorAll('.card'));var light=cards.length>0&&cards.every(function(c){return c.querySelector('.sB').style.display==='none';});var dark=cards.length>0&&cards.every(function(c){return c.querySelector('.sA').style.display==='none';});document.querySelectorAll('#gsw .tw').forEach(function(b,k){setPressed(b,k===0?light:dark);});document.getElementById('catalogThemeLabel').textContent=light||dark?'Тема':'Разные темы';}
@@ -305,6 +305,9 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
 (function(){
  var nav=document.querySelector('nav.nav'),theme=nav.querySelector('.catalog-theme-menu');
  var menus=[nav.querySelector('.catalog-mobile-nav'),theme];
+ document.addEventListener('focusin',function(e){
+  menus.forEach(function(menu){if(menu.open&&!menu.contains(e.target))menu.open=false;});
+ });
  nav.addEventListener('click',function(e){
   var summary=e.target.closest('summary');
   if(summary)menus.forEach(function(menu){if(!menu.contains(summary))menu.open=false;});
