@@ -6,6 +6,8 @@
 
 На телефоне ищите настройки и архив в ряду под поиском. Фон вокруг плана меняется вместе с темой. При печати и экспорте изображения рисунок скрывается.
 
+Переводы уже в файле. При первом выборе EN или FR Roadmap распакует нужный словарь. Изменить язык можно и без подключения к сети.
+
 ## Как вернуться к своему отбору
 
 Если найденная задача скрыта фильтрами, выберите «Показать временно». Из карточки можно открыть доску. Чтобы вернуться, нажмите «Назад», затем «Вернуть фильтры». Постоянный сброс нужен только для работы со всем списком.
@@ -13,6 +15,8 @@
 Перед массовой правкой сравните количество выбранных задач с количеством изменений. Задачи с подходящим значением и скрытые строки не требуют повторной записи.
 
 ## Quick start in English
+
+All three languages work offline. The first time you select English or French, Roadmap unpacks that dictionary from the HTML file.
 
 On a phone, look for Settings and Archive below the search field. The background follows your theme. It stays out of printouts and exported images.
 
@@ -25,6 +29,8 @@ On a phone, look for Settings and Archive below the search field. The background
 7. Save your working HTML after editing. Keep an independent backup and store the PIN separately. If your file is protected, use **Check for updates** inside that file. Replacing it with an empty copy would lose the embedded plan. Screenshots and the walkthrough video in the feature guide use Russian.
 
 ## Prise en main en français
+
+Les trois langues fonctionnent hors ligne. Au premier passage en français ou en anglais, Roadmap décompresse le dictionnaire correspondant inclus dans le fichier HTML.
 
 1. Ouvrez le fichier HTML et choisissez **FR** sur l’écran d’accueil ou à droite des archives. Sur mobile, touchez le code de la langue actuelle et sélectionnez **Français**.
 2. Explorez [la démo](app.html?lang=fr) et [le catalogue](catalog.html?lang=fr). Les modifications de la démo sont temporaires.

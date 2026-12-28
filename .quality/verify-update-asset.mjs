@@ -55,7 +55,9 @@ export const historicalUpdateAssets=Object.freeze({
   // Published v19.4 download verified in review-2026-12-27-v19.4/release-downloads.json.
   'updates/roadmap-v19.4.roadmap-update':'1e571ad92728c76c606520cb789a766afbf92242d08810c4887864bfd7e27b54',
   // Published v19.5 download verified in review-2026-12-27-v19.5/release-downloads.json.
-  'updates/roadmap-v19.5.roadmap-update':'ad39c7bb3651bf8f3f1601499f8199cb02def686ae14653c4bb8116e4efcdea5'
+  'updates/roadmap-v19.5.roadmap-update':'ad39c7bb3651bf8f3f1601499f8199cb02def686ae14653c4bb8116e4efcdea5',
+  // Published v19.6 download verified in review-2026-12-28-v19.6-r2/release-downloads.json.
+  'updates/roadmap-v19.6.roadmap-update':'669bd2f5eb8b55fb14b4cebc295e6d76aa99fabfa4dcc655f628f69a37b23a2b'
 });
 export function verifyHistoricalUpdateAsset(path,text){
   if(!Object.hasOwn(historicalUpdateAssets,path)||typeof text!=='string'||Buffer.byteLength(text)>16*1024*1024

@@ -366,7 +366,7 @@
       <div class="mast">
         <div class="brand">
           <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M4 12h14M4 17h6"/></svg></div>
-          <span class="ver">Roadmap v19.6</span>
+          <span class="ver">Roadmap v19.7</span>
         </div>
         <div class="site-locale" role="group" aria-label="Язык" hidden>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -501,7 +501,7 @@
       <div class="wrap">
         <div class="sechead">
           <h2 id="product-roadmap-title">Как развивался Roadmap</h2>
-          <p><time datetime="2026-12-28">28 декабря</time> · В версии 19.6 можно собрать вопросы для встречи и увидеть, какие сроки сдвинутся вместе с задачей. Чтобы посмотреть прежние выпуски, выберите месяц на шкале.</p>
+          <p><time datetime="2026-12-28">28 декабря</time> · В версии 19.7 файл с тремя языками стал меньше. На компьютере загрузка демо может начаться до клика. Чтобы посмотреть прежние выпуски, выберите месяц на шкале.</p>
         </div>
         <figure>
           <div class="product-roadmap-tools">
@@ -723,7 +723,7 @@
     </div></section>
   </main>
 
-  <footer class="foot"><div class="wrap">Roadmap v19.6 · Владимир Учинин</div></footer>
+  <footer class="foot"><div class="wrap">Roadmap v19.7 · Владимир Учинин</div></footer>
   <dialog class="purchase-dialog" id="purchase-dialog" aria-labelledby="purchase-title" aria-describedby="purchase-note">
     <div class="purchase-head"><h2 id="purchase-title">Запросить рабочую версию</h2><button class="btn ghost purchase-close" id="purchase-close" type="button" aria-label="Закрыть форму">&times;</button></div>
     <p class="purchase-note" id="purchase-note">Форма подготовит письмо автору для обсуждения цены и условий. Оно откроется в вашей почтовой программе, отправить его нужно самостоятельно. Это не заказ и не оплата. Сайт не отправляет и не сохраняет данные формы.</p>
@@ -1084,8 +1084,8 @@
       text('.outcomes p', topics.map(([,copy]) => copy), topicsFr.map(([,copy]) => copy));
 
       text('#product-roadmap-title', 'How Roadmap evolved', 'L’évolution de Roadmap');
-      part('.product-roadmap .sechead p', ' · Version 19.6 lets you arrange meeting questions and see which dates will change when you move a task. Choose a month on the timeline to see earlier releases.',
-        ' · La version 19.6 permet de classer les questions à discuter et de voir les dates affectées par le déplacement d’une tâche. Choisissez un mois pour voir les versions précédentes.', true);
+      part('.product-roadmap .sechead p', ' · Version 19.7 fits all three languages in a smaller file. On desktop, the demo can start loading before you click. Choose a month on the timeline to see earlier releases.',
+        ' · La version 19.7 réunit les trois langues dans un fichier plus léger. Sur ordinateur, la démo peut se charger avant le clic. Choisissez un mois pour voir les versions précédentes.', true);
       attribute(document.querySelector('.product-roadmap-range'), 'aria-label', 'Visible dates', 'Période visible');
       attribute(document.querySelector('.product-roadmap-month'), 'aria-label', 'Go to month', 'Choisir un mois');
       attribute(document.querySelector('.product-roadmap-scroll'), 'aria-label', 'Release timeline', 'Chronologie des versions');
@@ -1277,6 +1277,34 @@
       wide.addEventListener('change', showExample);
       window.addEventListener('site-language', showExample);
       showExample();
+    })();
+  </script>
+  <script id="demo-intent">
+    (() => {
+      if (!/^https?:$/.test(location.protocol) || !HTMLScriptElement.supports?.('speculationrules')) return;
+      const desktop = matchMedia('(min-width: 961px) and (hover: hover) and (pointer: fine)');
+      const network = navigator.connection;
+      let hint;
+
+      function updateHint() {
+        if (!desktop.matches || network?.saveData || (network?.effectiveType && network.effectiveType !== '4g')) {
+          hint?.remove();
+          hint = null;
+          return;
+        }
+        if (hint) return;
+        // Let the browser follow the current language link on sustained hover, without running the demo.
+        const selector = '.cta a:is([href="app.html"], [href^="app.html?lang="])';
+        hint = document.createElement('script');
+        hint.type = 'speculationrules';
+        hint.textContent = JSON.stringify({
+          prefetch: [{where: {selector_matches: selector}, eagerness: 'moderate'}]
+        });
+        document.head.append(hint);
+      }
+      desktop.addEventListener('change', updateHint);
+      network?.addEventListener?.('change', updateHint);
+      updateHint();
     })();
   </script>
 </body>

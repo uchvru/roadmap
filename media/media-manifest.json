@@ -1,10 +1,10 @@
 {
-  "version": "19.6",
+  "version": "19.7",
   "generatedAt": "2026-12-28",
-  "renderedAt": "2026-12-28T19:33:05.024Z",
+  "renderedAt": "2026-12-28T20:35:28.365Z",
   "source": "synthetic-demo-PAY-LK",
-  "appSha256": "1b0b3321c9e3a9619e666c4455e3f8476c5fdc2ab2241b0c62a9124eb414841d",
-  "catalogManifestSha256": "07930367b1689940235df7e609567aef9a33a7f929912980176ab1e8558f49a3",
+  "appSha256": "4ab8fee1099ec5bd3d734c8c0dd9f5ed72ee506cadd87ce65b5b54073fa77daa",
+  "catalogManifestSha256": "1cc8cd606945eabba05ed785c1f2fe3daf65b32d1a7992a583f4709234f17184",
   "renderer": "Remotion 4.0.529",
   "composition": "RoadmapFilm",
   "sources": {
@@ -26,12 +26,12 @@
     "src/scenes/Plan.tsx": "6321be3f395eb44595977366fd5bf3d3702f6ddb3d2a53907bab4ebe8a836ce7",
     "src/scenes/Risk.tsx": "848695e0be446fe29788d28a008b53f3eb73457ea72557abe0516160b3fabbe3",
     "src/scenes/Start.tsx": "f403a0834d8679ff9e4f07a5a5c45599a5a8f968e4da8e9ed8f59af9b4e94867",
-    "public/f01_light.webp": "a91b06330fc034d15fc8e00ac03876b376cd1131c20d154e6f0da845174b57e0",
-    "public/f05_light.webp": "cc0a28a7d3b04c4b366e1fae3c1801df8a4c63dbcfa464b93a111cb05b56cd5f",
-    "public/f15_light.webp": "a46f554b1867351dd21910cb9beaa9a0bc10ea5f92e37c0a707f29a3c9160d0a",
-    "public/f45_light.webp": "b223a4b5dd7104656348e8fc42936038d46e6f2db5dac0ea252a86e84cdd92cc",
+    "public/f01_light.webp": "81b7d996cc05295003e9589faf8483c9f7dd6653e34b1553577a6b8905e4421f",
+    "public/f05_light.webp": "9663db7323d49bffbfb900fc4f930bab948442779274d093564626d7c482a73d",
+    "public/f15_light.webp": "60a69915ce317e11494e789f0ec5effd5e7025a381c527d78f40862f41421c2a",
+    "public/f45_light.webp": "1fcdcac9b60f049eaf4028e27dc4f245f5c07d4d2be5d629fb8c3f11bbba855f",
     "public/f46_light.webp": "964e5b5f7274dbf0427ed8d904c8f3222ed7d2b79f0e8dfac5ad7c9860decd22",
-    "public/f47_light.webp": "6dbbbc83cc1771171f2c32551b3a3242b6eb058d2c0f83f0de2f2cc6712a4243"
+    "public/f47_light.webp": "33223746e06af94c2a0b435a7bf901e8be3967f1fd0dc3fe537c879eb149fbdd"
   },
   "buildSources": {
     "tools/build-remotion-video.mjs": "efaf99569e6110720463b21a237e22fb5c05222e5a245136c087d44c1d8e321e",
@@ -44,19 +44,19 @@
     "ffmpeg": "a90e3db6a3fd35f6074b013f948b1aa45b31c6375489d39e572bea3f18336584",
     "ffprobe": "5b592e56f87ff754d94dadf99f38b4d0fb7d463eb780b50e0ca061d668d0e3f7"
   },
-  "renderKey": "91cbf648530aec884ed362f959acc8dfb4f67aa692ad0b4f0de387b3d321434f",
+  "renderKey": "35cf79537b22aed83a00d74b7acbddb00254f5012ee58afeed5419da82adee75",
   "renderMode": "fresh",
   "renderOrigin": {
-    "version": "19.6",
+    "version": "19.7",
     "generatedAt": "2026-12-28",
-    "renderedAt": "2026-12-28T19:33:05.024Z",
-    "appSha256": "1b0b3321c9e3a9619e666c4455e3f8476c5fdc2ab2241b0c62a9124eb414841d",
-    "catalogManifestSha256": "07930367b1689940235df7e609567aef9a33a7f929912980176ab1e8558f49a3"
+    "renderedAt": "2026-12-28T20:35:28.365Z",
+    "appSha256": "4ab8fee1099ec5bd3d734c8c0dd9f5ed72ee506cadd87ce65b5b54073fa77daa",
+    "catalogManifestSha256": "1cc8cd606945eabba05ed785c1f2fe3daf65b32d1a7992a583f4709234f17184"
   },
   "video": {
     "file": "roadmap-demo.mp4",
-    "sha256": "807b868db757d0d9f7072da69880a18977c90bcf37d000bf9384071586e41c3b",
-    "bytes": 4894352,
+    "sha256": "d6506dd492e78aac80845deb3d0a88bcd9133e04d24ff0faf896126f5a895220",
+    "bytes": 4899491,
     "durationSeconds": 120,
     "width": 1440,
     "height": 810,
