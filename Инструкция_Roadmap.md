@@ -8,6 +8,8 @@
 
 Переводы уже в файле. При первом выборе EN или FR Roadmap распакует нужный словарь. Изменить язык можно и без подключения к сети.
 
+На стартовом экране откройте **О проекте**. Под карточками текущего выпуска нажмите **Показать историю версий**, чтобы прочитать о предыдущих изменениях.
+
 ## Как вернуться к своему отбору
 
 Если найденная задача скрыта фильтрами, выберите «Показать временно». Из карточки можно открыть доску. Чтобы вернуться, нажмите «Назад», затем «Вернуть фильтры». Постоянный сброс нужен только для работы со всем списком.
@@ -17,6 +19,8 @@
 ## Quick start in English
 
 All three languages work offline. The first time you select English or French, Roadmap unpacks that dictionary from the HTML file.
+
+Open **About** on the welcome screen. Select **View release history** below the latest changes to see earlier versions.
 
 On a phone, look for Settings and Archive below the search field. The background follows your theme. It stays out of printouts and exported images.
 
@@ -31,6 +35,8 @@ On a phone, look for Settings and Archive below the search field. The background
 ## Prise en main en français
 
 Les trois langues fonctionnent hors ligne. Au premier passage en français ou en anglais, Roadmap décompresse le dictionnaire correspondant inclus dans le fichier HTML.
+
+Sur l’écran d’accueil, ouvrez **À propos**. Sous les nouveautés, sélectionnez **Afficher l’historique des versions** pour consulter les versions précédentes.
 
 1. Ouvrez le fichier HTML et choisissez **FR** sur l’écran d’accueil ou à droite des archives. Sur mobile, touchez le code de la langue actuelle et sélectionnez **Français**.
 2. Explorez [la démo](app.html?lang=fr) et [le catalogue](catalog.html?lang=fr). Les modifications de la démo sont temporaires.

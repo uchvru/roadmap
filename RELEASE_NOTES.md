@@ -1,3 +1,18 @@
+# Roadmap v19.8
+
+29.12.2026 · Как мы проверяем изменения перед выпуском
+
+- **Точнее выбираем проверки для сайта.** Если меняется только текст русского анонса, проверяем его содержание, смену языка и вёрстку страницы.
+- **Меньше дублей в отчётах о проверках.** Сохраняем контрольные снимки и кадры с ошибками. В каждой группе проверок одинаковые снимки занимают один файл.
+
+Проверки сохранности данных остаются обязательными. В документации для разработчиков теперь можно найти требования по сценарию, модулю или имени функции и перейти к коду и проверкам.
+
+When only the wording of a Russian release announcement changes, we check the text, language switching and page layout. Each group of browser checks keeps reference screenshots and failure captures, storing identical images once. Developers can look up requirements by scenario, module or function. Data protection checks remain mandatory.
+
+Si seul le texte de l’annonce en russe change, nous vérifions le contenu, le changement de langue et la mise en page. Chaque groupe de tests conserve les captures de référence et celles des erreurs, sans doublons. Les développeurs peuvent retrouver les exigences par scénario, module ou fonction. Les contrôles de préservation des données restent obligatoires.
+
+---
+
 # Roadmap v19.7
 
 28.12.2026 · Автономный файл стал меньше, демо загружается раньше
