@@ -5,8 +5,8 @@
 <meta property="og:title" content="Возможности Roadmap">
 <meta property="og:description" content="Функции планировщика: описания и примеры на экране.">
 <meta property="og:url" content="https://uchvru.github.io/roadmap/catalog.html">
-<meta name="roadmap-build-date" content="2026-12-27">
-<meta name="roadmap-publication-date" content="2026-12-27">
+<meta name="roadmap-build-date" content="2026-12-28">
+<meta name="roadmap-publication-date" content="2026-12-28">
 <style>
 :root{
   --ink:#10182c;--secondary-ink:#42506a;--mut:#55647d;--line:#dfe4ef;--border:#b8c2d6;
@@ -45,6 +45,10 @@ h1{font-size:clamp(32px,3vw,42px);letter-spacing:-.035em;margin:28px 0 8px}
 .search{display:flex;align-items:center;position:relative;width:clamp(182px,15vw,218px);color:var(--mut)}
 .search svg{position:absolute;left:12px;pointer-events:none}
 .search input{width:100%;height:46px;padding:0 10px 0 39px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink);font-size:16px}
+.card[id]{scroll-margin-top:var(--catalog-nav-offset,120px)}
+.instruction-tools{grid-column:1/-1}.instruction-link{background:none;border:0;color:var(--link);padding:6px 0;min-height:36px;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.match-language{overflow-wrap:anywhere;color:var(--mut)}
+@media(pointer:coarse){.instruction-tools{grid-column:1/-1}.instruction-link{min-height:44px}}
 .search input::placeholder{color:var(--mut);opacity:1}
 .search input::-webkit-search-cancel-button{appearance:none}
 .search button{position:absolute;right:1px;width:44px;height:44px;border:0;border-radius:8px;background:var(--bg);font-size:24px}
@@ -297,7 +301,7 @@ footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size
   <div>Автор проекта<strong>Владимир Учинин</strong>Владелец продукта / Product Owner</div>
   <a class=foot-author-link href="mailto:uchv@ya.ru">uchv@ya.ru</a>
  </div>
-<div class=foot>Roadmap v19.5 · Владимир Учинин</div></footer>
+<div class=foot>Roadmap v19.6 · Владимир Учинин</div></footer>
 <script>
 function setPressed(btn,on){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');}
 function syncGlobalTheme(){
@@ -802,7 +806,38 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
         if (details) instructions.push(feature.description);
       }
       const full = [...Object.values(brief), normalize(instructions.join(' '))].join(' ');
-      return {card, details, brief, full, expanded: false};
+      const languages = ['ru','en','fr'];
+      const local = languages.map((lng,i) => brief[lng] + ' ' + normalize(instructions[i] || ''));
+      const note = document.createElement('p');
+      note.className = 'match-language';
+      note.hidden = true;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'instruction-link';
+      card.id = 'feature-' + card.dataset.n;
+      const links = document.createElement('div');
+      links.className = 'instruction-tools';
+      links.append(note, button);
+      desc.after(links);
+      button.addEventListener('click', async () => {
+        const lang = document.documentElement.lang;
+        const href = new URL(location.href);
+        href.searchParams.set('lang',lang);
+        href.hash = card.id;
+        try {
+          await navigator.clipboard.writeText(href.href);
+          button.textContent = {ru:'Ссылка скопирована',en:'Link copied',fr:'Lien copié'}[lang];
+          setTimeout(() => labelLink(),1800);
+        } catch {
+          window.prompt(button.textContent,href.href);
+        }
+      });
+      function labelLink() {
+        button.textContent = {ru:'Скопировать ссылку',en:'Copy link',fr:'Copier le lien'}[document.documentElement.lang];
+        button.setAttribute('aria-label',button.textContent + ' · ' + card.querySelector('.nm').textContent);
+      }
+      labelLink();
+      return {card, details, brief, full, local, note, labelLink, expanded: false};
     });
     return {section, count, label: count.textContent, cards};
   });
@@ -820,6 +855,15 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       for (const item of group.cards) {
         item.card.hidden = !matches(item.full);
         if (!item.card.hidden) visible++;
+        if (event?.type === 'site-language') item.labelLink();
+        const langIndex = ['ru','en','fr'].indexOf(lang);
+        const foreign = !item.card.hidden && query && !matches(item.local[langIndex]);
+        item.note.hidden = !foreign;
+        if (foreign) {
+          const terms = words.filter(word => !item.local[langIndex].includes(word));
+          const sources = item.local.flatMap((text,i) => i !== langIndex && terms.some(word => text.includes(word)) ? [['RU','EN','FR'][i]] : []);
+          item.note.textContent = {ru:'Совпадение в ',en:'Match in ',fr:'Trouvé en '}[lang] + sources.join(', ') + ' · ' + input.value.trim();
+        }
         // Открываем инструкцию только для совпадений внутри нее.
         if (item.details) {
           const show = !item.card.hidden && !matches(item.brief[lang]);
@@ -870,7 +914,17 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       target.scrollIntoView();
     }
   });
+  function revealInstruction() {
+    if (!/^#feature-\d+$/.test(location.hash)) return;
+    const card = document.getElementById(location.hash.slice(1));
+    if (!card) return;
+    const details = card.querySelector('details');
+    if (details) details.open = true;
+    requestAnimationFrame(() => card.scrollIntoView({block:'start'}));
+  }
   window.addEventListener('site-language', filter);
+  window.addEventListener('hashchange', revealInstruction);
+  window.addEventListener('load', revealInstruction, {once:true});
   input.parentElement.hidden = false;
 })();
 </script>

@@ -7,7 +7,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { basename, extname, join, relative, resolve } from 'node:path';
 import {publicUpdatePath,verifyUpdateAsset,historicalUpdateAssets,verifyHistoricalUpdateAsset} from './verify-update-asset.mjs';
 
@@ -137,6 +137,26 @@ function verifyFilmCatalogFrames(mediaManifest) {
 
 const allFiles = walk();
 
+// Only the isolated local stage supplies a previously verified digest.
+// Check the actual tree again after the builder has written its outputs.
+// Release and CI always validate both sections in full.
+function unchangedLocalSection(section) {
+  if (!localOnly || !process.env.ROADMAP_QA_LOCAL_SECTIONS) return false;
+  try {
+    const expected = JSON.parse(process.env.ROADMAP_QA_LOCAL_SECTIONS)[section];
+    if (typeof expected !== 'string' || !/^[a-f0-9]{64}$/.test(expected)) return false;
+    const page = section === 'catalog' ? 'catalog.html' : 'index.html';
+    const paths = allFiles.filter(path => path === page || path === '.quality/verify-public.mjs'
+      || path.startsWith('catalog-img/') || (section === 'media' && path.startsWith('media/'))).sort();
+    const rows = paths.map(path => [path, sha256(read(path))]);
+    if (sha256(JSON.stringify(rows)) !== expected) return false;
+    console.log('Сверены файлы и SHA-256 раздела ' + section + ' после сборки.');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // Pages publishes tracked files recursively. Keep its inventory closed so that
 // renamed exports and access notes cannot bypass filename or content heuristics.
 const privateNames = ['roadmap-mpv0.html', 'roadmap-online.html', 'roadmap-online-r.html', 'roadmap-online-n.html'];
@@ -168,13 +188,40 @@ if(inventoryVersion){
   process.exit(failures.length===0?0:1);
 }
 
+// A freshly published update is not yet in the historical list. Only in
+// local mode, verify its exact release pin and signature against the archived
+// clean app. Never use the modified working copy as the source of the pin.
+function verifyLocalPublication(version,path,asset) {
+  const service=resolve(realpathSync(root),'..','_Служебное');
+  const read=name=>{
+    const file=join(service,name);
+    if(realpathSync(file)!==file||!lstatSync(file).isFile())throw Error('Unsafe publication input');
+    return readFileSync(file,'utf8');
+  };
+  const registry=JSON.parse(read('retention-policy.json'));
+  const proof=registry.publicationEvidence?.[version];
+  const match=typeof proof==='string'&&proof.match(/^(reports\/review-\d{4}-\d{2}-\d{2}-v(\d+\.\d+)(?:-r\d+)?)\/(?:PUBLICATION|COMPLETION_AUDIT)\.md$/);
+  if(!match||match[2]!==version||!registry.publishedVersions?.includes(version)||!read(proof).trim())
+    throw Error('Missing publication record');
+  const report=JSON.parse(read(match[1]+'/final-validation.json'));
+  const archive='v'+version+'/';
+  const projection=JSON.parse(read(archive+'validation.json'));
+  const clean=read(archive+'roadmap.html');
+  const pin=projection.publicSha256?.signedUpdate;
+  if(![report,projection].every(item=>item.version===version&&item.completed===true&&item.passed===true&&item.status==='passed')
+     ||projection.schema!=='roadmap-public-validation/v1'||sha256(clean)!==report.sourceSha256
+     ||report.artifacts.find(a=>a.target==='public/'+path)?.sha256!==pin||sha256(asset)!==pin
+     ||verifyUpdateAsset(asset,clean).version!==version)throw Error('Published update does not match release evidence');
+}
+
 const publicRelease = parseJson('release.json');
 try {
   const updatePath=publicUpdatePath(publicRelease?.version);
   if(updatePath){
     allowedFiles.add(updatePath);
     if(localOnly){
-      verifyHistoricalUpdateAsset(updatePath,text(updatePath));
+      if(Object.hasOwn(historicalUpdateAssets,updatePath))verifyHistoricalUpdateAsset(updatePath,text(updatePath));
+      else verifyLocalPublication(publicRelease.version,updatePath,text(updatePath));
       pass('Локальный режим: опубликованный пакет неизменен, подпись проверена; новый код еще не упакован');
     }else{
       verifyUpdateAsset(text(updatePath),text('app.html'));
@@ -353,7 +400,7 @@ if (existsSync(file(privateManifestPath))) {
 // 3. Демо-видео и постер должны совпадать с манифестом и использоваться лендингом.
 const mediaManifest = parseJson('media/media-manifest.json');
 assert(Boolean(mediaManifest?.video && mediaManifest?.poster), 'Медиа-манифест содержит обязательные video и poster');
-if (mediaManifest?.video && mediaManifest?.poster) {
+if (mediaManifest?.video && mediaManifest?.poster && !unchangedLocalSection('media')) {
   const landing = text('index.html');
   for (const [kind, item] of [['video', mediaManifest.video], ['poster', mediaManifest.poster]]) {
     const path = `media/${item.file}`;
@@ -406,7 +453,7 @@ for (const legacy of ['demo.mp4', 'demo.webm', 'media/demo.mp4', 'media/demo.web
 const catalogManifest = parseJson('catalog-img/media-manifest.json');
 assert(Boolean(catalogManifest?.files && typeof catalogManifest.files === 'object' && !Array.isArray(catalogManifest.files)
   && Object.keys(catalogManifest.files).length && Number.isInteger(catalogManifest?.expected?.files) && catalogManifest.expected.files > 0), 'Манифест каталога содержит обязательные files и expected.files');
-if (catalogManifest?.files && catalogManifest?.expected) {
+if (catalogManifest?.files && catalogManifest?.expected && !unchangedLocalSection('catalog')) {
   const catalog = text('catalog.html');
   const entries = Object.entries(catalogManifest.files);
   const actualImages = allFiles

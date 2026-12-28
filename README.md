@@ -5,7 +5,7 @@ Roadmap помогает команде планировать спринты, �
 Один и тот же план можно смотреть в списке с календарём, на Канбане, в Скраме и на свободном холсте.
 План, архив и статистика готовности сохраняются в одном файле. Сервер не нужен.
 
-**Roadmap v19.5 от 27.12.2026.** Состав и результаты проверки конкретного
+**Roadmap v19.6 от 28.12.2026.** Состав и результаты проверки конкретного
 комплекта указаны в `QUALITY_REPORT.md` и `validation.json` внутри архива.
 
 [Демо](https://uchvru.github.io/roadmap/app.html) ·
@@ -13,7 +13,14 @@ Roadmap помогает команде планировать спринты, �
 [Инструкция](Инструкция_Roadmap.md) ·
 [Выпуски](https://github.com/uchvru/roadmap/releases)
 
-## Что изменилось в v19.5
+## Что изменилось в v19.6
+
+- **Встречи.** Выберите вопросы, которые требуют решения, и расставьте их по порядку. В повестке можно отложить пункт или отметить, что его обсудили. Статус задачи сохранится.
+- **Сроки.** При переносе полосы видно, сколько задач и вех изменят даты. Перед массовой правкой можно проверить отбор.
+- **Возврат в список.** Откройте задачу вне фильтра через «Показать временно». Даже после перехода на доску можно вернуться к прежнему отбору.
+- **Данные.** Сравните план с входящим JSON, разберите спорные строки CSV и проверьте защиту копии перед передачей.
+
+### В версии 19.5
 
 - **Французский язык.** Выберите RU, EN или FR на стартовом экране или справа от «Архива». На узком экране нажмите код текущего языка, чтобы открыть список. Словари встроены в HTML и работают без интернета. Задачи, комментарии и история остаются на языке автора.
 - **Изменения из Jira.** Нажмите «Обновлено» в шапке. Новые и обновлённые задачи собраны в две группы. В списке видны изменённые поля и отметки об архиве. Нажмите на ключ или название, чтобы открыть задачу, или на «Снять», чтобы убрать отметку. Это действие можно отменить.
@@ -21,11 +28,15 @@ Roadmap помогает команде планировать спринты, �
 
 ### In English
 
+Choose and reorder meeting questions. Marking a topic as discussed keeps its task status unchanged. Preview affected dates and bulk edits before you apply them.
+
 Open [the English demo](app.html?lang=en) or [browse the feature guide](catalog.html?lang=en). Choose EN to the right of Archive in the app to change the interface without reloading. The language setting stays in your browser. The app keeps task names, comments and project history in their original language.
 
 The Jira change list groups new and updated tasks separately. Select a task key or title to open it. You can clear a marker directly in the list and undo the change.
 
 ### En français
+
+Choisissez les questions à discuter et réorganisez-les. Marquer un point comme discuté conserve le statut de la tâche. Vérifiez les dates et les modifications groupées avant de les appliquer.
 
 Ouvrez [la démo](app.html?lang=fr) ou consultez [le catalogue](catalog.html?lang=fr). Sélectionnez **FR** à droite des Archives. Sur mobile, touchez le code de la langue actuelle et choisissez **Français**. Le navigateur mémorise ce choix. Les noms des tâches, les commentaires et l’historique restent dans leur langue d’origine.
 
@@ -207,11 +218,11 @@ HTML, остальные могут обсуждать план на общем 
 
 | Файл | Назначение |
 | --- | --- |
-| `Roadmap-v19.5-public.zip` | Сайт, демонстрация, каталог, медиа и документация. |
-| `Roadmap-v19.5-public.zip.sha256` | Контрольная сумма публичного ZIP. |
-| `Roadmap-v19.5-local.zip` | Чистое приложение, локер, инструкция и отчеты. Отдельная сборка по запросу. |
-| `Roadmap-v19.5.zip` | Локальный и публичный комплекты без личных файлов. Отдельная сборка по запросу. |
-| `updates/roadmap-v19.5.roadmap-update` | Публичный подписанный пакет чистой программы для обновления PIN-копий по кнопке. Личных данных не содержит. |
+| `Roadmap-v19.6-public.zip` | Сайт, демонстрация, каталог, медиа и документация. |
+| `Roadmap-v19.6-public.zip.sha256` | Контрольная сумма публичного ZIP. |
+| `Roadmap-v19.6-local.zip` | Чистое приложение, локер, инструкция и отчеты. Отдельная сборка по запросу. |
+| `Roadmap-v19.6.zip` | Локальный и публичный комплекты без личных файлов. Отдельная сборка по запросу. |
+| `updates/roadmap-v19.6.roadmap-update` | Публичный подписанный пакет чистой программы для обновления PIN-копий по кнопке. Личных данных не содержит. |
 
 Публикуются только публичный ZIP, его контрольная сумма и подписанный пакет обновления.
 

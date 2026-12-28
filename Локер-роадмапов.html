@@ -60,6 +60,7 @@ body .rm-locale button[lang][aria-pressed=true],#startupModal .rm-locale button[
   Будут созданы и заменены два файла: <b>roadmap-mpv0.html</b> и <b>roadmap-online-r.html</b>. Для первого нужен HTML из кнопки «Сохранить в HTML»; для второго — приложение и JSON. Рядом появится <b>roadmap-package-manifest.json</b> с контрольными SHA-256 всего готового набора.
  </div>
 
+ <p class=hint id=lockerSourceVersion role=status></p>
  <p class=pw-policy><b>Пароли не сохраняются.</b> Сохраните их у себя до сборки. Для каждого файла задайте отдельный пароль длиной от 14 символов или фразу из четырёх и более слов длиной от трёх символов.</p>
 
  <div class=batch-passwords>
@@ -730,7 +731,20 @@ function readInto(inputId,setter){
   try{r.readAsText(f);}catch(readError){finish(true);}
  });
 }
-readInto('app',function(v){appHtml=v;});
+function lockerText(ru,en,fr){
+ var lang=document.documentElement?.lang;
+ return lang==='fr'?fr:lang==='en'?en:ru;
+}
+function showSourceVersion(){
+ var version=appHtml && getLockedLauncherMetadata(appHtml).version;
+ var label=version?'Roadmap v'+version:lockerText('Версия не определена','Version unknown','Version inconnue');
+ document.getElementById('lockerSourceVersion').textContent=appHtml?label+lockerText(
+  '. Сохраните пакет отдельно. Для возврата откройте исходный HTML в прежней папке.',
+  '. Save the package separately. Reopen the original HTML in its original folder to go back.',
+  '. Enregistrez les fichiers séparément. Pour revenir, ouvrez le HTML dans son dossier d’origine.'):'';
+}
+if(typeof window!=='undefined')window.addEventListener?.('roadmap:language',showSourceVersion);
+readInto('app',function(v){appHtml=v;showSourceVersion();});
 readInto('data',function(v){dataText=v;});
 readInto('single',function(v){singleHtml=v;});
 
@@ -768,7 +782,9 @@ document.getElementById('go').onclick=async function(){
   }catch(dirError){
    lockerBuildBusy=false;syncLockerReadState();
    if(dirError&&dirError.name==='AbortError'){fail('Выбор папки отменён. Файлы не изменены.');return;}
-   fail('Не удалось выбрать папку: '+dirError);return;
+   fail(lockerText('Нет доступа к папке. Файлы не изменены.','Cannot access the folder. No files changed.','Dossier inaccessible. Aucun fichier modifié.'));
+   btn.textContent=lockerText('Выбрать другую папку','Choose another folder','Choisir un autre dossier');
+   btn.focus?.();return;
   }
  }
  try{
@@ -829,7 +845,7 @@ document.getElementById('go').onclick=async function(){
   }
   msg.className='msg ok';
   msg.textContent='Готово. '+(saveDirectory?'Оба HTML и файл проверки записаны и проверены.':'Разрешите браузеру скачать оба HTML и файл проверки.')+' Если публикуете обновление на GitHub Pages, добавьте к ссылке ?v='+token+'.';
- }catch(x){fail('Ошибка: '+x);}
+ }catch(x){fail(lockerText('Не удалось завершить запись. Проверьте оба файла и выберите другую папку.','Save failed. Check both files and choose another folder.','Échec de l’enregistrement. Vérifiez les deux fichiers et choisissez un autre dossier.'));}
  lockerBuildBusy=false;syncLockerReadState();
 };
 </script>

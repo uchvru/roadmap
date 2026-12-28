@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="roadmap-build-date" content="2026-12-27">
-  <meta name="roadmap-publication-date" content="2026-12-27">
+  <meta name="roadmap-build-date" content="2026-12-28">
+  <meta name="roadmap-publication-date" content="2026-12-28">
   <meta name="description" content="Планировщик для команды и владельца продукта. Сравните варианты спринта, проверьте сроки на диаграмме Ганта и сохраните задачи и решения в одном HTML.">
   <title>Roadmap | План команды в одном HTML</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 10h14M9 16h10M9 22h6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -319,6 +319,9 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.purchase-dialog .btn{transition:color .08s,border-color .08s}.purchase-dialog[open]{animation:none}.verify,.ship,.adjust input::before{transition:none}}
     @media(forced-colors:active){.adjust input{appearance:auto}.adjust input::before{display:none}.bar,.ship{border:1px solid CanvasText}}
     .site-locale:not([hidden]){display:inline-flex;align-items:center;gap:2px;flex:none;color:var(--mut);padding:3px;background:var(--paper,var(--bg));border:1px solid var(--line);border-radius:28px}
+    .tour-steps{padding:0 0 0 1.35em;margin:0 0 16px}
+    .tour-steps a{display:inline-block;padding:7px 0;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+    .tour-steps li::marker{color:var(--mut);font-weight:600}
     .site-locale svg{margin:0 6px}
     .site-locale button{min-width:40px;height:36px;border:0;border-radius:24px;font:600 13px/1 Arial,Helvetica,sans-serif;cursor:pointer;background:transparent;color:var(--ink)}
     .site-locale button:hover{background:var(--pale,var(--soft-fill));color:var(--link)}
@@ -363,7 +366,7 @@
       <div class="mast">
         <div class="brand">
           <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M4 12h14M4 17h6"/></svg></div>
-          <span class="ver">Roadmap v19.5</span>
+          <span class="ver">Roadmap v19.6</span>
         </div>
         <div class="site-locale" role="group" aria-label="Язык" hidden>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -423,6 +426,11 @@
         <div id="demo-video-fallback" class="video-help" hidden><a href="media/roadmap-demo.mp4" target="_blank" rel="noopener">Открыть MP4 ↗</a><a href="media/roadmap-demo.mp4" download>Скачать ролик</a></div>
       </div>
       <div class="tour-copy">
+        <ol class="tour-steps">
+          <li><a href="catalog.html#feature-23">Загрузите задачи из Jira</a></li>
+          <li><a href="catalog.html#feature-1">Проверьте сроки на диаграмме</a></li>
+          <li><a href="catalog.html#feature-5">Обсудите задачи на встрече</a></li>
+        </ol>
         <p class="intro">Покажите команде, какие задачи связаны. Если сборка затянулась, обсудите, когда начать проверку и кто ее проведет. Запишите решение в карточке.</p>
         <p class="intro">Файл ведет один человек. Чтобы передать работу коллеге, сохраните план и отправьте ему последнюю копию. Правки в разных копиях не объединяются.</p>
         <aside id="author" aria-label="Связаться с автором">
@@ -493,7 +501,7 @@
       <div class="wrap">
         <div class="sechead">
           <h2 id="product-roadmap-title">Как развивался Roadmap</h2>
-          <p><time datetime="2026-12-27">27 декабря</time> · В версии 19.5 появился французский язык. В плане выберите FR справа от «Архива». В списке изменений из Jira новые задачи теперь видны отдельно от обновленных. Чтобы посмотреть прежние выпуски, выберите месяц на шкале.</p>
+          <p><time datetime="2026-12-28">28 декабря</time> · В версии 19.6 можно собрать вопросы для встречи и увидеть, какие сроки сдвинутся вместе с задачей. Чтобы посмотреть прежние выпуски, выберите месяц на шкале.</p>
         </div>
         <figure>
           <div class="product-roadmap-tools">
@@ -715,7 +723,7 @@
     </div></section>
   </main>
 
-  <footer class="foot"><div class="wrap">Roadmap v19.5 · Владимир Учинин</div></footer>
+  <footer class="foot"><div class="wrap">Roadmap v19.6 · Владимир Учинин</div></footer>
   <dialog class="purchase-dialog" id="purchase-dialog" aria-labelledby="purchase-title" aria-describedby="purchase-note">
     <div class="purchase-head"><h2 id="purchase-title">Запросить рабочую версию</h2><button class="btn ghost purchase-close" id="purchase-close" type="button" aria-label="Закрыть форму">&times;</button></div>
     <p class="purchase-note" id="purchase-note">Форма подготовит письмо автору для обсуждения цены и условий. Оно откроется в вашей почтовой программе, отправить его нужно самостоятельно. Это не заказ и не оплата. Сайт не отправляет и не сохраняет данные формы.</p>
@@ -1000,6 +1008,12 @@
       attribute(document.querySelector('#demo-video'), 'aria-label', 'Roadmap video tour in Russian', 'Présentation vidéo de Roadmap en russe');
       bind(document.querySelector('#demo-video source').nextSibling, 'Your browser cannot play MP4 files. ',
         'Votre navigateur ne lit pas les vidéos MP4. ', 'nodeValue');
+      text('.tour-steps a', ['Import issues from Jira','Check dates on the timeline','Discuss tasks in a meeting'], ['Importer les tickets Jira','Vérifier les dates sur le planning','Examiner les tâches en réunion']);
+      window.addEventListener('site-language', () => {
+        document.querySelectorAll('.tour-steps a').forEach(a => {
+          a.href = 'catalog.html?lang=' + document.documentElement.lang + a.hash;
+        });
+      });
       text('#demo-video a', 'Download the video', 'Télécharger la vidéo');
       text('#demo-video-fallback a', ['Open MP4 ↗', 'Download video'], ['Ouvrir le MP4 ↗', 'Télécharger la vidéo']);
       text('.tour .intro', [
@@ -1070,8 +1084,8 @@
       text('.outcomes p', topics.map(([,copy]) => copy), topicsFr.map(([,copy]) => copy));
 
       text('#product-roadmap-title', 'How Roadmap evolved', 'L’évolution de Roadmap');
-      part('.product-roadmap .sechead p', ' · Version 19.5 adds French. In your plan, choose FR to the right of Archive. The Jira change list now shows new and updated tasks in separate groups. Choose a month on the timeline to see earlier releases.',
-        ' · La version 19.5 est disponible en français. Dans votre planning, choisissez FR à droite des Archives. La liste des changements Jira distingue désormais les nouvelles tâches des tâches mises à jour. Sélectionnez un mois pour voir les versions précédentes.', true);
+      part('.product-roadmap .sechead p', ' · Version 19.6 lets you arrange meeting questions and see which dates will change when you move a task. Choose a month on the timeline to see earlier releases.',
+        ' · La version 19.6 permet de classer les questions à discuter et de voir les dates affectées par le déplacement d’une tâche. Choisissez un mois pour voir les versions précédentes.', true);
       attribute(document.querySelector('.product-roadmap-range'), 'aria-label', 'Visible dates', 'Période visible');
       attribute(document.querySelector('.product-roadmap-month'), 'aria-label', 'Go to month', 'Choisir un mois');
       attribute(document.querySelector('.product-roadmap-scroll'), 'aria-label', 'Release timeline', 'Chronologie des versions');
