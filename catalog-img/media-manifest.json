@@ -1,10 +1,10 @@
 {
-  "version": "19.8",
+  "version": "19.9",
   "generatedAt": "2026-12-29",
   "capture": {
-    "sourceSha256": "92c3cf0de93765f391ccf5a77eac9d6f5e7e4fbdae1acbd9e383bb52102f8be2",
-    "appSha256": "a7e70572a12e18e1159a577dc0a604e18b60e995ac26396c44c6ebb6b052f093",
-    "receiptSha256": "c623a532dcba032b0167c7ba1740bb21314ae7d1493b18bcd368fbd38cd6241b"
+    "sourceSha256": "b073a7b09c1ab82e87af880c9c7bb211d7c48855a2b2929b0930cb88549e466a",
+    "appSha256": "cd77cbc61f21b41fa63da9ad2cdf783db68b1eadaa033b4f160a265136d5ce6e",
+    "receiptSha256": "e4f627525f4606701dce60dff1a63133b9a6015370782614ff119fe6ad5c3fb3"
   },
   "source": {
     "kind": "synthetic-demo",
@@ -21,412 +21,412 @@
   },
   "files": {
     "f01_light.webp": {
-      "sha256": "e140ac5f29aaed15828986de3ecd3ed652d86047bacfba9588faae31c1f7dc73",
+      "sha256": "21e6473f2798a067688c6ba6b0e084add8f17dc503282f8260c59bfb1a458985",
       "width": 1440,
       "height": 913
     },
     "f01_dark.webp": {
-      "sha256": "c4de0650a39ece8ab5e6a7967ee90008cdcd93f1cc430f97771f1195aca83acd",
+      "sha256": "cffdb67935fb1fd9798209cd8c2e7a5ecd76b9258e9c40076cbfa658c1977412",
       "width": 1440,
       "height": 913
     },
     "f02_light.webp": {
-      "sha256": "f3128de98a632628bda048711e4edb0f3e0b21ee525e231203ee2a42c2a2ee54",
+      "sha256": "3202a1d98fdc447cff62d01b0a299ac27cbfb873e728b6fdf1dfc78c00ddf07b",
       "width": 1440,
       "height": 913
     },
     "f02_dark.webp": {
-      "sha256": "a10db61bfad6c9f16ea06c5d60505f5cbd081689f91d5bc47000e21a6f2944b9",
+      "sha256": "cdc852631ad3808e172800b85659513817659109dc7c2a7245b79d2cdaf998a9",
       "width": 1440,
       "height": 913
     },
     "f03_light.webp": {
-      "sha256": "da6245f5f5fa9d741efdc58c198486d0f4cba81f7d48695c891b9cc193e7a61c",
+      "sha256": "a97e8d45c45af36ecc13d14029d4a717b402972f392f2a3b7754d497137dcfe0",
       "width": 1440,
       "height": 913
     },
     "f03_dark.webp": {
-      "sha256": "09de940dcdf190cf798fe0522b2aada82fa3c666cf39c96d7c2296b32a073701",
+      "sha256": "f4d0e8e2d4dedaacf79198ce0bde8c7fcd1c97b34a7e414c17bf3b56cd0b0d69",
       "width": 1440,
       "height": 913
     },
     "f04_light.webp": {
-      "sha256": "251772c80003f7d40a8531660131a550a827d0603a0d0ff5e5beb45dd6002dab",
+      "sha256": "9471d2dbce6b471f4930885ed29e66e6ff3b056872f6867a165f09c3a9fcb82c",
       "width": 1440,
       "height": 913
     },
     "f04_dark.webp": {
-      "sha256": "7c083f332820f937436b9a612e2614ac9bbe561439b34cfa7afacb26ed513adf",
+      "sha256": "7a3bdd74875c69974cbda52b1400980006c40a8b1eb84d9cca62603e46c74d1a",
       "width": 1440,
       "height": 913
     },
     "f05_light.webp": {
-      "sha256": "91cea1a33a333c0b47158c27328e4be48f1a68406069f87e64447792cd277afc",
+      "sha256": "284aea677530afd3790a855cf33bb03f4bf1143e48bc964dcc7cfa7b1b4e4be6",
       "width": 1440,
       "height": 913
     },
     "f05_dark.webp": {
-      "sha256": "9aead7e1ed8a34f8c0a67a94fb73ffae5c5fa8c2382661f70795ea8cc7cf656e",
+      "sha256": "c1ce7348dd4749debd018da5f515174f4afe072b8016a51233f3fbd80c7ec4f4",
       "width": 1440,
       "height": 913
     },
     "f06_light.webp": {
-      "sha256": "cfbf447c0e0d3e971a3fc61a8412c70d4b96887968327a51d2e122ca6ed49b0a",
+      "sha256": "fb900b6ce9191f12cb93d820d4c91a28b4201c502c5ba0a84c16d87905f54585",
       "width": 1440,
       "height": 913
     },
     "f06_dark.webp": {
-      "sha256": "16b43c744c04eb54790d00120eb7f52fb872844fd7c4c7c116b4f53acfc1023d",
+      "sha256": "642e2073d8328db9684744caa9f12788b23a4fbc3edab93894e9b84501962ac6",
       "width": 1440,
       "height": 913
     },
     "f07_light.webp": {
-      "sha256": "49749e8a3e211fdfda2853e3fdeea2cf6d429034e428a51eb398119ef6e5f2e3",
+      "sha256": "52f246f1d72e9bb973066c0ca98f5142b7d0c4c01c3b429cbd9aafda32214949",
       "width": 1440,
       "height": 913
     },
     "f07_dark.webp": {
-      "sha256": "8ccffabca08d0456c94c7d9128f701009dde20e047159755af67c5d818425606",
+      "sha256": "40cb335485d0a0438dc32d1f102829aab016e6d46fad8bfa8306b1d6320f43bc",
       "width": 1440,
       "height": 913
     },
     "f08_light.webp": {
-      "sha256": "dc7fa3be0e9ee0543105f0348d99f10194ceaabb770f83518c71209d1cbb1e17",
+      "sha256": "98f6580892d582b4aa89e3130b64a9c07e2251405b64b27c54e78f4de4ff8e40",
       "width": 1440,
       "height": 913
     },
     "f08_dark.webp": {
-      "sha256": "6a673d2b3023886982f5a3ac68d94f724894bac4fe19a0abf123cdf54f514876",
+      "sha256": "aa7b5e8214de18db1dd71da6b6c396681477cd19242976a176c6afff6120f023",
       "width": 1440,
       "height": 913
     },
     "f09_light.webp": {
-      "sha256": "a9730c5f39933ec37331692d9606f8a2fa9f28ae7d262d1bb0f51a09a3963be3",
+      "sha256": "28b94b82bf87a2954e5c0b6db1ee4fdddc46a7394a2b9ae21879934f16351d57",
       "width": 1440,
       "height": 913
     },
     "f09_dark.webp": {
-      "sha256": "0a7fc3c91802590c1f2b59c1733bf8f4543c891f22021adef4df403421eb838f",
+      "sha256": "7b486502b0d2e7286283c26d137650f2d28836332be91d4e20cb3d25f2ca536c",
       "width": 1440,
       "height": 913
     },
     "f10_light.webp": {
-      "sha256": "55675c9fed1f54df3a3fc01e32c012a906ed3283105992d05f68d0c49b47374d",
+      "sha256": "7592401f73f27ad2e84cca080b4acf2b9b4aa2a04d1934c0f586abb40e5cbf37",
       "width": 1440,
       "height": 913
     },
     "f10_dark.webp": {
-      "sha256": "e0e71fe43a7fb30f1c99300c58ff5073b96f24e751c45892b967f5525bbc9ecb",
+      "sha256": "dbad74ffc475cd11a6d5947f93a0ddacdc26b2328ea1d4b0cd6f6fd8631ed01a",
       "width": 1440,
       "height": 913
     },
     "f11_light.webp": {
-      "sha256": "363a5be152da4ce3ff0030fa40872317505701de0732757b0c29881fc5f77caf",
+      "sha256": "3ad1db4c6f2ad197ec6b650a324f52743b5d1632d674252fb8cb444d273e7b1b",
       "width": 1440,
       "height": 913
     },
     "f11_dark.webp": {
-      "sha256": "2a8357e187de51b31030cf7017283ffa5cf3715c6b59b87691fea31d72e7869b",
+      "sha256": "3af61160f50b099a51152d8a541a215f9fa9ec0f8e3ed201a580529c62146cc1",
       "width": 1440,
       "height": 913
     },
     "f12_light.webp": {
-      "sha256": "7f4061c580165d8b666b1e8bf88350515540ffe299aaa72a0f13ac28567757bd",
+      "sha256": "7463878ad4a63883dc721461f889152f81d62fb9e4a82e87e02842572389ca41",
       "width": 1440,
       "height": 913
     },
     "f12_dark.webp": {
-      "sha256": "db8677ccf344d83af540c616732679ddd9fdf21ebef688b329430713cfca289b",
+      "sha256": "0136c1ac4cf90f52ce5522c0c51d56dd0131fcbf45eaa8e4568704822441de0e",
       "width": 1440,
       "height": 913
     },
     "f13_light.webp": {
-      "sha256": "0f6cd853de97e611d910c28ee380dd2c56a5da827b01a964bbe9491ee11c6ea7",
+      "sha256": "e3e1198b1746cbd65eb2a9adca4ab771421059acebd020a64a7691a94a366b36",
       "width": 1440,
       "height": 913
     },
     "f13_dark.webp": {
-      "sha256": "8ddc1b5f6bdc8eb4c257f117d3ca2a2d3b3b8bda9cede19f5e4b822e3849eb09",
+      "sha256": "23dc90a3ed8f55f908d2865fb7811efcc8f95476124a986eb16cb0263e7c64e3",
       "width": 1440,
       "height": 913
     },
     "f14_light.webp": {
-      "sha256": "71377abd075649185a319f94ac5a0ece5efd907ede62d7cb5fcca41d20e1bbfa",
+      "sha256": "7d8da3af57f58948e46b6f5ccb798105ae79fc921ca236e2bbe82aa95d911324",
       "width": 1440,
       "height": 913
     },
     "f14_dark.webp": {
-      "sha256": "9fb3f23fd1e495952b89a2bbaad60233963e7413bfc13a3c75299fb39efd88b3",
+      "sha256": "a3af73da3a27c3dc73d939a64c2f88b696507b4566c44e3c6dfd029f1dfcc764",
       "width": 1440,
       "height": 913
     },
     "f15_light.webp": {
-      "sha256": "4cf93d09b828fe9159df2144b75dcd2a611eb43baa55f861c37f87929752bd9f",
+      "sha256": "d4af4061b03353fbecdaeffa3b3dd099a989c286506d60ca64429fa0039516a4",
       "width": 1440,
       "height": 913
     },
     "f15_dark.webp": {
-      "sha256": "3492c79acfa1a1961379492b4be5f1e36ea38be6684db3cad431aea313ca22f5",
+      "sha256": "86ac6c1e3692f3902ca1daae3d4d0e57d516149a940881541f900bfc251be208",
       "width": 1440,
       "height": 913
     },
     "f16_light.webp": {
-      "sha256": "d6c5f347f88bdf3eccc7bc2dea8e82bf95fb015d56f1b5d447cfcd4dae6cf4fb",
+      "sha256": "49d136d1d40bb7e47109e1e35b0d845b8c4b6ad9c39c2262e5eb7481a08633d6",
       "width": 1440,
       "height": 913
     },
     "f16_dark.webp": {
-      "sha256": "e1c8e404dbefc5e3792fa506c330abc67fb5cf93f05aaf52b329a347848d3dd6",
+      "sha256": "a911699063483ed4d93dfa192c333fa0b0bf3495c4652248761cc9281fbd4f22",
       "width": 1440,
       "height": 913
     },
     "f17_light.webp": {
-      "sha256": "63232fe32b6edb81ab298fa6682bfe7874a5772dae68a9987d854b5ccac679b0",
+      "sha256": "b0ef1d7a8d7fa967339231380e0bf46d97dc7b24d73d6f185a071213263d11d9",
       "width": 1440,
       "height": 913
     },
     "f17_dark.webp": {
-      "sha256": "dd734cd377385cd1c6dc39b78d119c8375e2a629c03a771ab11b9cfd122ab3d3",
+      "sha256": "666cc6235be42b5a8e94ce545b2c3630c891d990719dedaf9848243f42eaec7a",
       "width": 1440,
       "height": 913
     },
     "f18_light.webp": {
-      "sha256": "9dcf99e94856e264ccdafdbc6fb59687aca91f3fe6cf2a5e447b1598b601d577",
+      "sha256": "1849ea58757fc7e21f7bd24c60bab2c5a656a1981247d9b06e12568e4d6e109a",
       "width": 1440,
       "height": 913
     },
     "f18_dark.webp": {
-      "sha256": "444e2fcc518b4e1c843a36e1260e136c6a97785f2e69dd33abb7332c7804bf2d",
+      "sha256": "e54d7387ad20c86b744d419cdf72b34cda6d56951d7c85f0f4eee5e51ca29f06",
       "width": 1440,
       "height": 913
     },
     "f19_light.webp": {
-      "sha256": "469b833102c63ac7c4ecdd1f917d81e1cb7cafbefdfc902da60a4d1988bacbba",
+      "sha256": "ff8a6cf7a20cb4a935a9e358ff9c9cca162daef574104bf48a409361dfac4e17",
       "width": 1440,
       "height": 913
     },
     "f19_dark.webp": {
-      "sha256": "876dfa9a6f7651f1c7f7324e71a548c92e136cb8cc1216630c13f724e2e550e8",
+      "sha256": "2cf16a1a25aa492f23b471ff3cede0ce65d0eb707933df6bb133292c33d9cc65",
       "width": 1440,
       "height": 913
     },
     "f20_light.webp": {
-      "sha256": "b63a9c503a275469e2d8481fe5ca36080ac000b7708bf449d1f316e444e95dd7",
+      "sha256": "13812f7486dec604fb42f4b0361ff4aaaadbf59d83e889f0ab5d91b1bcb243d4",
       "width": 1440,
       "height": 913
     },
     "f20_dark.webp": {
-      "sha256": "ed41d50d45285ce0db0ee52e960492aac89f8cad1ec4d9b46246a2173323e35f",
+      "sha256": "993911ced82032b62f2e10920ce068cc0e1e055493036000073c3a6f7d7c3cce",
       "width": 1440,
       "height": 913
     },
     "f23_light.webp": {
-      "sha256": "631b9c39eaf2fd4cc98cd48f4dec62f98d25f81e7cea7aad48b7504c79d7234c",
+      "sha256": "0f6cf9db4b4cc372c8ccdea104cdc542388473795ec9e5067f304a3daf1cb972",
       "width": 1440,
       "height": 913
     },
     "f23_dark.webp": {
-      "sha256": "0ccca5167dab17b7d844a8f45820f53faefe6d9506302cdf5ff7e0fb5df26a5e",
+      "sha256": "0919bbf5491007f48a7f04d8bebbbcc6cfbd1d5eb0dad74a1fecd892c5a414fa",
       "width": 1440,
       "height": 913
     },
     "f25_light.webp": {
-      "sha256": "b34935346a51b6f93421b5357f0125d075e4b82c53aca0b6ee52e0461107a271",
+      "sha256": "e8cd89d33e594b09b3540d0153071058ee0db0276e25043ce555cd15fd284c39",
       "width": 1440,
       "height": 913
     },
     "f25_dark.webp": {
-      "sha256": "eb4f732905e7c2dd5d0af718dcbdc5be39724ead95aad0d984be9c393d9af9a8",
+      "sha256": "f0def04928d86c0fe5f56c82df0308f790c01d4c68abe744933836c09e80184c",
       "width": 1440,
       "height": 913
     },
     "f26_light.webp": {
-      "sha256": "c9ab01a5725cbec87c24940ed2af93e59cc16118338fbf2a9c8c1489576b3840",
+      "sha256": "6bc485be61c13d6d888255122ebeeb39ac9889d81424ad59ca13d84127e65a48",
       "width": 1440,
       "height": 913
     },
     "f26_dark.webp": {
-      "sha256": "8918e7714517f9604307c4bb1ca4ec70b1b45d7e4ccd8e1e6afbef1321b44180",
+      "sha256": "0c31edcb8ac6d1940c1f9a8af5f82ccdcf89e0d7c4b322634897d7c53429c399",
       "width": 1440,
       "height": 913
     },
     "f27_light.webp": {
-      "sha256": "281ced4eef90f22f83bfdf69d929107f147346a21e43398cb4f35084738d2dc8",
+      "sha256": "2180c66fd4b442093fcb4f44329c7700ed91b254c4d1a6ccf82a74d3238d7374",
       "width": 1440,
       "height": 913
     },
     "f27_dark.webp": {
-      "sha256": "df7f304333a6182a3ad189182d6591f8a992a5e3aee60118d76a1b4b815331e4",
+      "sha256": "8daa7ae0fc87af8e8b582ccafd9be319cb23386a2d825abea7aa1e247a5c8c65",
       "width": 1440,
       "height": 913
     },
     "f28_light.webp": {
-      "sha256": "5516e212bda6a31a4bea55d6992374fcd751baeaaa087c0af5669ca6b67974bf",
+      "sha256": "0d6d432061baebd779492ba5d7f7cc50ae2b112000e80c59bae97137a9817a3b",
       "width": 1440,
       "height": 913
     },
     "f28_dark.webp": {
-      "sha256": "49c07ce8b288c9579d167f03de9ee8f8f5f107b5c7a8c3ab8dd306119b2f0613",
+      "sha256": "32acc368400c42d43529256437ed0b9d0a7f16a927140290f775ddd756a94f60",
       "width": 1440,
       "height": 913
     },
     "f29_light.webp": {
-      "sha256": "23ac1500847e537248ec69f57ef215f1dc1708bae863c4a6ea82aebedf2fa0d7",
+      "sha256": "2799f8e1a2b8bac898e061302a144e38a1823822a33475daf56fffc83cad38de",
       "width": 1440,
       "height": 913
     },
     "f29_dark.webp": {
-      "sha256": "8c46bb9d723ceb5cfbdd35d566e784eaf56a4c10f522f92c38940246347089a5",
+      "sha256": "f0fb4d963b0240b298bdce76a48d219f74a988d0702684fd56edbd1bfca4bc2b",
       "width": 1440,
       "height": 913
     },
     "f30_light.webp": {
-      "sha256": "5899e50df73896009ca9f11305bea0fa8f76bfe9166936c9094675e715cc7f89",
+      "sha256": "3eb639790875cdb86fa76705985e9d0d78c63f31f9beb6bbcd9321c6a3bb788d",
       "width": 1440,
       "height": 913
     },
     "f30_dark.webp": {
-      "sha256": "12cc2fa4d018f5b01393c9553d8bd5ff2d06358a0268aae24e562b77263bb82c",
+      "sha256": "ffeb37e1b8efaa6567bfe64b00a3e2ad3a7e03481799b817869cd12f05a0804e",
       "width": 1440,
       "height": 913
     },
     "f31_light.webp": {
-      "sha256": "3119af6d1f10ff11bddd2efe98249bafb5b4257a89ad651096340deeb96128a6",
+      "sha256": "d66879c13be7970aa131786eece6b2645c6b6ff14974964da2e0782a4a00a510",
       "width": 1440,
       "height": 913
     },
     "f31_dark.webp": {
-      "sha256": "70912adbe9fb5a7768e17c98a6a217354a20602c762d220337ab479bda53d536",
+      "sha256": "c01ffc417ce3540f1ec1ec46a3ead5c4dbc0f900ffaf2b1e72e4451d2b476cfd",
       "width": 1440,
       "height": 913
     },
     "f32_light.webp": {
-      "sha256": "4fed211324dc791bcbcbaa3ef6859fb46acbdaa035f5cb2ac90806734093fb4a",
+      "sha256": "1d1b2b086ecd539bafa4da5936aeeaf14957e27f5ab4e74ff2a9e785638b67ac",
       "width": 1440,
       "height": 913
     },
     "f32_dark.webp": {
-      "sha256": "570e0a67e8e70f1ef7d02946c8e36a00e0efa5a0e65dda9e9e457e00f9359dd3",
+      "sha256": "8423a1a9cb3c1939ec96dc98ed3d05a498cae155fd8b13f068fea35aa9c7e354",
       "width": 1440,
       "height": 913
     },
     "f33_light.webp": {
-      "sha256": "14ba50469bee927a8897786e4f93b149043cbb92847c2e03b16de776aeae9aef",
+      "sha256": "2d30e2ce58ac2801abf3ece06eaa4fbf4746369d39e7ab57ca7cc9e01c0a4f58",
       "width": 1440,
       "height": 913
     },
     "f33_dark.webp": {
-      "sha256": "55f5a9ff6a24a19b325b6ae739346fdf2e78fd26d732cae6a0654721cfc65802",
+      "sha256": "4962eab98ced985c4d9d744b9647a92c27eeef441dbec4e7dbf74102968dc7fb",
       "width": 1440,
       "height": 913
     },
     "f34_light.webp": {
-      "sha256": "ab950602f3b253ff6c23a3aaa6ad266fb2ed6877140270544e68ad2b67507d71",
+      "sha256": "369a6d946ecc7062c2eabe96f1b334dba0a9f2e2a5db9746e9579c0458b7f63c",
       "width": 1440,
       "height": 913
     },
     "f34_dark.webp": {
-      "sha256": "07f19439cb0b4afc2317fd6f6bca4d7804b8b637d48b0cdb5db9a9edec3ecdcc",
+      "sha256": "6ac21989a9104dd5e0c75415b078ebee4d898bcb46b5f6df2a2808652f98be39",
       "width": 1440,
       "height": 913
     },
     "f35_light.webp": {
-      "sha256": "f06647fca9a0f377046dba40f9968e23ce1303faf6bc61269d8cecfa1b441bcf",
+      "sha256": "4bf55220ce1650c36a920339a320418c5e3570c32defea780e5b50f89545993c",
       "width": 1440,
       "height": 913
     },
     "f35_dark.webp": {
-      "sha256": "2599938526c6d003af4a46977bd1d921567690811513f8adc17418763cbaabac",
+      "sha256": "bb7e50f0291721fce105276d6532754da67c57805c996e26cf96e3d76cd213a2",
       "width": 1440,
       "height": 913
     },
     "f36_light.webp": {
-      "sha256": "03159bb030b32639c6213264494441b4403e524b66fdd9e7b5f08e091c6b7d43",
+      "sha256": "0e857c74d54d15536ee74c17a65674fb46877f5f9df56c786fc33733bdac0d64",
       "width": 1440,
       "height": 913
     },
     "f36_dark.webp": {
-      "sha256": "c36a6849b6f40d1f1c650f3e99b6f7419d82102a7feff26ee4966c565da0b0b2",
+      "sha256": "36f57967f95a38eae850b0e2b7a65acd97a9b7a8abeec194ca490e01e9990d13",
       "width": 1440,
       "height": 913
     },
     "f37_light.webp": {
-      "sha256": "17801ca5f4ce38560f06d205dbfff1b6324da32a8261f4c23e29448b345b2849",
+      "sha256": "c14fc4341a1966d31109a85afbc05c8bf3bdb985613acb1b5ab98dcf594f48bf",
       "width": 1440,
       "height": 913
     },
     "f37_dark.webp": {
-      "sha256": "cd2c4968d93489757610d54ae45cb9cbd07d2a0cad8d5dbc255186ab9379fb31",
+      "sha256": "08eebe71c98cbea74fd336f1a08e6a18c469939025c42e050ab4830541073156",
       "width": 1440,
       "height": 913
     },
     "f38_light.webp": {
-      "sha256": "1040c3e585f4e58bf56bcd712d2480d4af0f9182729bb686d6ef0952f423084c",
+      "sha256": "ee8fdbfdaae0e5f38eff871b87d8ca5a760049a4114043031ee5997e4531f7f7",
       "width": 1440,
       "height": 913
     },
     "f38_dark.webp": {
-      "sha256": "ac99deaf4bc7aa7942b3dbe1718ad7a11534eee3515f6712ee1c290517f1557f",
+      "sha256": "6b32b4379a9416adfe47b93c631ecee45d0b29178aaf4752f3d6a60843a1e4b5",
       "width": 1440,
       "height": 913
     },
     "f39_light.webp": {
-      "sha256": "84594bf074a1cabe7a713da0835018641cbb782ad7901300a04327296238a33f",
+      "sha256": "c1fe36708f0826995b8e80bbf8ca569c694c6433ab5b730b266dc50ace01fddf",
       "width": 1440,
       "height": 913
     },
     "f39_dark.webp": {
-      "sha256": "a7a9032e350c6b364bc7fbbec57632b8839d3d62eec428046f600e9d99afc4d5",
+      "sha256": "6879c0949a6174010dc8213fd24f7fee87a04b87441f639e8b8a7068b0905b17",
       "width": 1440,
       "height": 913
     },
     "f41_light.webp": {
-      "sha256": "68f0d3069f9871d38f24d0bc5fa3e2491a5c39556e24ec7023782a3f32568f65",
+      "sha256": "808423e1ce5aa5ae77ab926d00609dec8207f5be62530a9f2199fd3b89194ec2",
       "width": 1440,
       "height": 913
     },
     "f41_dark.webp": {
-      "sha256": "9a24b39cbf996cbb023a5e31aeb5e44f31da9f259a132e8b04965e2b8696b0e0",
+      "sha256": "818aa0f99a40610603ec43466d69680d8e87ab0efda268a8b63086ad2459a17f",
       "width": 1440,
       "height": 913
     },
     "f42_light.webp": {
-      "sha256": "7d860976a9c84b4d988d364eaacb59fbe71a3b4e3e8105faf1f176a4414bf933",
+      "sha256": "fd97a2d7e3cf9e7dccdd3e661825cbf03c26b00e0fe316ebb8fb9dd194d80cc1",
       "width": 1440,
       "height": 913
     },
     "f42_dark.webp": {
-      "sha256": "36c1bcf742419d79513be23f3efee4ba2ec139e16676a61a0f09eda76f829a1b",
+      "sha256": "b3e5125d20d71fc519df5ccf63d2c0582ae4df1e579c7afe2eba6f9637957762",
       "width": 1440,
       "height": 913
     },
     "f43_light.webp": {
-      "sha256": "753009a4e30edca596116c05420833b6f5635e1e19676f68285bdd2ce3876a18",
+      "sha256": "95d4fdb327499203079638bac902e5626504895c7fa1895c53f4a1ccb581e80e",
       "width": 1440,
       "height": 913
     },
     "f43_dark.webp": {
-      "sha256": "3e112c0fdb97c31e092a88c33d0eed8df333e7ef4a2c64cfced64e37caf70e62",
+      "sha256": "29d93988124105a9df11f80a0787f8fcc31404a9fcb13a027b6af4de4e0b349d",
       "width": 1440,
       "height": 913
     },
     "f44_light.webp": {
-      "sha256": "cc7c04b860afcccf7a26b6b6bcec8eb6c487f8b76976e5455fcfb93fd3d29a1b",
+      "sha256": "d4ae4063d49a68eca6cf5832ba8ebe2b65e26bc3f6ce3cc4df87dc1c8c9643e4",
       "width": 1440,
       "height": 913
     },
     "f44_dark.webp": {
-      "sha256": "1c7e70b9c2f2b82038e6c1df6fbfbce459a8af98202fe1476b96cedc49350b68",
+      "sha256": "0b254a35f27ff7e639eb4bd1fbb79d0a08ec2d3be3412e65a787dff1b5385923",
       "width": 1440,
       "height": 913
     },
     "f45_light.webp": {
-      "sha256": "30032be59eced5e88155da9025a88c9752de477c4bf41c1be516c7ae164803f0",
+      "sha256": "dd82e5634ae0781ec1ae17d281083d0acef193b2801887e27a4ae68c3fcb7458",
       "width": 1440,
       "height": 913
     },
     "f45_dark.webp": {
-      "sha256": "38d84be88337faca8d89009bd67cdb04bdc6db892d2d157239e5d4c42063837e",
+      "sha256": "237d43034d3e55f2937bb1ac75d31dde741178d04ce439f1c7b53912f3d2bdc3",
       "width": 1440,
       "height": 913
     },
@@ -441,12 +441,12 @@
       "height": 913
     },
     "f47_light.webp": {
-      "sha256": "d6ac1f7c18fef046f533d117de494249a24d705a9f9881fc0cf5c671d33f13a1",
+      "sha256": "e7690452c1e333be4f09d374877927336d5637d2b5b24d3aba892c2701095528",
       "width": 1440,
       "height": 913
     },
     "f47_dark.webp": {
-      "sha256": "e8a37248f02be06f91ff8e2e0f01313a303b23cd5cdf5d15590e507b0ec811ea",
+      "sha256": "85aa405d390c4b5c0405e0b4272affd7f24292b57b40a343fd7259faf4c2f2e3",
       "width": 1440,
       "height": 913
     }

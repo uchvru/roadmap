@@ -148,6 +148,38 @@
     .catcta p{margin-top:10px}
     .closing{background:var(--pale);padding-block:52px}
     .foot{font-size:14px;color:var(--mut);padding:26px 0}
+    .evolution{list-style:none;border-block:1px solid var(--line)}
+    .evolution li{position:relative;display:grid;align-items:center;grid-template-columns:10rem minmax(0,1fr) 6rem;gap:clamp(24px,4vw,64px);padding:20px 1.5% 20px 32px}
+    .evolution li+li{border-top:1px solid var(--line)}
+    .evolution li::before,.evolution li::after{content:"";position:absolute}
+    .evolution li::before{left:7px;top:-1px;bottom:0;background:var(--line);width:2px}
+    .evolution li:first-child::before{top:50%}
+    .evolution li:last-child::before{bottom:50%}
+    .evolution li::after{top:50%;left:8px;transform:translate(-50%,-50%);border:2px solid var(--link);background:var(--pale);width:8px;height:8px;border-radius:50%}
+    .evolution li:first-child::after{background:var(--link);border-width:4px}
+    .evolution .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:.875rem;font-variant-numeric:tabular-nums;color:var(--mut)}
+    .evolution .when b{width:100%;color:var(--link);font-size:1.0625rem}
+    .evolution h3{line-height:1.25}
+    .evolution p{margin-top:5px;max-width:68ch}
+    .evolution svg{width:100%;max-width:84px;justify-self:end;fill:none;stroke:var(--link);stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+    .evolution .accent{stroke:#04775e}
+    .release-calendar summary{color:var(--link);justify-content:flex-start;padding-block:20px}
+    .release-calendar summary:hover{color:var(--ink)}
+    .local-plan{background:var(--pale)}
+    .local-plan dt{font-weight:600;font-size:1.125rem;line-height:1.35}
+    .local-plan dd{margin-top:5px;color:var(--body);text-wrap:pretty}
+    .local-plan dd+dt{margin-top:20px}
+    .local-plan .safety-example{border-top:1px solid var(--line);padding-top:20px}
+    @media(prefers-color-scheme:dark){.evolution .accent{stroke:#8ce5ca}}
+    @media(max-width:760px){
+      .evolution li{grid-template-columns:minmax(0,1fr) 56px;gap:8px 16px;padding:16px 0 16px 26px}
+      .evolution li::after{top:34px}
+      .evolution li:first-child::before{top:34px}
+      .evolution li:last-child::before{bottom:calc(100% - 34px)}
+      .evolution .when b{width:auto}
+      .evolution .benefit{grid-column:1/-1;grid-row:2}
+      .evolution h3{font-size:1.125rem}
+    }
     /* product-roadmap:start */
     .product-roadmap{scroll-margin-top:16px}
     .product-roadmap .sechead{margin-bottom:24px}
@@ -366,7 +398,7 @@
       <div class="mast">
         <div class="brand">
           <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M4 12h14M4 17h6"/></svg></div>
-          <span class="ver">Roadmap v19.8</span>
+          <span class="ver">Roadmap v19.9</span>
         </div>
         <div class="site-locale" role="group" aria-label="Язык" hidden>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -501,8 +533,42 @@
       <div class="wrap">
         <div class="sechead">
           <h2 id="product-roadmap-title">Как развивался Roadmap</h2>
-          <p><time datetime="2026-12-29">29 декабря</time> · В версии 19.8 мы уточнили проверки анонсов на сайте и убрали дубли снимков из отчетов. Чтобы посмотреть прежние выпуски, выберите месяц на шкале.</p>
+          <p><time datetime="2026-12-29">29 декабря</time> · В версии 19.9 раздел «О проекте» объясняет, где хранится план и когда приложению нужен интернет.</p>
         </div>
+        <ol class="evolution" role="list">
+          <li>
+            <div class="when"><b>Декабрь</b><span>v19.0–19.9</span></div>
+            <div class="benefit"><h3>Решения для встречи</h3><p>В «Моем дне» видно, кто ждет ответа. Выберите вопросы и расставьте их в повестке по порядку.</p></div>
+            <svg viewBox="0 0 84 54" aria-hidden="true"><path d="M9 6h47a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H27L15 48V38H9a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5Z" fill="var(--paper)"/><path d="M15 17h35m-35 9h20"/><circle class="accent" cx="66" cy="34" r="15" fill="var(--paper)"/><path class="accent" d="m59 34 5 5 9-11"/></svg>
+          </li>
+          <li>
+            <div class="when"><b>Ноябрь</b><span>v18.4–18.6</span></div>
+            <div class="benefit"><h3>Черновик при сбое обновления</h3><p>Если загрузка оборвалась, правки остаются в браузере. Можно вернуться к ним и сохранить файл.</p></div>
+            <svg viewBox="0 0 84 54" aria-hidden="true"><path d="M33 5h25l12 12v31H33zM58 5v12h12M43 26h17m-17 9h10"/><path class="accent" d="M26 44a16 16 0 1 1 3-29M29 6v10H19"/><path class="accent" d="M18 20v10l6 4"/></svg>
+          </li>
+          <li>
+            <div class="when"><b>Октябрь</b><span>v17.0–17.15</span></div>
+            <div class="benefit"><h3>План с историей в одном файле</h3><p>Откройте HTML на другом компьютере вместе с задачами, архивом и точками возврата. Копию можно защитить PIN.</p></div>
+            <svg viewBox="0 0 84 54" aria-hidden="true"><path d="M9 16V6h22l7 8h32v32H9zm0 4h61"/><rect class="accent" x="46" y="29" width="31" height="21" rx="4" fill="var(--paper)"/><path class="accent" d="M54 29v-6a7.5 7.5 0 0 1 15 0v6M62 37v5"/></svg>
+          </li>
+          <li>
+            <div class="when"><b>Сентябрь</b><span>v16.1.0–16.7.1</span></div>
+            <div class="benefit"><h3>Риск срыва срока</h3><p>В плане видны причины риска и загрузка команды. Проще решить, кому нужна помощь.</p></div>
+            <svg viewBox="0 0 84 54" aria-hidden="true"><path d="M7 43h70M13 34V23h8v11m9 0V12h8v22m9 0v-7h8v7"/><path class="accent" d="M4 17h75" stroke-dasharray="4 4"/><path class="accent" d="M64 34V4h8v30"/></svg>
+          </li>
+          <li>
+            <div class="when"><b>Август</b><span>v15.0–15.9</span></div>
+            <div class="benefit"><h3>Предпросмотр задач из Jira</h3><p>До импорта видны названия и даты задач. Ошибки в CSV можно исправить, пока они не попали в план.</p></div>
+            <svg viewBox="0 0 84 54" aria-hidden="true"><rect x="5" y="6" width="60" height="39" rx="4"/><path d="M5 17h60M5 31h36M23 17v28"/><circle class="accent" cx="56" cy="29" r="13" fill="var(--paper)"/><path class="accent" d="m66 39 11 10M50 29h12"/></svg>
+          </li>
+          <li>
+            <div class="when"><b>Июль</b><span>v13.5.0–14.6</span></div>
+            <div class="benefit"><h3>План в браузере без установки</h3><p>На доске задачи распределены по колонкам, на диаграмме Ганта видны сроки и связи между ними.</p></div>
+            <svg viewBox="0 0 84 54" aria-hidden="true"><path opacity=".48" d="M15 4v46M33 4v46M51 4v46M69 4v46"/><rect x="5" y="7" width="34" height="7" rx="3"/><rect class="accent" x="23" y="23" width="32" height="7" rx="3"/><rect x="50" y="39" width="27" height="7" rx="3"/></svg>
+          </li>
+        </ol>
+        <details class="release-calendar">
+          <summary>Календарь выпусков с июля по 26 декабря 2026</summary>
         <figure>
           <div class="product-roadmap-tools">
             <span class="product-roadmap-range" id="product-roadmap-range" aria-label="Видимый период">Июль – декабрь 2026</span>
@@ -614,6 +680,7 @@
             <a class="story-link" href="RELEASE_NOTES.md">Заметки о выпусках</a>
           </figcaption>
         </figure>
+        </details>
       </div>
       <script id="product-roadmap-range-runtime">
         (() => {
@@ -663,6 +730,7 @@
             older.disabled = viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 1;
           }
           function measure() {
+            if (!viewport.clientWidth) return;
             const [left, right] = chart.querySelectorAll('.product-roadmap-axis time:first-child, .product-roadmap-axis time:last-child');
             dayWidth = (right.getBoundingClientRect().right - left.getBoundingClientRect().left) / days;
             gutter = left.getBoundingClientRect().left - chart.getBoundingClientRect().left;
@@ -687,6 +755,7 @@
           }, {passive:true});
           window.addEventListener('resize', measure);
           window.addEventListener('site-language', measure);
+          root.querySelector('.release-calendar').addEventListener('toggle', measure);
           nav.hidden = false;
           measure();
         })();
@@ -706,6 +775,27 @@
         </ol>
       </div>
     </section>
+    <section class="local-plan" aria-labelledby="privacy-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="privacy-title">Где хранится план</h2>
+          <p>Задачи и история остаются в рабочем HTML. Браузер открывает файл на вашем устройстве, поэтому для работы не нужны учетная запись и сервер Roadmap.</p>
+        </div>
+        <dl>
+          <dt>Что остается на устройстве</dt>
+          <dd>Сохраните файл после правок. Браузер может хранить черновик, а для резервных копий вы сами выбираете папку.</dd>
+          <dt>Что защищает PIN</dt>
+          <dd>В защищенном режиме Roadmap шифрует файл и черновик. Отдельные выгрузки JSON, CSV и отчеты эта защита не охватывает. Перед отправкой проверьте их содержимое.</dd>
+          <dt>Что получает сайт при обновлении</dt>
+          <dd>Браузер запрашивает номер версии и скачивает программу. План и PIN на сайт не передаются.</dd>
+          <dt>Что получает Jira</dt>
+          <dd>Если вы подключили Jira, она получает данные для входа и запрос, в котором могут быть ключи задач. При автоматической синхронизации запросы повторяются по расписанию. Импорт CSV работает без сети.</dd>
+          <dt class="safety-example">Как мы проверяем сохранность плана</dt>
+          <dd>Мы разрабатываем Roadmap по спецификациям (SDD). Сначала описываем, что должно сохраниться. Например, после обновления прежний PIN должен открыть тот же план со всеми задачами, архивом и историей. Перед выпуском проверяем это на учебном файле.</dd>
+        </dl>
+      </div>
+    </section>
+
     <section class="questions" aria-labelledby="faq-title"><div class="wrap split">
       <h2 id="faq-title">Частые вопросы</h2>
       <div class="faq">
@@ -723,7 +813,7 @@
     </div></section>
   </main>
 
-  <footer class="foot"><div class="wrap">Roadmap v19.8 · Владимир Учинин</div></footer>
+  <footer class="foot"><div class="wrap">Roadmap v19.9 · Владимир Учинин</div></footer>
   <dialog class="purchase-dialog" id="purchase-dialog" aria-labelledby="purchase-title" aria-describedby="purchase-note">
     <div class="purchase-head"><h2 id="purchase-title">Запросить рабочую версию</h2><button class="btn ghost purchase-close" id="purchase-close" type="button" aria-label="Закрыть форму">&times;</button></div>
     <p class="purchase-note" id="purchase-note">Форма подготовит письмо автору для обсуждения цены и условий. Оно откроется в вашей почтовой программе, отправить его нужно самостоятельно. Это не заказ и не оплата. Сайт не отправляет и не сохраняет данные формы.</p>
@@ -1084,8 +1174,83 @@
       text('.outcomes p', topics.map(([,copy]) => copy), topicsFr.map(([,copy]) => copy));
 
       text('#product-roadmap-title', 'How Roadmap evolved', 'L’évolution de Roadmap');
-      part('.product-roadmap .sechead p', ' · In version 19.8 we refined the checks for site announcements and removed duplicate screenshots from test reports. Choose a month on the timeline to see earlier releases.',
-        ' · Dans la version 19.8, nous avons affiné les contrôles des annonces du site et supprimé les captures en double dans les rapports de test. Choisissez un mois pour voir les versions précédentes.', true);
+      part('.product-roadmap .sechead p', ' · In version 19.9 the About section explains where your plan is stored and when the app needs an internet connection.',
+        ' · Dans la version 19.9, la rubrique « À propos » indique où votre plan est enregistré et quand l’application utilise Internet.', true);
+      text('.evolution .when b', [
+        'December',
+        'November',
+        'October',
+        'September',
+        'August',
+        'July'
+      ], [
+        'Décembre',
+        'Novembre',
+        'Octobre',
+        'Septembre',
+        'Août',
+        'Juillet'
+      ]);
+      text('.evolution h3', [
+        'Decisions for the next meeting',
+        'Drafts survive an interrupted update',
+        'One file for the plan and its history',
+        'A deadline at risk',
+        'A preview of Jira tasks',
+        'Planning in the browser'
+      ], [
+        'Les décisions à prendre en réunion',
+        'Un brouillon en cas d’interruption',
+        'Le plan et son historique dans un seul fichier',
+        'Une échéance en danger',
+        'Un aperçu des tâches Jira',
+        'Les premiers plans dans le navigateur'
+      ]);
+      text('.evolution p', [
+        'My day shows who needs an answer. Pick the questions to discuss and put them in order on the agenda.',
+        'If the download stops, your edits stay in the browser. Return to your draft and save the file.',
+        'Open the HTML file on another computer to pick up your tasks, archive and restore points. You can protect the copy with a PIN.',
+        'See why a deadline is at risk and how much work each person has. Decide who needs help.',
+        'Check names and dates in the CSV preview. Correct any mistakes in the spreadsheet before adding tasks to the plan.',
+        'Arrange tasks on the board, then check dates and dependencies on the Gantt chart. No installation needed.'
+      ], [
+        'Dans « Ma journée », repérez qui attend une réponse. Choisissez les questions et classez-les dans l’ordre du jour.',
+        'Si le téléchargement s’interrompt, le navigateur conserve vos modifications. Rouvrez le brouillon et enregistrez le fichier.',
+        'Sur un autre ordinateur, ouvrez le fichier HTML pour retrouver les tâches, les archives et les points de restauration. Vous pouvez protéger la copie par code PIN.',
+        'Repérez la cause du retard possible et consultez la charge de chacun pour savoir qui aider.',
+        'Vérifiez les titres et les dates dans l’aperçu du CSV. Corrigez les erreurs dans le tableau avant d’ajouter les tâches au plan.',
+        'Répartissez les tâches sur le tableau, puis consultez les dates et les dépendances dans le diagramme de Gantt. Rien à installer.'
+      ]);
+      text('.release-calendar summary', 'Release calendar from July to 26 December 2026', 'Calendrier des versions de juillet au 26 décembre 2026');
+      text('#privacy-title', 'Where your plan is stored', 'Où votre plan est conservé');
+      text('#privacy-title + p', 'Your tasks and history stay in the HTML file. The browser opens it on your device, so you can work without a Roadmap account or server.',
+        'Le fichier HTML contient vos tâches et leur historique. Le navigateur ouvre ce fichier sur votre appareil. Vous pouvez donc travailler sans compte ni serveur Roadmap.');
+      text('.local-plan dt', [
+        'What stays on your device',
+        'What the PIN protects',
+        'What the site receives during an update',
+        'What Jira receives',
+        'How we check that your plan stays intact'
+      ], [
+        'Sur votre appareil',
+        'Ce que protège le code PIN',
+        'Ce que le site reçoit lors d’une mise à jour',
+        'Ce que reçoit Jira',
+        'Comment nous vérifions que le plan reste intact'
+      ]);
+      text('.local-plan dd', [
+        'Save the file after you make changes. Your browser can keep a draft, and you choose the folder for backups.',
+        'With PIN protection on, Roadmap encrypts the file and the draft. This protection does not cover separate JSON or CSV exports or reports. Check their contents before sharing.',
+        'The browser requests the version number and downloads the app. It sends neither your plan nor your PIN to the site.',
+        'If you connect Jira, it receives your credentials and a search query that may include issue keys. Scheduled sync repeats these requests. CSV import works offline.',
+        'We use specification-driven development (SDD). We first describe what must stay intact. For example, after an update the same PIN must open the same plan with all its tasks, archive and history. We check this on a sample file before release.'
+      ], [
+        'Enregistrez le fichier après vos modifications. Le navigateur peut garder un brouillon. Vous choisissez le dossier des sauvegardes.',
+        'Avec la protection par code PIN, Roadmap chiffre le fichier et le brouillon. Les exports JSON et CSV et les rapports restent en clair. Vérifiez leur contenu avant de les partager.',
+        'Le navigateur demande le numéro de version et télécharge l’application. Il ne transmet au site ni le plan ni le code PIN.',
+        'Si vous connectez Jira, elle reçoit vos identifiants et une requête qui peut contenir des clés de tickets. La synchronisation programmée répète ces requêtes. L’import CSV fonctionne hors ligne.',
+        'Nous développons Roadmap à partir de spécifications (SDD). Avant chaque changement, nous précisons ce qui doit rester intact. Après une mise à jour, par exemple, le même code PIN doit ouvrir le plan avec toutes ses tâches, ses archives et son historique. Nous le vérifions sur un fichier fictif avant la publication.'
+      ]);
       attribute(document.querySelector('.product-roadmap-range'), 'aria-label', 'Visible dates', 'Période visible');
       attribute(document.querySelector('.product-roadmap-month'), 'aria-label', 'Go to month', 'Choisir un mois');
       attribute(document.querySelector('.product-roadmap-scroll'), 'aria-label', 'Release timeline', 'Chronologie des versions');

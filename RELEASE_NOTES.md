@@ -1,3 +1,19 @@
+# Roadmap v19.9
+
+29.12.2026 · Какие данные уходят в сеть и как менялся Roadmap
+
+- **Какие данные получают сайт и Jira.** На вкладке «О проекте» откройте «Когда нужен интернет». Там указано, какие данные передаются при обновлении и импорте.
+- **Что изменилось в прошлых версиях.** В карточках появились примеры. Теперь проще найти, в какой версии исправили сдвиг дат на диаграмме Ганта.
+- **Шесть этапов развития Roadmap.** На сайте виден путь от первых планов до повестки встречи. Под схемами можно раскрыть календарь выпусков по месяцам.
+
+В разделе сайта «Где хранится план» вы узнаете, что защищает PIN, какие выгрузки стоит проверить перед отправкой и как мы убеждаемся, что после обновления сохраняется вся история.
+
+The About tab explains what the website and Jira receive. Past releases now include practical examples. The website shows six milestones and explains what your PIN protects and how we check that updates preserve your plan and its history.
+
+L’onglet « À propos » précise ce que reçoivent le site et Jira. Les notes des versions précédentes donnent des exemples concrets. Le site présente six étapes de l’évolution de Roadmap et explique ce que protège votre code PIN et comment nous vérifions que les mises à jour préservent votre plan et son historique.
+
+---
+
 # Roadmap v19.8
 
 29.12.2026 · Как мы проверяем изменения перед выпуском
