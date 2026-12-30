@@ -11,8 +11,8 @@
   },
   "video": {
     "file": "roadmap-tutorial.mp4",
-    "sha256": "0df623d927169d801cdc9f8f5740958dc1886dbc508067c68b318913fe001f2e",
-    "bytes": 30422198,
+    "sha256": "7d44ad630f3862b1cc403d15bdf30c19a93b473ae814a83d326b0f10809f6a0e",
+    "bytes": 31569832,
     "width": 1920,
     "height": 1080,
     "fps": 30,
@@ -46,6 +46,17 @@
         76,
         "Проверка копии"
       ]
-    ]
+    ],
+    "sourceVideoSha256": "0df623d927169d801cdc9f8f5740958dc1886dbc508067c68b318913fe001f2e",
+    "frames": 2520,
+    "audio": true,
+    "audioTrack": {
+      "codec": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "durationSeconds": 84,
+      "sha256": "9c9e5a5fa21a4ff2ed563d56746384b0a20c76898246e9698a310c58e2053b03"
+    },
+    "videoStreamSha256": "362398e8f57698f22c55299d9cc7552f57522e3a1e34fc2fd56b7c0e756aaded"
   }
 }

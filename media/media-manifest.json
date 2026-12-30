@@ -55,12 +55,12 @@
   },
   "video": {
     "file": "roadmap-demo.mp4",
-    "sha256": "0c76c5b3da6f496074e38ab1022f1f920dfbdec08f6f3ed9a819348e51a91fd4",
-    "bytes": 4901463,
+    "sha256": "8074d387dc18a062dbc88917c1c8d2f2df76231da18de0802710ad0706dd18ee",
+    "bytes": 6982729,
     "durationSeconds": 120,
     "width": 1440,
     "height": 810,
-    "audio": false,
+    "audio": true,
     "motionProfile": "remotion-blue-story-static-camera-v3",
     "sceneCount": 11,
     "transitionDurationSeconds": 0.8,
@@ -80,7 +80,17 @@
     "colorPrimaries": "bt709",
     "colorTransfer": "bt709",
     "colorSpace": "bt709",
-    "colorRange": "tv"
+    "colorRange": "tv",
+    "sourceVideoSha256": "0c76c5b3da6f496074e38ab1022f1f920dfbdec08f6f3ed9a819348e51a91fd4",
+    "frames": 3600,
+    "audioTrack": {
+      "codec": "aac",
+      "channels": 2,
+      "sampleRate": 48000,
+      "durationSeconds": 120,
+      "sha256": "cc5b9b8ba42a77ec38e3db0f8ff98e4412e72ed1d936e8da5b0bf929632fcd51"
+    },
+    "videoStreamSha256": "c3ec8701382063ff3d1f9a70abb85e442022abf143b3c04658d5ba36d395eb8e"
   },
   "poster": {
     "file": "roadmap-demo-poster.jpg",

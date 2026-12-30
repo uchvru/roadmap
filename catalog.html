@@ -46,9 +46,7 @@ h1{font-size:clamp(32px,3vw,42px);letter-spacing:-.035em;margin:28px 0 8px}
 .search svg{position:absolute;left:12px;pointer-events:none}
 .search input{width:100%;height:46px;padding:0 10px 0 39px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink);font-size:16px}
 .card[id]{scroll-margin-top:var(--catalog-nav-offset,120px)}
-.instruction-tools{grid-column:1/-1}.instruction-link{background:none;border:0;color:var(--link);padding:6px 0;min-height:36px;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.match-language{overflow-wrap:anywhere;color:var(--mut)}
-@media(pointer:coarse){.instruction-tools{grid-column:1/-1}.instruction-link{min-height:44px}}
+.match-language{grid-column:1/-1;overflow-wrap:anywhere;color:var(--mut);margin-top:8px}
 .search input::placeholder{color:var(--mut);opacity:1}
 .search input::-webkit-search-cancel-button{appearance:none}
 .search button{position:absolute;right:1px;width:44px;height:44px;border:0;border-radius:8px;background:var(--bg);font-size:24px}
@@ -114,15 +112,31 @@ h1{font-size:clamp(32px,3vw,42px);letter-spacing:-.035em;margin:28px 0 8px}
 .shot:hover{border-color:var(--link)}
 .zoomtag{position:absolute;bottom:8px;right:8px;font-size:13px;color:#fff;background:#10182ce6;border-radius:6px;padding:4px 8px;opacity:0;transition:opacity .16s;pointer-events:none}
 .shot:hover .zoomtag,.shot:focus-within .zoomtag{opacity:1}
+.card.has-clip{grid-template-rows:auto auto 1fr}
+.card.has-clip .shot{grid-row:1/4}
+.clip-tools{margin:6px 0 0 40px;align-self:start}
+.clip-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:7px 13px;border:0;border-radius:9px;background:var(--soft-fill);color:var(--link);font-size:14px;font-weight:600}
+.clip-toggle:hover,.clip-toggle[aria-expanded=true]{background:var(--soft-hover)}
+.clip-toggle::before{content:'';width:12px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.clip-toggle[aria-expanded=true]::before{clip-path:polygon(0 13%,13% 0,50% 38%,87% 0,100% 13%,62% 50%,100% 87%,87% 100%,50% 62%,13% 100%,0 87%,38% 50%)}
+.clip-length{font-variant-numeric:tabular-nums;font-weight:400;color:var(--mut)}
+.clip-fallback{display:block;width:fit-content;padding-block:10px;color:var(--link);text-decoration:underline;font-size:14px}
+.shot.playing{background:#080d18}
+.shot.playing :is(.shotbtn,.zoomtag){display:none}
+.catalog-clip{display:block;width:100%;height:100%;object-fit:contain}
+.catalog-clip:focus-visible{outline-offset:-3px}
 #lb{position:fixed;inset:0;background:rgba(9,13,24,.94);display:none;z-index:60;overflow:auto;cursor:zoom-out}
-#lb.on{display:flex;align-items:center;justify-content:center}
-#lb img{display:block;max-width:94vw;max-height:94vh;border-radius:10px;cursor:zoom-in}
+#lb.on{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding:56px 0 12px;gap:10px}
+#lb img{display:block;max-width:94vw;max-height:100%;border-radius:10px;cursor:zoom-in}
 #lb .lbimage{display:block;border:0;padding:0;background:transparent}
+#lb.on:not(.zoom) .lbimage{display:flex;align-items:center;min-height:0;height:100%;pointer-events:none}
+#lb .lbimage img{pointer-events:auto}
 #lb.zoom{display:block;padding:0;text-align:center}
+#lb.zoom .lbimage{margin-inline:auto}
 #lb.zoom img{width:max(1440px,96vw);height:auto;max-width:none;max-height:none;cursor:zoom-out}
 #lb.zoom #lbHint{display:none}
-#lbHint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;font-size:14px;color:#fff;background:#10182ce6;border-radius:8px;padding:7px 16px;pointer-events:none}
-.lbclose{position:fixed;top:16px;right:16px;z-index:2;width:44px;height:44px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:var(--accent-fill);color:#fff;font-size:27px;line-height:1}
+#lbHint{max-width:90vw;text-align:center;font-size:14px;color:#fff;background:#10182ce6;border-radius:8px;padding:7px 16px;pointer-events:none}
+.lbclose{position:fixed;top:8px;right:12px;z-index:2;width:44px;height:44px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:var(--accent-fill);color:#fff;font-size:27px;line-height:1}
 .lbclose:hover{background:var(--accent-hover)}
 footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .author{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
@@ -151,7 +165,7 @@ footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size
   .card{display:block;padding:18px 0}
   .shot{margin-top:14px}
   .cathd,.hd{gap:8px}
-  .desc,.group-lead{margin-left:0}
+  .desc,.group-lead,.clip-tools{margin-left:0}
   .hd>.thsw{grid-column:1/-1}
 }
 @media(max-width:620px){
@@ -186,7 +200,7 @@ footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size
 @media(max-width:500px){
   #catalogSectionLabel{text-wrap:balance}
   .brand{gap:8px}
-  .brand .home{font-size:0;gap:0}
+  .brand .home{font-size:0;gap:0;min-width:44px;justify-content:center}
   .brand .home .logo{height:36px;width:36px}
   .brand .demo{white-space:nowrap;font-size:13px;padding-inline:10px}
 }
@@ -317,7 +331,19 @@ function thAll(i){document.querySelectorAll('.card').forEach(function(c){var sA=
 var lbReturnFocus=null;
 function lbOpen(btn){var lb=document.getElementById('lb'),src=btn.querySelector('img'),img=lb.querySelector('.lbimage img'),zoom=lb.querySelector('.lbimage');lbReturnFocus=btn;img.src=src.src;img.alt=src.alt;lb.classList.remove('zoom');zoom.setAttribute('aria-pressed','false');lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';requestAnimationFrame(function(){lb.querySelector('.lbclose').focus();});}
 function lbClose(){var lb=document.getElementById('lb');if(!lb.classList.contains('on'))return;lb.classList.remove('on','zoom');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lbReturnFocus&&lbReturnFocus.isConnected)lbReturnFocus.focus();lbReturnFocus=null;}
-function lbZoom(e){e.stopPropagation();var lb=document.getElementById('lb'),on=lb.classList.toggle('zoom');e.currentTarget.setAttribute('aria-pressed',on?'true':'false');}
+function lbZoom(e){
+  e.stopPropagation();
+  const lb=document.getElementById('lb'),image=e.currentTarget.querySelector('img');
+  const before=image.getBoundingClientRect();
+  const x=e.detail?e.clientX:before.left+before.width/2;
+  const y=e.detail?e.clientY:before.top+before.height/2;
+  const on=lb.classList.toggle('zoom');
+  e.currentTarget.setAttribute('aria-pressed',String(on));
+  if(!on||!before.width||!before.height){lb.scrollTo(0,0);return;}
+  const after=image.getBoundingClientRect();
+  lb.scrollBy({left:after.left+(x-before.left)*after.width/before.width-x,
+    top:after.top+(y-before.top)*after.height/before.height-y,behavior:'instant'});
+}
 document.addEventListener('keydown',function(e){var lb=document.getElementById('lb');if(!lb.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();lbClose();return;}if(e.key==='Tab'){var items=[lb.querySelector('.lbclose'),lb.querySelector('.lbimage')],first=items[0],last=items[1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 // подсветка активного раздела в навигации
 (function(){
@@ -327,7 +353,14 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
  function updateNavOffset(){document.documentElement.style.setProperty('--catalog-nav-offset',Math.ceil(nav.getBoundingClientRect().height+8)+'px');}
  if(typeof ResizeObserver==='function')new ResizeObserver(updateNavOffset).observe(nav);
  window.addEventListener('resize',updateNavOffset);updateNavOffset();
- sections.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();sections.open=false;sectionLabel.textContent=a.textContent;updateNavOffset();location.hash=a.getAttribute('href');var heading=document.querySelector(a.getAttribute('href')+' .cat');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}});});
+ sections.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){
+  e.preventDefault();sections.open=false;sectionLabel.textContent=a.textContent;updateNavOffset();
+  const target=document.getElementById(a.hash.slice(1));
+  if(location.hash===a.hash)target?.scrollIntoView({block:'start'});
+  else location.hash=a.hash;
+  const heading=target?.querySelector('.cat');
+  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+ });});
  sections.addEventListener('keydown',function(e){if(e.key==='Escape'){this.open=false;this.querySelector('summary').focus();}});
  document.querySelector('.catalog-theme-menu').addEventListener('keydown',function(e){if(e.key==='Escape'){this.open=false;this.querySelector('summary').focus();}});
  var map={};pills.forEach(function(p){map[p.getAttribute('href').slice(1)]=p;});
@@ -811,33 +844,9 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       const note = document.createElement('p');
       note.className = 'match-language';
       note.hidden = true;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'instruction-link';
       card.id = 'feature-' + card.dataset.n;
-      const links = document.createElement('div');
-      links.className = 'instruction-tools';
-      links.append(note, button);
-      desc.after(links);
-      button.addEventListener('click', async () => {
-        const lang = document.documentElement.lang;
-        const href = new URL(location.href);
-        href.searchParams.set('lang',lang);
-        href.hash = card.id;
-        try {
-          await navigator.clipboard.writeText(href.href);
-          button.textContent = {ru:'Ссылка скопирована',en:'Link copied',fr:'Lien copié'}[lang];
-          setTimeout(() => labelLink(),1800);
-        } catch {
-          window.prompt(button.textContent,href.href);
-        }
-      });
-      function labelLink() {
-        button.textContent = {ru:'Скопировать ссылку',en:'Copy link',fr:'Copier le lien'}[document.documentElement.lang];
-        button.setAttribute('aria-label',button.textContent + ' · ' + card.querySelector('.nm').textContent);
-      }
-      labelLink();
-      return {card, details, brief, full, local, note, labelLink, expanded: false};
+      desc.after(note);
+      return {card, details, brief, full, local, note, expanded: false};
     });
     return {section, count, label: count.textContent, cards};
   });
@@ -855,7 +864,6 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       for (const item of group.cards) {
         item.card.hidden = !matches(item.full);
         if (!item.card.hidden) visible++;
-        if (event?.type === 'site-language') item.labelLink();
         const langIndex = ['ru','en','fr'].indexOf(lang);
         const foreign = !item.card.hidden && query && !matches(item.local[langIndex]);
         item.note.hidden = !foreign;
@@ -987,7 +995,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
   text('.skip', 'Skip to the feature guide', 'Accéder au catalogue');
   text('.demo', 'Open demo', 'Voir la démo');
   text('h1', 'What you can do in Roadmap', 'Que faire avec Roadmap ?');
-  text('.lead', 'Explore sample tasks in the light and dark themes. Select a screenshot to enlarge it. The screenshots show the Russian interface.', 'Consultez des exemples de tâches en thème clair ou sombre. Cliquez sur une capture pour l’agrandir. Les captures montrent l’interface en russe.');
+  text('.lead', 'Explore sample tasks in the light and dark themes. Select a screenshot to enlarge it.', 'Consultez des exemples de tâches en thème clair ou sombre. Cliquez sur une capture pour l’agrandir.');
   for (const [selector, name, en, fr] of [
     ['.home', 'title', 'Home', 'Accueil'],
     ['.nav', 'aria-label', 'Feature categories', 'Catégories de fonctions'],
@@ -1035,7 +1043,10 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
         const light = shot.classList.contains('sA');
         const alt = en.title + (light ? ', light theme' : ', dark theme');
         const legende = fr.title + (light ? ', thème clair' : ', thème sombre');
-        attribute(shot.querySelector('img'), 'alt', alt, legende);
+        const image = shot.querySelector('img');
+        const name = image.getAttribute('src').split('/').pop();
+        attribute(image, 'src', 'catalog-img/en/' + name, 'catalog-img/fr/' + name);
+        attribute(image, 'alt', alt, legende);
         attribute(shot, 'aria-label', 'Enlarge: ' + alt, 'Agrandir : ' + legende);
       }
     }
@@ -1045,9 +1056,133 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
     const menu = document.getElementById('catalogSections');
     const active = [...menu.querySelectorAll('a')].find(a => a.hash === section);
     document.getElementById('catalogSectionLabel').textContent = (active || menu.querySelector('a')).textContent;
+    if (lbReturnFocus && document.getElementById('lb').classList.contains('on')) {
+      const activeShot = lbReturnFocus.querySelector('img');
+      const enlarged = document.querySelector('#lb .lbimage img');
+      enlarged.src = activeShot.src;
+      enlarged.alt = activeShot.alt;
+    }
     syncGlobalTheme();
   });
   start();
+})();
+</script>
+<script id=catalog-clips>
+(() => {
+  // Seconds inside the tutorial chapters and between the overview's crossfades.
+  const scenes = {
+    "6":["tutorial",4,28], "3":["tutorial",28,42], "5":["tutorial",42,62], "25":["tutorial",62,83],
+    "23":["demo",10,20], "1":["demo",21.2,31], "14":["demo",32.4,41],
+    "45":["demo",42.6,52], "15":["demo",53.8,63], "11":["demo",65,74],
+    "46":["demo",76.2,85], "20":["demo",87.4,96], "47":["demo",98.6,108]
+  };
+  const labels = {
+    ru:['Смотреть','Закрыть видео','Открыть видео отдельно'],
+    en:['Watch','Close video','Open video separately'],
+    fr:['Voir la vidéo','Fermer la vidéo','Ouvrir la vidéo séparément']
+  };
+  const clips = [];
+  let current;
+  function label(clip) {
+    const playing = current?.clip === clip;
+    const action = labels[document.documentElement.lang][playing ? 1 : 0];
+    const duration = '0:' + String(Math.round(clip.end - clip.start)).padStart(2,'0');
+    clip.button.textContent = action;
+    clip.button.setAttribute('aria-expanded',String(playing));
+    const length = document.createElement('span');
+    length.className = 'clip-length';
+    length.textContent = duration;
+    if (!playing) clip.button.append(length);
+    clip.button.setAttribute('aria-label',action + ' · ' + clip.title.textContent + (playing ? '' : ' · ' + duration));
+  }
+  function stop(restore = false) {
+    if (!current) return;
+    const {clip,video} = current;
+    current = null;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    video.remove();
+    clip.shot.classList.remove('playing');
+    label(clip);
+    if (restore) clip.button.focus({preventScroll:true});
+  }
+  function start(clip) {
+    if (current?.clip === clip) return stop(true);
+    stop();
+    clip.tools.querySelector('.clip-fallback')?.remove();
+    const lang = document.documentElement.lang;
+    const url = 'media/roadmap-' + clip.film + (lang === 'ru' ? '' : '-' + lang) + '.mp4#t=' + clip.start + ',' + clip.end;
+    const video = document.createElement('video');
+    current = {clip,video};
+    video.preload = 'none';
+    video.controls = true;
+    video.playsInline = true;
+    video.setAttribute('aria-label',clip.title.textContent);
+    video.className = 'catalog-clip';
+    clip.shot.classList.add('playing');
+    clip.shot.append(video);
+    label(clip);
+    const failed = () => {
+      if (current?.video !== video) return;
+      stop();
+      const alternate = document.createElement('a');
+      alternate.className = 'clip-fallback';
+      alternate.href = url;
+      alternate.target = '_blank';
+      alternate.rel = 'noopener';
+      alternate.textContent = labels[lang][2];
+      clip.tools.append(alternate);
+    };
+    video.addEventListener('error',failed,{once:true});
+    function bounds() {
+      if (current?.video !== video || video.readyState === 0) return;
+      if (video.currentTime >= clip.end || video.ended) stop(document.activeElement === video);
+      else if (video.currentTime < clip.start - 0.05) video.currentTime = clip.start;
+    }
+    for (const name of ['loadedmetadata','seeking','timeupdate','ended']) video.addEventListener(name,bounds);
+    video.src = url;
+    video.play().catch(failed);
+  }
+  for (const card of document.querySelectorAll('.card')) {
+    const scene = scenes[card.dataset.n];
+    if (!scene) continue;
+    const [film,startAt,end] = scene;
+    const tools = document.createElement('div');
+    tools.className = 'clip-tools';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'clip-toggle';
+    tools.append(button);
+    card.classList.add('has-clip');
+    card.querySelector('.desc').after(tools);
+    const shot = card.querySelector('.shot');
+    shot.id = 'preview-' + card.dataset.n;
+    button.setAttribute('aria-controls',shot.id);
+    const clip = {film,start:startAt,end,tools,button,shot,title:card.querySelector('.nm')};
+    clips.push(clip);
+    label(clip);
+    button.addEventListener('click',() => start(clip));
+  }
+  window.addEventListener('site-language',() => {
+    stop();
+    for (const clip of clips) {
+      clip.tools.querySelector('.clip-fallback')?.remove();
+      label(clip);
+    }
+  });
+  window.addEventListener('hashchange',() => stop());
+  window.addEventListener('pagehide',() => stop());
+  document.getElementById('featureSearch').addEventListener('input',() => stop());
+  document.addEventListener('click',event => {
+    if (event.target.closest('.tw,.shotbtn,#clearSearch,.catalog-section-links a,.navpill')) stop();
+  },true);
+  document.addEventListener('keydown',event => {
+    if (current && event.key === 'Escape' && !event.defaultPrevented && !document.fullscreenElement) {
+      event.preventDefault();
+      stop(true);
+    }
+  });
 })();
 </script>
 </body></html>

@@ -18,7 +18,7 @@
       --ink:#10182c;--body:#42506a;--mut:#55647d;--brand:#4f46e5;--line:#dfe4ef;
       --paper:#fff;--pale:#f6f7fc;--hero-wash:#f8f9fc;--link:#4338ca;
       --button-primary:#4f46e5;--button-primary-hover:#4338ca;--button-secondary:#fff;
-      --gutter:clamp(20px,4vw,48px);--space:clamp(48px,6vw,84px)
+      --gutter:clamp(20px,4vw,48px);--space:clamp(40px,5vw,68px)
     }
     html{scroll-behavior:smooth}
     body{font:16px/1.53 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
@@ -107,7 +107,7 @@
     .video-cover[data-poster-error="true"] .video-start{top:auto;bottom:10%;left:50%}
     @container(max-width:660px){
       .video-cover:not([data-poster-error="true"]) .video-start{gap:4px;padding:6px 10px;min-height:44px;font-size:14px}
-      .video-cover:not([data-poster-error="true"]) .video-start span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .video-cover:not([data-poster-error="true"]) .video-start span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:normal;overflow-wrap:anywhere}
       .video-cover:not([data-poster-error="true"]) .video-start::after{content:"1:24" / ""}
     }
     .video-start{position:absolute;z-index:1;left:45%;top:4%;translate:-50% 0;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:0 4px 12px rgba(15,23,42,.16)}
@@ -397,6 +397,28 @@
       .mast .site-locale{gap:0;padding:1px}
       .mast .nav-toggle{padding-inline:6px}
     }
+    .film{position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;background:#1e2257;border-radius:16px}
+    .film [hidden],.film[hidden],#sprint[data-flight] figcaption{display:none}
+    .film-open,.film-open img,.film video{display:block;width:100%;height:100%;object-fit:contain}
+    .film-open span,.film-close,.film-error{position:absolute;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:8px;padding:0 16px;color:#242366;background:white;border:0;border-radius:24px;font-size:14px;line-height:1.2;font-weight:600;box-shadow:0 2px 12px #10134e47}
+    .film-open span{left:5%;bottom:10%}
+    .film-open:hover span,.film-close:hover{background:#ecebff}
+    .film-open:focus-visible{outline:3px solid white;outline-offset:-6px;border-radius:inherit}
+    .film-close,.film-error{top:8px;right:8px;background:#161d38e6;color:white;cursor:pointer}
+    .film-close{font:26px/1 Arial;width:44px}
+    .film-close:hover{color:#161d38}
+    .film video:focus-visible{outline-offset:-4px}
+    .film video:fullscreen{object-fit:contain}
+    #sprint{position:relative;--inset:clamp(12px,2vw,24px);padding:0 var(--inset)}
+    #sprint[data-flight] .week{position:absolute;visibility:hidden;top:0;inset-inline:var(--inset);pointer-events:none}
+    #flight{margin-inline:calc(-1 * var(--inset));border-radius:18px 18px 0 0}
+    #sprint figcaption{padding-block:6px}
+    #flight-replay{cursor:pointer;min-height:44px;padding:4px 8px;background:none;border:0;color:var(--link);font:inherit;font-weight:600}
+    #flight-replay:hover{text-decoration:underline}
+    .product-roadmap .sechead{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:center;max-width:none}
+    .product-roadmap .sechead>*{min-width:0}
+    @media(max-width:800px){.product-roadmap .sechead{grid-template-columns:1fr;max-width:600px}}
+    @media(max-width:520px){.film-open span{font-size:13px;gap:5px;left:4%;bottom:6%;padding:0 12px}.film-open svg{width:15px}#flight{border-radius:15px 15px 0 0}.herogrid{gap:24px;padding-block:28px}}
   </style>
 </head>
 <body>
@@ -419,23 +441,31 @@
         <nav class="nav" id="sections" aria-label="Разделы страницы">
           <a href="#tour">Видео</a>
           <a href="#release-title">Возможности</a>
-          <a class="story-link" href="#product-roadmap">История развития</a>
+          <a class="story-link" href="#product-roadmap">История</a>
           <a class="story-link" href="https://vc.ru/life/3012066-planirovschik-dorozhnykh-kart-v-odnom-html-fayle" target="_blank" rel="noopener">Как появился проект</a>
           <a href="#faq-title">Вопросы</a>
-          <a class="contact" href="#author">Связаться с автором</a>
+          <a class="contact" href="#author">Автор</a>
         </nav>
       </div>
       <div class="herogrid">
         <div>
           <h1>План команды в одном файле</h1>
-          <p class="lead">На встрече видно, кто ждет ответа и что задерживает релиз. Сохраните план в HTML и откройте его в браузере даже без интернета.</p>
+          <p class="lead">Узнайте, кто ждет ответа и что задерживает релиз. Открывайте план в браузере даже без интернета.</p>
           <div class="cta">
             <a class="btn primary" href="app.html">Открыть демо</a>
             <a class="btn ghost" href="catalog.html">Каталог функций</a>
           </div>
         </div>
         <figure class="example" id="sprint">
-          <figcaption><b>Релиз приложения</b><span>Пример спринта</span></figcaption>
+          <figcaption><b>Релиз приложения</b><button id="flight-replay" type="button" hidden>▶ <span>Смотреть</span> · 0:10</button></figcaption>
+          <div class="film" id="flight" hidden>
+            <a class="film-open" id="flight-open" href="media/roadmap-flight.mp4">
+              <img id="flight-art" src="media/roadmap-flight-poster.jpg" width="1280" height="720" alt="" fetchpriority="high">
+              <span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3v18l15-9z"/></svg>Смотреть · 0:10</span>
+            </a>
+            <button type="button" class="film-close" hidden aria-label="Закрыть видео">×</button>
+            <a class="film-error" href="media/roadmap-flight.mp4" hidden>Открыть MP4 ↗</a>
+          </div>
           <div class="week" aria-hidden="true">
             <div class="weekday" style="grid-column:1">Пн</div>
             <div class="weekday" style="grid-column:2">Вт</div>
@@ -472,8 +502,7 @@
           <li><a href="catalog.html#feature-5">Запишите решение встречи</a></li>
           <li><a href="catalog.html#feature-25">Сохраните копию плана</a></li>
         </ol>
-        <p class="intro">Кофейня готовится к открытию. В уроке покажем, как поручить Илье проверку оплаты картой и договориться о проверке возврата денег.</p>
-        <p class="intro">Файл ведет один человек. Чтобы передать работу коллеге, сохраните план и отправьте ему последнюю копию. Правки в разных копиях не объединяются.</p>
+        <p class="intro">Проверим оплату картой и возврат денег перед открытием кофейни.</p>
         <aside id="author" aria-label="Связаться с автором">
           <div class="byline">
             <div class="vava" aria-hidden="true">ВУ<img src="avatar.jpg" alt="" width="64" height="64" onerror="this.remove()"></div>
@@ -541,8 +570,16 @@
     <section class="alt product-roadmap" id="product-roadmap" aria-labelledby="product-roadmap-title">
       <div class="wrap">
         <div class="sechead">
-          <h2 id="product-roadmap-title">Как развивался Roadmap</h2>
-          <p><time datetime="2026-12-30">30 декабря</time> · В версии 20.0 можно сравнить варианты плана и запросить оценку у коллеги через отдельную форму.</p>
+          <div><h2 id="product-roadmap-title">Как развивался Roadmap</h2>
+          <p><time datetime="2026-12-30">30 декабря</time> · В версии 20.0 можно сравнить варианты плана и запросить оценку у коллеги через отдельную форму.</p></div>
+          <div class="film" id="story">
+            <a class="film-open" id="story-open" href="media/roadmap-story.mp4">
+              <img id="story-art" src="media/roadmap-story-poster.jpg" width="1280" height="720" alt="" loading="lazy">
+              <span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3v18l15-9z"/></svg>О проекте · 0:45</span>
+            </a>
+            <button type="button" class="film-close" hidden aria-label="Закрыть видео">×</button>
+            <a class="film-error" href="media/roadmap-story.mp4" hidden>Открыть MP4 ↗</a>
+          </div>
         </div>
         <ol class="evolution" role="list">
           <li>
@@ -808,7 +845,7 @@
     <section class="questions" aria-labelledby="faq-title"><div class="wrap split">
       <h2 id="faq-title">Частые вопросы</h2>
       <div class="faq">
-        <details><summary>Могут ли несколько человек править план сразу?</summary><p>Одновременного редактирования и автоматической синхронизации между компьютерами нет. Выберите одного участника, который ведет файл. Чтобы передать эту роль, отправьте коллеге последнюю сохраненную копию.</p></details>
+        <details><summary>Могут ли несколько человек править план сразу?</summary><p>Одновременного редактирования и автоматической синхронизации между компьютерами нет. Передайте коллеге последнюю копию. Правки в разных копиях не объединяются.</p></details>
         <details><summary>Обязательно подключать Jira?</summary><p>Нет, можно вести задачи вручную или загрузить CSV. Для прямого подключения нужна настройка, автоматический обмен работает, только если вы его включили. Переносы между спринтами в Roadmap не отправляются в Jira.</p></details>
         <details><summary>Как не потерять изменения?</summary><p>Сохраняйте рабочий файл после правок. Он содержит программу, план, архив задач и статистику готовности. Если браузер скачал новую копию, продолжайте работу с ней.</p><p>Перед очисткой проекта сохраните резервную копию HTML. Отчет не заменяет план, а JSON не содержит само приложение.</p></details>
         <details><summary>Что можно отправить коллегам?</summary><p>Для обсуждения выберите задачи и выгрузите отчет или презентацию. Проверьте названия, ключи Jira и метки. Они могут содержать внутренние данные.</p><p>Полный HTML включает весь план и историю. Не публикуйте личный рабочий файл, даже с PIN. Защищенная копия шифруется при сохранении, но четырехзначный PIN можно подобрать. Помните, что обычный HTML и отдельные выгрузки не защищены.</p></details>
@@ -848,14 +885,53 @@
       const label = button.querySelector('span');
       const status = document.getElementById('demo-video-status');
       const fallback = document.getElementById('demo-video-fallback');
-      let caption = [label.textContent, 'Watch in Russian · 1:24', 'Vidéo en russe · 1:24'];
+      const playCaption = [label.textContent, 'Watch tutorial · 1:24', 'Voir le tutoriel · 1:24'];
+      let caption = playCaption;
       let notice = ['', '', ''];
       function renderVideoLabels() {
         const lang = {ru:0, en:1, fr:2}[document.documentElement?.lang] ?? 0;
         label.textContent = caption[lang];
         status.textContent = notice[lang];
       }
-      globalThis.addEventListener?.('site-language', renderVideoLabels);
+      let mediaLanguage = 'ru';
+      let pendingPosition = null;
+      function switchVideoLanguage() {
+        const lang = document.documentElement.lang;
+        if (lang === mediaLanguage || !['ru', 'en', 'fr'].includes(lang)) return;
+        mediaLanguage = lang;
+        const suffix = lang === 'ru' ? '' : '-' + lang;
+        const movie = 'media/roadmap-tutorial' + suffix + '.mp4';
+        const artwork = 'media/roadmap-tutorial-poster' + suffix + '.jpg';
+        const watching = cover.hidden && !video.ended;
+        const resume = (watching && !video.paused) || button.disabled;
+        const position = pendingPosition ?? (watching ? video.currentTime : 0);
+        attempt++;
+        clearLoading();
+        returnFocus = false;
+        video.pause();
+        video.querySelector('source').src = movie;
+        document.querySelectorAll('#demo-video a, #demo-video-fallback a').forEach(link => link.href = movie);
+        document.querySelector('.video-overview').href = 'media/roadmap-demo' + suffix + '.mp4';
+        delete cover.dataset.posterError;
+        poster.hidden = false;
+        poster.src = video.poster = artwork;
+        fallback.hidden = true;
+        caption = playCaption;
+        notice = ['', '', ''];
+        renderVideoLabels();
+        // All three cuts share the same timeline. Only fetch a new stream if
+        // the visitor had already started this one, including a paused seek.
+        pendingPosition = watching || resume ? position : null;
+        video.preload = watching && !resume ? 'metadata' : 'none';
+        if (watching || resume) video.load();
+        if (resume) button.click();
+      }
+      globalThis.addEventListener?.('site-language', switchVideoLanguage);
+      video.addEventListener('loadedmetadata', () => {
+        if (pendingPosition === null) return;
+        video.currentTime = Math.min(pendingPosition, video.duration);
+        pendingPosition = null;
+      });
       let loadingTimer;
       let attempt = 0;
       let returnFocus = false;
@@ -865,6 +941,7 @@
       function clearLoading() { clearTimeout(loadingTimer); button.disabled = false; }
       function failed(...messages) {
         attempt++;
+        pendingPosition = null;
         clearLoading();
         const restore = canReturnFocus() || document.activeElement === video;
         cover.hidden = false;
@@ -887,7 +964,7 @@
         notice = ['', '', ''];
         renderVideoLabels();
         // A failed <source> may set NETWORK_NO_SOURCE without video.error.
-        if (video.error || video.networkState === video.NETWORK_NO_SOURCE || !video.currentSrc) video.load();
+        if (video.error || video.networkState === video.NETWORK_NO_SOURCE || !video.currentSrc || (video.querySelector && video.currentSrc !== video.querySelector('source').src)) video.load();
         if (video.ended) video.currentTime = 0;
         loadingTimer = setTimeout(() => {
           if (currentAttempt !== attempt) return;
@@ -1027,6 +1104,129 @@
       });
     })();
   </script>
+  <script id="short-films">
+    (() => {
+      const tutorial = document.getElementById('demo-video');
+      const sprint = document.getElementById('sprint');
+      const replay = document.getElementById('flight-replay');
+      const flight = document.getElementById('flight');
+      const players = new Set([tutorial]);
+      function pauseOthers(current) {
+        for (const player of players) if (player !== current && !player.paused) player.pause();
+      }
+      tutorial.addEventListener('play', () => pauseOthers(tutorial));
+      function setupFilm(id, names, duration) {
+        const film = document.getElementById(id);
+        const open = document.getElementById(id + '-open');
+        const poster = document.getElementById(id + '-art');
+        const close = film.querySelector('button');
+        const fallback = film.querySelector('.film-error');
+        let video, lang, name, pendingTime;
+        function dismiss(focus = true) {
+          if (video) {
+            const old = video;
+            video = null;
+            pendingTime = null;
+            players.delete(old);
+            old.pause();
+            old.removeAttribute('src');
+            old.load();
+            old.remove();
+          }
+          open.hidden = false;
+          close.hidden = true;
+          if (focus) open.focus({preventScroll:true});
+        }
+        function play(v) {
+          pauseOthers(v);
+          v.play().catch(error => {
+            if (v === video && error.name !== 'AbortError' && !v.error) v.focus({preventScroll:true});
+          });
+        }
+        function localize() {
+          const next = document.documentElement.lang;
+          if (lang === next) return;
+          lang = next;
+          const index = {ru:0, en:1, fr:2}[lang] ?? 0;
+          const file = 'media/roadmap-' + id;
+          const suffix = index ? '-' + lang : '';
+          name = names[index];
+          open.querySelector('span').lastChild.nodeValue = name + ' · ' + duration;
+          close.setAttribute('aria-label', ['Закрыть видео','Close video','Fermer la vidéo'][index]);
+          fallback.textContent = ['Открыть MP4 ↗','Open MP4 ↗','Ouvrir le MP4 ↗'][index];
+          fallback.hidden = true;
+          open.href = fallback.href = file + suffix + '.mp4';
+          poster.src = file + '-poster' + suffix + '.jpg';
+          if (!video) return;
+          const resume = !video.paused;
+          pendingTime ??= video.currentTime;
+          video.pause();
+          video.setAttribute('aria-label',name);
+          video.src = open.href;
+          video.load();
+          if (resume) play(video);
+        }
+        open.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          if (video) return;
+          const v = video = document.createElement('video');
+          v.controls = v.playsInline = true;
+          v.id = id + '-video';
+          v.setAttribute('aria-label',name);
+          v.addEventListener('play', () => pauseOthers(v));
+          v.addEventListener('loadedmetadata', () => {
+            if (v === video && pendingTime != null) {
+              v.currentTime = Math.min(pendingTime, v.duration);
+              pendingTime = null;
+            }
+          });
+          v.addEventListener('error', () => {
+            if (video !== v) return;
+            dismiss(film.contains(document.activeElement));
+            fallback.hidden = false;
+          });
+          v.addEventListener('ended', () => {
+            if (video !== v) return;
+            const focus = film.contains(document.activeElement);
+            dismiss(focus && id !== 'flight');
+            if (id === 'flight') showChart(focus);
+          });
+          players.add(v);
+          open.hidden = true;
+          close.hidden = false;
+          fallback.hidden = true;
+          film.insertBefore(v,close);
+          v.src = open.href;
+          v.focus({preventScroll:true});
+          play(v);
+        });
+        close.addEventListener('click', () => dismiss());
+        film.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && video && !document.fullscreenElement) dismiss();
+        });
+        window.addEventListener('site-language', localize);
+        localize();
+        return dismiss;
+      }
+      const closeFlight = setupFilm('flight',['Смотреть','Play','Voir'],'0:10');
+      setupFilm('story',['О проекте','About Roadmap','Le projet'],'0:45');
+      function showChart(focus) {
+        closeFlight(false);
+        sprint.removeAttribute('data-flight');
+        flight.hidden = true;
+        if (focus) replay.focus({preventScroll:true});
+      }
+      function showFlight() {
+        sprint.setAttribute('data-flight','');
+        flight.hidden = false;
+      }
+      document.getElementById('extra-day').addEventListener('change', () => showChart(false));
+      replay.hidden = false;
+      replay.addEventListener('click', () => { showFlight(); document.getElementById('flight-open').click(); });
+      showFlight();
+    })();
+  </script>
   <script id="landing-language">
     (() => {
       // Bind only editorial content. Never copy form values into storage or the URL.
@@ -1089,14 +1289,14 @@
         'Préparez un sprint, vérifiez les délais et notez les décisions de l’équipe. Ouvrez le planning dans votre navigateur, même hors ligne.');
       attribute(document.getElementById('sections'), 'aria-label', 'On this page', 'Sur cette page');
       text('.nav-toggle', 'Menu', 'Menu');
-      text('#sections a', ['Video', 'Features', 'History', 'How it started (RU)', 'FAQ', 'Contact the author'], ['Vidéo', 'Fonctions', 'Historique', 'Origines du projet (RU)', 'FAQ', 'Contacter l’auteur']);
+      text('#sections a', ['Video', 'Features', 'History', 'How it started (RU)', 'FAQ', 'Author'], ['Vidéo', 'Fonctions', 'Historique', 'Origines (RU)', 'FAQ', 'Auteur']);
       text('h1', 'Your team’s plan in one file', 'Le planning de votre équipe en un fichier');
-      text('.lead', 'See who needs an answer and what could delay the release. Save the plan as an HTML file and open it in your browser, even offline.',
-        'En réunion, voyez qui attend une réponse et ce qui risque de retarder la sortie. Enregistrez le planning au format HTML et ouvrez-le dans votre navigateur, même hors ligne.');
+      text('.lead', 'See who needs an answer and what could delay the release. Open the plan in your browser, even offline.',
+        'Repérez qui attend une réponse et ce qui retarde la sortie. Ouvrez le planning dans votre navigateur, même hors ligne.');
       text('.cta .primary', 'Open demo', 'Ouvrir la démo');
       text('.cta .ghost', 'Feature guide', 'Catalogue');
       text('.example figcaption b', 'App release', 'Sortie de l’appli');
-      text('.example figcaption span', 'Sample sprint', 'Exemple de sprint');
+      text('.example figcaption span', 'Play', 'Voir');
       text('.weekday', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.']);
       part('.bar.design', 'Design', 'Maquette', true);
       part('.bar.build', 'Build', 'Compilation', true);
@@ -1104,7 +1304,7 @@
       text('.ship', 'Release', 'Sortie');
       part('.adjust label', 'Extra build day', 'Compilation + 1 jour', true);
       text('.tour h2', 'How to manage a task in Roadmap', 'Comment suivre une tâche dans Roadmap');
-      attribute(document.querySelector('#demo-video'), 'aria-label', 'How to manage a task in Roadmap (in Russian)', 'Suivre une tâche dans Roadmap (en russe)');
+      attribute(document.querySelector('#demo-video'), 'aria-label', 'How to manage a task in Roadmap', 'Suivre une tâche dans Roadmap');
       bind(document.querySelector('#demo-video source').nextSibling, 'Your browser cannot play MP4 files. ',
         'Votre navigateur ne lit pas les vidéos MP4. ', 'nodeValue');
       text('.tour-steps a', ['Assign the task and set a due date','Move the card on the board','Record the meeting decision','Save a copy of the plan'],
@@ -1115,15 +1315,10 @@
         });
       });
       text('#demo-video a', 'Download the tutorial', 'Télécharger le tutoriel');
-      text('.video-overview', 'Feature tour in Russian · 2:00 ↗', 'Présentation en russe · 2:00 ↗');
+      text('.video-overview', 'Feature tour · 2:00 ↗', 'Présentation des fonctionnalités · 2:00 ↗');
       text('#demo-video-fallback a', ['Open MP4 ↗', 'Download video'], ['Ouvrir le MP4 ↗', 'Télécharger la vidéo']);
-      text('.tour .intro', [
-        'A café is about to open. See how to ask Ilya to test card payments and record the team’s decision to check refunds.',
-        'One person maintains the file. To hand it over, save the plan and send your teammate the latest copy. Changes in separate copies won’t merge.'
-      ], [
-        'Un café va bientôt ouvrir. Voyez comment confier à Ilia le test des paiements par carte et noter la décision de l’équipe de vérifier les remboursements.',
-        'Une personne tient le fichier à jour. Pour passer la main, enregistrez le planning et envoyez la dernière copie à votre collègue. Les modifications de copies distinctes ne fusionnent pas.'
-      ]);
+      text('.tour .intro', 'Test card payments and refunds before the café opens.',
+        'Testez les paiements par carte et les remboursements avant l’ouverture du café.');
       attribute(document.getElementById('author'), 'aria-label', 'Contact the author', 'Contacter l’auteur');
       part('.vava', 'VU', 'VU');
       text('.byline strong', 'Vladimir Uchinin', 'Vladimir Uchinin');
@@ -1322,7 +1517,7 @@
       text('.faq summary', ['Can several people edit the plan together?', 'Do I need Jira?', 'How do I keep my changes?', 'What can I share with colleagues?', 'When do I need an internet connection?', 'Can I use the demo for my own project?'],
         ['Peut-on modifier le planning à plusieurs en même temps ?', 'Jira est-il obligatoire ?', 'Comment conserver mes modifications ?', 'Que puis-je envoyer à mes collègues ?', 'Quand faut-il une connexion Internet ?', 'Puis-je gérer mon projet dans la démo ?']);
       text('.faq details:not(:last-child) p', [
-        'There’s no live editing or automatic sync across computers. Choose one person to maintain the file. To hand over that role, send the latest saved copy to a teammate.',
+        'One person edits the file at a time. There’s no automatic sync. Send your teammate the latest copy. Changes in separate copies won’t merge.',
         'No. Enter tasks manually or import a CSV. Direct access to Jira requires setup, and automatic exchange runs only when enabled. Roadmap does not send moves between sprints to Jira.',
         'Save the working file after editing. It contains the app, plan, task archive and progress history. If the browser downloads a new copy, continue working in that copy.',
         'Back up the HTML file before clearing a project. A report can’t replace the plan, and a JSON export does not include the app.',
@@ -1330,7 +1525,7 @@
         'The full HTML file contains the entire plan and its history. Never publish your working file, even with a PIN. A protected copy is encrypted when saved, but someone could guess a four-digit PIN. Ordinary HTML files and separate exports have no protection.',
         'The saved file works offline. You need a connection for the website, video, updates and direct access to Jira.'
       ], [
-        'Le planning ne permet ni l’édition simultanée ni la synchronisation automatique entre ordinateurs. Désignez une personne pour tenir le fichier à jour. Pour passer la main, envoyez la dernière copie enregistrée à un collègue.',
+        'Pas de modification simultanée ni de synchronisation automatique. Transmettez la dernière copie à votre collègue. Les modifications de copies distinctes ne fusionnent pas.',
         'Non. Vous pouvez saisir les tâches ou importer un CSV. La connexion directe à Jira nécessite une configuration. Les échanges automatiques ne démarrent que si vous les activez. Roadmap ne transmet pas à Jira les déplacements entre sprints.',
         'Enregistrez le fichier de travail après chaque modification. Il contient l’application, le planning, les tâches archivées et l’historique de progression. Si le navigateur télécharge une nouvelle copie, poursuivez votre travail dans celle-ci.',
         'Avant d’effacer un projet, sauvegardez le fichier HTML. Un rapport ne remplace pas le planning et l’export JSON ne contient pas l’application.',

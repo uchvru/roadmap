@@ -162,7 +162,20 @@ function unchangedLocalSection(section) {
 const privateNames = ['roadmap-mpv0.html', 'roadmap-online.html', 'roadmap-online-r.html', 'roadmap-online-n.html'];
 const build20 = 'updates/roadmap-v20.0-build-20261231.roadmap-update';
 const build20Hash = 'b38dae8b32ce0272a63f8ebb8606de03de1bc5f173a53d23f22cb9715c6ae79d';
+const localizedManifest = 'media/localized-manifest.json';
+const translatedFiles = ['media/roadmap-flight.mp4','media/roadmap-flight-poster.jpg',
+  'media/roadmap-story.mp4','media/roadmap-story-poster.jpg'];
+for (const lang of ['en','fr']) {
+  for (const movie of ['tutorial','demo','flight','story']) {
+    translatedFiles.push('media/roadmap-'+movie+'-'+lang+'.mp4','media/roadmap-'+movie+'-poster-'+lang+'.jpg');
+  }
+  for(let n=1;n<=47;n++){
+    if([21,22,24,40].includes(n))continue;
+    for(const theme of ['light','dark'])translatedFiles.push('catalog-img/'+lang+'/f'+String(n).padStart(2,'0')+'_'+theme+'.webp');
+  }
+}
 const allowedFiles = new Set([
+  localizedManifest, ...translatedFiles,
   build20, 'media/roadmap-tutorial.mp4', 'media/roadmap-tutorial-poster.jpg', 'media/tutorial-manifest.json',
   '.gitignore', '.githooks/pre-commit', '.quality/README.md', '.quality/verify-public.mjs', '.quality/verify-update-asset.mjs', '.quality/verify-sync.mjs', '.quality/bump-version.py',
   '.github/workflows/README.md', '.github/workflows/quality.yml', '.github/workflows/release.yml',
@@ -413,6 +426,21 @@ if (existsSync(file(privateManifestPath))) {
 const mediaManifest = parseJson('media/media-manifest.json');
 const tutorialFiles = ['media/roadmap-tutorial.mp4','media/roadmap-tutorial-poster.jpg','media/tutorial-manifest.json'];
 const hasTutorial = isBuild20 || tutorialFiles.some(path=>allFiles.includes(path));
+const hasMediaSet = hasTutorial || allFiles.includes(localizedManifest) || translatedFiles.some(p=>allFiles.includes(p));
+// CI runs plain Node. The finalizer probes the tracks with FFmpeg, then CI
+// binds those measurements to the exact MP4 bytes served by Pages.
+function validSoundFilm(data,record,seconds,width,height) {
+  const track=record?.audioTrack;
+  return data.subarray(4,8).toString('ascii')==='ftyp' && data.includes('avc1') && data.includes('mp4a') &&
+    record?.width===width && record.height===height && record.fps===30 &&
+    (record.durationSeconds??record.duration)===seconds && record.frames===30*seconds &&
+    record.audio===true && track?.codec==='aac' && track.channels>0 &&
+    Math.abs(track.durationSeconds-seconds)<0.04 && /^[a-f0-9]{64}$/.test(track.sha256) &&
+    /^[a-f0-9]{64}$/.test(record.videoStreamSha256) && /^[a-f0-9]{64}$/.test(record.sourceVideoSha256) &&
+    record.sha256!==record.sourceVideoSha256 &&
+    (seconds!==84 || Array.isArray(record.chapters) && record.chapters.length===7 &&
+      [0,4,28,42,52,62,76].every((start,i)=>record.chapters[i]?.[0]===start && record.chapters[i]?.[1]?.length>0));
+}
 if(hasTutorial && !unchangedLocalSection('media')){
   const [video,poster,manifest]=tutorialFiles;
   const tutorial=parseJson(manifest);
@@ -425,6 +453,10 @@ if(hasTutorial && !unchangedLocalSection('media')){
       item.sha256===sha256(read(path)) && item.width===1920 && item.height===1080, 'Урок и обложка совпадают с манифестом · '+path);
   }
   const dimensions=existsSync(file(poster)) && jpegSize(read(poster));
+  assert(existsSync(file(video)) && validSoundFilm(read(video),tutorial?.video,84,1920,1080) &&
+    tutorial.video.sourceVideoSha256==='0df623d927169d801cdc9f8f5740958dc1886dbc508067c68b318913fe001f2e' &&
+    tutorial.video.videoStreamSha256==='362398e8f57698f22c55299d9cc7552f57522e3a1e34fc2fd56b7c0e756aaded',
+    'Звуковая дорожка урока добавлена с сохранением исходного видеопотока');
   assert(dimensions?.width===1920 && dimensions?.height===1080 && tutorial?.video?.duration===84 &&
     tutorial.video.fps===30,'Урок длится 84 секунды, обложка 1920×1080');
   assert(landing.match(/<video\b[^>]*id="demo-video"[^>]*>\s*<source src="([^"]+)"/)?.[1]===video &&
@@ -457,7 +489,13 @@ if (mediaManifest?.video && mediaManifest?.poster && !unchangedLocalSection('med
       }
     }
   }
-  assert(mediaManifest.video.audio === false, 'Демо-манифест явно фиксирует отсутствие аудио');
+  if(hasMediaSet){
+    const film='media/roadmap-demo.mp4';
+    assert(existsSync(file(film)) && validSoundFilm(read(film),mediaManifest.video,120,1440,810) &&
+      mediaManifest.video.sourceVideoSha256==='0c76c5b3da6f496074e38ab1022f1f920dfbdec08f6f3ed9a819348e51a91fd4' &&
+      mediaManifest.video.videoStreamSha256==='c3ec8701382063ff3d1f9a70abb85e442022abf143b3c04658d5ba36d395eb8e',
+      'Обзор содержит звук и сохраняет исходный видеопоток');
+  }else assert(mediaManifest.video.audio === false, 'Демо-манифест явно фиксирует отсутствие аудио');
   if (mediaManifest.renderMode !== undefined) {
     const digest=/^[a-f0-9]{64}$/;
     const origin=mediaManifest.renderOrigin;
@@ -519,6 +557,57 @@ if (catalogManifest?.files && catalogManifest?.expected && !unchangedLocalSectio
   for (const id of featureIds) {
     assert(catalogManifest.files[`${id}_light.webp`] && catalogManifest.files[`${id}_dark.webp`], `${id}: есть светлая и тёмная тема`);
   }
+}
+
+// Every language ships its own poster, film, and two images per card.
+// A manifest can describe these fixed files but cannot expand the public allowlist.
+if (hasMediaSet && !unchangedLocalSection('media')) {
+  const manifest = parseJson(localizedManifest);
+  const localized = manifest?.files;
+  assert(manifest?.schema==='roadmap-localized-media/v1' &&
+    JSON.stringify(Object.keys(localized||{}).sort())===JSON.stringify([...translatedFiles].sort()),
+    'Манифест содержит все дополнительные ролики, обложки и обе темы каждой функции');
+  const catalog=text('catalog.html'), landing=text('index.html');
+  assert(landing.includes('switchVideoLanguage') && ['flight','story'].every(name=>
+    landing.includes('id="'+name+'-art"') && landing.includes('id="'+name+'-open"')) &&
+    catalog.includes('catalog-img/en/') && catalog.includes('catalog-img/fr/'),
+    'Лендинг и каталог переключают медиа');
+  const known = new Set();
+  const profiles={demo:[120,1440,810],tutorial:[84,1920,1080],flight:[10,1280,720],story:[45,1280,720]};
+  const tracks=new Set(), videos=new Set();
+  for(const item of [mediaManifest?.video,parseJson('media/tutorial-manifest.json')?.video]) {
+    tracks.add(item?.audioTrack?.sha256);
+    videos.add(item?.videoStreamSha256);
+  }
+  for(const path of translatedFiles) {
+    const record=localized?.[path];
+    if(!record || !existsSync(file(path))){fail('Нет локализованного файла или его описания '+path);continue;}
+    const data=read(path);
+    const hash=sha256(data);
+    const original=path.replace(/^catalog-img\/(en|fr)\//,'catalog-img/').replace(/-(?:en|fr)\.(mp4|jpg)$/,'.$1');
+    const size=path.endsWith('.webp')?webpSize(data):path.endsWith('.jpg')?jpegSize(data):null;
+    const profile=profiles[path.match(/^media\/roadmap-(\w+)/)?.[1]];
+    const valid=path.endsWith('.webp')?size?.width===1440&&size.height===913:
+      path.endsWith('.jpg')?size?.width===profile[1]&&size.height===profile[2]&&
+        record.width===size.width&&record.height===size.height:
+        validSoundFilm(data,record,...profile) && !tracks.has(record.audioTrack.sha256) &&
+          !videos.has(record.videoStreamSha256);
+    assert(valid && record.bytes===data.length && record.sha256===hash && !known.has(hash) &&
+        (path===original || existsSync(file(original)) && hash!==sha256(read(original))), 'Проверена локализованная версия '+path);
+    if(path.endsWith('.mp4')){
+      tracks.add(record.audioTrack?.sha256);
+      videos.add(record.videoStreamSha256);
+    }
+    const overview=path.match(/^media\/roadmap-demo-(en|fr)\.mp4$/);
+    if(overview){
+      const frames=Object.keys(mediaManifest?.sources || {}).filter(p=>p.startsWith('public/')).map(p=>p.slice(7));
+      assert(frames.length===6 && Object.keys(record.sourceFrames || {}).length===6 &&
+        frames.every(name=>record.sourceFrames[name] && record.sourceFrames[name]===localized?.['catalog-img/'+overview[1]+'/'+name]?.sha256),
+        'Кадры обзора совпадают со снимками каталога · '+overview[1]);
+    }
+    known.add(hash);
+  }
+  assert(tracks.size===12 && videos.size===12,'У каждого ролика отдельная языковая версия и звуковая дорожка');
 }
 
 // 5. Схема данных должна оставаться валидным JSON Schema и не быть рабочим проектом.
