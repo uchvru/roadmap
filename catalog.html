@@ -75,7 +75,7 @@ h1{font-size:clamp(32px,3vw,42px);letter-spacing:-.035em;margin:28px 0 8px}
 .nav summary:hover,.nav details[open] summary{color:var(--ink);background:var(--soft-fill)}
 .catalog-theme-menu summary::after{content:'⌄' / ''}
 .catalog-section-links,#gsw{position:absolute;top:calc(100% + 6px);padding:6px;border:1px solid var(--border);border-radius:11px;background:var(--bg);box-shadow:0 6px 18px #10182c18}
-.catalog-section-links{left:0;width:min(365px,100vw - 2 * var(--gutter));max-height:65vh;overflow:auto}
+.catalog-section-links{left:0;width:min(365px,100vw - 2 * var(--gutter));max-height:65vh;max-height:min(65dvh,100dvh - var(--catalog-nav-offset,72px) - 6px);overflow:auto;overscroll-behavior:contain}
 .catalog-section-links a{display:flex;align-items:center;min-height:44px;padding:8px 12px;font-size:14px;line-height:1.4;border-radius:7px;color:var(--secondary-ink)}
 .catalog-section-links a:hover{background:var(--soft-hover)}
 .catalog-section-links a:focus-visible{outline-offset:-2px}
@@ -204,8 +204,8 @@ footer{margin-top:32px;padding:24px 0;border-top:1px solid var(--line);font-size
   .brand .home .logo{height:36px;width:36px}
   .brand .demo{white-space:nowrap;font-size:13px;padding-inline:10px}
 }
-@media(max-width:380px){.site-locale svg{display:none}.brand .demo{font-size:12px;padding-inline:7px}}
-@media(max-width:335px){.brand{gap:4px}.brand .demo{padding-inline:5px}}
+@media(max-width:390px){.site-locale svg{display:none}.brand .demo{font-size:12px;padding-inline:7px}}
+@media(max-width:335px){.brand{gap:4px}.brand .demo{padding-inline:5px}.site-locale:not([hidden]){padding-inline:1px}}
 </style></head><body>
 <a class=skip href=#main-content>К каталогу функций</a>
 <header class=hero><div class=heroIn>
@@ -352,7 +352,17 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
  var nav=document.querySelector('nav.nav');
  function updateNavOffset(){document.documentElement.style.setProperty('--catalog-nav-offset',Math.ceil(nav.getBoundingClientRect().height+8)+'px');}
  if(typeof ResizeObserver==='function')new ResizeObserver(updateNavOffset).observe(nav);
- window.addEventListener('resize',updateNavOffset);updateNavOffset();
+ window.addEventListener('resize',updateNavOffset);
+ // Measure after search and translations are visible, before the browser follows a fragment.
+ window.addEventListener('DOMContentLoaded',function(){
+  const target=document.getElementById(location.hash.slice(1));
+  const section=target?.closest('.catsec');
+  if(section){
+   const item=sections.querySelector('a[href="#'+section.id+'"]');
+   if(item)sectionLabel.textContent=item.textContent;
+  }
+  updateNavOffset();
+ },{once:true});
  sections.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){
   e.preventDefault();sections.open=false;sectionLabel.textContent=a.textContent;updateNavOffset();
   const target=document.getElementById(a.hash.slice(1));
@@ -928,11 +938,10 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
     if (!card) return;
     const details = card.querySelector('details');
     if (details) details.open = true;
-    requestAnimationFrame(() => card.scrollIntoView({block:'start'}));
   }
   window.addEventListener('site-language', filter);
   window.addEventListener('hashchange', revealInstruction);
-  window.addEventListener('load', revealInstruction, {once:true});
+  window.addEventListener('DOMContentLoaded', revealInstruction, {once:true});
   input.parentElement.hidden = false;
 })();
 </script>
@@ -1107,15 +1116,27 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
     label(clip);
     if (restore) clip.button.focus({preventScroll:true});
   }
-  function start(clip) {
+  function revealPlayer(clip) {
+    const box = clip.shot.getBoundingClientRect();
+    const top = document.querySelector('nav.nav').getBoundingClientRect().height + 8;
+    const bottom = window.innerHeight - 8;
+    if (box.top >= top && box.bottom <= bottom) return;
+    const room = bottom - top;
+    const controls = clip.button.getBoundingClientRect();
+    const first = box.bottom - controls.top <= room ? Math.min(box.top,controls.top) : box.top;
+    const offset = first - top - Math.max(0,(room - (box.bottom - first)) / 2);
+    window.scrollBy({top:offset,behavior:'instant'});
+  }
+  function start(clip, previous) {
     if (current?.clip === clip) return stop(true);
     stop();
     clip.tools.querySelector('.clip-fallback')?.remove();
     const lang = document.documentElement.lang;
-    const url = 'media/roadmap-' + clip.film + (lang === 'ru' ? '' : '-' + lang) + '.mp4#t=' + clip.start + ',' + clip.end;
+    const position = previous?.position ?? clip.start;
+    const url = 'media/roadmap-' + clip.film + (lang === 'ru' ? '' : '-' + lang) + '.mp4#t=' + position + ',' + clip.end;
     const video = document.createElement('video');
-    current = {clip,video};
-    video.preload = 'none';
+    current = {clip,video,lang,position};
+    video.preload = previous?.paused ? 'auto' : 'none';
     video.controls = true;
     video.playsInline = true;
     video.setAttribute('aria-label',clip.title.textContent);
@@ -1123,9 +1144,10 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
     clip.shot.classList.add('playing');
     clip.shot.append(video);
     label(clip);
+    if (!previous) revealPlayer(clip);
     const failed = () => {
       if (current?.video !== video) return;
-      stop();
+      stop(document.activeElement === video);
       const alternate = document.createElement('a');
       alternate.className = 'clip-fallback';
       alternate.href = url;
@@ -1135,6 +1157,10 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
       clip.tools.append(alternate);
     };
     video.addEventListener('error',failed,{once:true});
+    video.addEventListener('loadedmetadata',() => {
+      if (current?.video === video && previous && Math.abs(video.currentTime - position) > 0.05)
+        video.currentTime = position;
+    },{once:true});
     function bounds() {
       if (current?.video !== video || video.readyState === 0) return;
       if (video.currentTime >= clip.end || video.ended) stop(document.activeElement === video);
@@ -1142,7 +1168,7 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
     }
     for (const name of ['loadedmetadata','seeking','timeupdate','ended']) video.addEventListener(name,bounds);
     video.src = url;
-    video.play().catch(failed);
+    if (!previous?.paused) video.play().catch(failed);
   }
   for (const card of document.querySelectorAll('.card')) {
     const scene = scenes[card.dataset.n];
@@ -1165,11 +1191,17 @@ document.addEventListener('keydown',function(e){var lb=document.getElementById('
     button.addEventListener('click',() => start(clip));
   }
   window.addEventListener('site-language',() => {
+    if (current?.lang === document.documentElement.lang) return;
+    const clip = current?.clip;
+    const position = clip && (current.video.currentTime >= clip.start ? current.video.currentTime : current.position);
+    const paused = current?.video.paused;
     stop();
     for (const clip of clips) {
       clip.tools.querySelector('.clip-fallback')?.remove();
       label(clip);
     }
+    if (clip && position < clip.end && !clip.button.closest('.card').hidden)
+      start(clip,{position,paused});
   });
   window.addEventListener('hashchange',() => stop());
   window.addEventListener('pagehide',() => stop());

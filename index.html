@@ -107,8 +107,9 @@
     .video-cover[data-poster-error="true"] .video-start{top:auto;bottom:10%;left:50%}
     @container(max-width:660px){
       .video-cover:not([data-poster-error="true"]) .video-start{gap:4px;padding:6px 10px;min-height:44px;font-size:14px}
-      .video-cover:not([data-poster-error="true"]) .video-start span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:normal;overflow-wrap:anywhere}
-      .video-cover:not([data-poster-error="true"]) .video-start::after{content:"1:24" / ""}
+      .video-cover:not([data-poster-error="true"],[data-action]) .video-start span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:normal;overflow-wrap:anywhere}
+      .video-cover:not([data-poster-error="true"],[data-action]) .video-start::after{content:"1:24" / ""}
+      .video-cover[data-action] .video-start{left:50%;white-space:normal}
     }
     .video-start{position:absolute;z-index:1;left:45%;top:4%;translate:-50% 0;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:0 4px 12px rgba(15,23,42,.16)}
     .video-start svg{width:20px;height:20px;flex:none}
@@ -202,7 +203,7 @@
     .product-roadmap-nav .btn:disabled{opacity:.5;cursor:default}
     .product-roadmap-scroll{overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid var(--line);border-radius:16px;scrollbar-color:#a5b4fc #f1f4fc}
     .product-roadmap-scroll:focus-visible{outline:3px solid var(--button-primary-hover);outline-offset:3px}
-    .product-roadmap-chart{--day:2.25rem;--gutter:1rem;--lane:7.5rem;min-width:calc(var(--span-days) * var(--day) + 2 * var(--gutter));background:#fff}
+    .product-roadmap-chart{--day:3rem;--gutter:1rem;--lane:8.5rem;min-width:calc(var(--span-days) * var(--day) + 2 * var(--gutter));background:#fff}
     .product-roadmap-axis{position:relative;height:44px;border-bottom:1px solid var(--line);background:var(--hero-wash);color:#334155;font-size:.875rem;font-weight:600;font-variant-numeric:tabular-nums}
     .product-roadmap-axis time{position:absolute;left:calc(var(--gutter) + var(--offset) * var(--day));top:0;line-height:44px;white-space:nowrap;padding-left:8px}
     .product-roadmap-axis time::after{content:"";position:absolute;top:100%;left:0;height:calc(2 * var(--lane));border-left:1px solid var(--line)}
@@ -315,6 +316,8 @@
       .adjust input:checked::before{transform:translateX(14px)}
       .product-roadmap .product-roadmap-pill-body{max-width:min(15.5rem,100vw - 132px)}
       .product-roadmap .product-roadmap-chart{--lane:10rem}
+      .product-roadmap-leading{top:var(--lane)}
+      .product-roadmap .product-roadmap-leading .product-roadmap-pill{left:var(--gutter);width:calc(var(--offset) * var(--day) - 12px);margin-left:0}
       .faq p{font-size:15px}
       .video{border-radius:12px}
       .video-start{min-height:44px;padding:8px 12px;font-size:14px}
@@ -330,7 +333,7 @@
       .adjust{font-size:12px}
       .adjust label{gap:5px}
       .product-roadmap .product-roadmap-chart{--lane:11rem}
-      .product-roadmap .product-roadmap-point .product-roadmap-pill{width:15rem}
+      .product-roadmap .product-roadmap-point:not(.product-roadmap-leading) .product-roadmap-pill{width:15rem}
     }
     @media(prefers-color-scheme:dark){
       :root{color-scheme:dark;--paper:#121727;--pale:#1b2236;--hero-wash:#1d263b;--ink:#f4f6ff;--body:#ced6eb;--mut:#b5c0db;--line:#35425c;--link:#b4bdff}
@@ -614,7 +617,7 @@
           </li>
         </ol>
         <details class="release-calendar">
-          <summary>Календарь выпусков с июля по 26 декабря 2026</summary>
+          <summary>Календарь выпусков с июля по 30 декабря 2026</summary>
         <figure>
           <div class="product-roadmap-tools">
             <span class="product-roadmap-range" id="product-roadmap-range" aria-label="Видимый период">Июль – декабрь 2026</span>
@@ -629,89 +632,97 @@
             </div>
           </div>
           <div class="product-roadmap-scroll" id="product-roadmap-scroll" role="region" tabindex="0" aria-label="Календарная шкала выпусков" aria-describedby="product-roadmap-range">
-            <div class="product-roadmap-chart" data-scale-start="2026-07-23" data-scale-end="2026-12-26" style="--span-days:156">
+            <div class="product-roadmap-chart" data-scale-start="2026-07-23" data-scale-end="2026-12-30" style="--span-days:160">
               <div class="product-roadmap-axis" aria-hidden="true">
-                <time datetime="2026-12-26" style="--offset:0">26 дек</time>
-                <time datetime="2026-12-19" style="--offset:7">19 дек</time>
-                <time datetime="2026-12-12" style="--offset:14">12 дек</time>
-                <time datetime="2026-12-05" style="--offset:21">5 дек</time>
-                <time datetime="2026-11-22" style="--offset:34">22 ноя</time>
-                <time datetime="2026-11-15" style="--offset:41">15 ноя</time>
-                <time datetime="2026-11-08" style="--offset:48">8 ноя</time>
-                <time datetime="2026-11-01" style="--offset:55">1 ноя</time>
-                <time datetime="2026-10-25" style="--offset:62">25 окт</time>
-                <time datetime="2026-10-18" style="--offset:69">18 окт</time>
-                <time datetime="2026-10-11" style="--offset:76">11 окт</time>
-                <time datetime="2026-10-04" style="--offset:83">4 окт</time>
-                <time datetime="2026-09-27" style="--offset:90">27 сен</time>
-                <time datetime="2026-09-20" style="--offset:97">20 сен</time>
-                <time datetime="2026-09-13" style="--offset:104">13 сен</time>
-                <time datetime="2026-09-06" style="--offset:111">6 сен</time>
-                <time datetime="2026-08-30" style="--offset:118">30 авг</time>
-                <time datetime="2026-08-23" style="--offset:125">23 авг</time>
-                <time datetime="2026-08-16" style="--offset:132">16 авг</time>
-                <time datetime="2026-08-09" style="--offset:139">9 авг</time>
-                <time datetime="2026-08-02" style="--offset:146">2 авг</time>
-                <time datetime="2026-07-23" style="--offset:156">23 июл</time>
+                <time datetime="2026-12-30" style="--offset:0">30 дек</time>
+                <time datetime="2026-12-26" style="--offset:4">26 дек</time>
+                <time datetime="2026-12-19" style="--offset:11">19 дек</time>
+                <time datetime="2026-12-12" style="--offset:18">12 дек</time>
+                <time datetime="2026-12-05" style="--offset:25">5 дек</time>
+                <time datetime="2026-11-22" style="--offset:38">22 ноя</time>
+                <time datetime="2026-11-15" style="--offset:45">15 ноя</time>
+                <time datetime="2026-11-08" style="--offset:52">8 ноя</time>
+                <time datetime="2026-11-01" style="--offset:59">1 ноя</time>
+                <time datetime="2026-10-25" style="--offset:66">25 окт</time>
+                <time datetime="2026-10-18" style="--offset:73">18 окт</time>
+                <time datetime="2026-10-11" style="--offset:80">11 окт</time>
+                <time datetime="2026-10-04" style="--offset:87">4 окт</time>
+                <time datetime="2026-09-27" style="--offset:94">27 сен</time>
+                <time datetime="2026-09-20" style="--offset:101">20 сен</time>
+                <time datetime="2026-09-13" style="--offset:108">13 сен</time>
+                <time datetime="2026-09-06" style="--offset:115">6 сен</time>
+                <time datetime="2026-08-30" style="--offset:122">30 авг</time>
+                <time datetime="2026-08-23" style="--offset:129">23 авг</time>
+                <time datetime="2026-08-16" style="--offset:136">16 авг</time>
+                <time datetime="2026-08-09" style="--offset:143">9 авг</time>
+                <time datetime="2026-08-02" style="--offset:150">2 авг</time>
+                <time datetime="2026-07-23" style="--offset:160">23 июл</time>
               </div>
               <ol class="product-roadmap-lanes" role="list">
-                <li class="product-roadmap-lane product-roadmap-point" data-start="2026-12-26" data-end="2026-12-26" style="--offset:0;--days:0;--row:0">
+                <li class="product-roadmap-lane" data-start="2026-12-27" data-end="2026-12-30" style="--offset:0;--days:3;--row:0">
+                  <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
+                    <span class="product-roadmap-meta"><span><time datetime="2026-12-27">27</time>–<time datetime="2026-12-30">30 декабря</time></span><span>v19.1–v20.0</span></span>
+                    <h3>Оценка задач</h3>
+                    <p>Коллега отвечает через форму.</p>
+                  </div></div>
+                </li>
+                <li class="product-roadmap-lane product-roadmap-point product-roadmap-leading" data-start="2026-12-26" data-end="2026-12-26" style="--offset:4;--days:0;--row:0">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><time datetime="2026-12-26">26 декабря</time><span>v19.0</span></span>
                     <h3>Разобрать вопросы команды</h3>
                     <p>В «Моем дне» видно, кто ждет ответа и что пора проверить.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-11-23" data-end="2026-12-24" style="--offset:2;--days:31;--row:1">
+                <li class="product-roadmap-lane" data-start="2026-11-23" data-end="2026-12-24" style="--offset:6;--days:31;--row:1">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-11-23">23 ноября</time> – <time datetime="2026-12-24">24 декабря</time></span><span>v18.7–v18.9</span></span>
                     <h3>Сверить план с Jira</h3>
                     <p>Список и Гант показывают задачи внутри одной Story в одинаковом порядке.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane product-roadmap-point" data-start="2026-11-22" data-end="2026-11-22" style="--offset:34;--days:0;--row:0">
+                <li class="product-roadmap-lane product-roadmap-point" data-start="2026-11-22" data-end="2026-11-22" style="--offset:38;--days:0;--row:0">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><time datetime="2026-11-22">22 ноября</time><span>v18.4–v18.6</span></span>
                     <h3>Обновить файл и сохранить правки</h3>
                     <p>Черновик остается при сбое скачивания. Дата автокопии видна.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-11-18" data-end="2026-11-22" style="--offset:34;--days:4;--row:1">
+                <li class="product-roadmap-lane" data-start="2026-11-18" data-end="2026-11-22" style="--offset:38;--days:4;--row:1">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-11-18">18</time>–<time datetime="2026-11-22">22 ноября</time></span><span>v18.0–v18.3</span></span>
                     <h3>Задачи внутри Story</h3>
                     <p>Доска компактнее.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-10-21" data-end="2026-11-18" style="--offset:38;--days:28;--row:1">
+                <li class="product-roadmap-lane" data-start="2026-10-21" data-end="2026-11-18" style="--offset:42;--days:28;--row:1">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-10-21">21 октября</time> – <time datetime="2026-11-18">18 ноября</time></span><span>v17.17–v17.33</span></span>
                     <h3>Собрать отчет по выбранным задачам</h3>
                     <p>Фильтры действуют в отчете. Плановые и фактические даты раздельны.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-10-01" data-end="2026-10-18" style="--offset:69;--days:17;--row:0">
+                <li class="product-roadmap-lane" data-start="2026-10-01" data-end="2026-10-18" style="--offset:73;--days:17;--row:0">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-10-01">1</time>–<time datetime="2026-10-18">18 октября</time></span><span>v17.0–v17.15</span></span>
                     <h3>Переносить весь план одним файлом</h3>
                     <p>Задачи, архив и точки возврата в HTML. Копию можно защитить PIN.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-09-19" data-end="2026-09-27" style="--offset:90;--days:8;--row:1">
+                <li class="product-roadmap-lane" data-start="2026-09-19" data-end="2026-09-27" style="--offset:94;--days:8;--row:1">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-09-19">19</time>–<time datetime="2026-09-27">27 сентября</time></span><span>v16.1.0–v16.7.1</span></span>
                     <h3>Заметить риск срыва сроков</h3>
                     <p>Понятны причины риска и загрузка команды.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-08-19" data-end="2026-09-06" style="--offset:111;--days:18;--row:0">
+                <li class="product-roadmap-lane" data-start="2026-08-19" data-end="2026-09-06" style="--offset:115;--days:18;--row:0">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-08-19">19 августа</time> – <time datetime="2026-09-06">6 сентября</time></span><span>v15.0–v15.9</span></span>
                     <h3>Начать со своих задач из Jira</h3>
                     <p>Предпросмотр импорта и подсказки для первого плана.</p>
                   </div></div>
                 </li>
-                <li class="product-roadmap-lane" data-start="2026-07-23" data-end="2026-07-31" style="--offset:148;--days:8;--row:1">
+                <li class="product-roadmap-lane" data-start="2026-07-23" data-end="2026-07-31" style="--offset:152;--days:8;--row:1">
                   <div class="product-roadmap-pill"><div class="product-roadmap-pill-body">
                     <span class="product-roadmap-meta"><span><time datetime="2026-07-23">23</time>–<time datetime="2026-07-31">31 июля</time></span><span>v13.5.0–v14.6</span></span>
                     <h3>Вести дорожную карту без установки</h3>
@@ -890,6 +901,8 @@
       let notice = ['', '', ''];
       function renderVideoLabels() {
         const lang = {ru:0, en:1, fr:2}[document.documentElement?.lang] ?? 0;
+        if (caption === playCaption) delete cover.dataset.action;
+        else cover.dataset.action = 'true';
         label.textContent = caption[lang];
         status.textContent = notice[lang];
       }
@@ -939,6 +952,16 @@
       video.inert = true;
       const canReturnFocus = () => returnFocus && (document.activeElement === document.body || document.activeElement === button);
       function clearLoading() { clearTimeout(loadingTimer); button.disabled = false; }
+      // Another film can take over before the tutorial has decoded its first frame.
+      video.addEventListener('pause', () => {
+        if (!video.paused || !button.disabled) return;
+        attempt++;
+        clearLoading();
+        returnFocus = false;
+        caption = playCaption;
+        notice = ['', '', ''];
+        renderVideoLabels();
+      });
       function failed(...messages) {
         attempt++;
         pendingPosition = null;
@@ -974,6 +997,7 @@
         try { await video.play(); }
         catch (error) {
           if (currentAttempt !== attempt) return;
+          if (error.name === 'AbortError' && video.paused) return;
           if (error.name === 'NotAllowedError') failed('Браузер заблокировал запуск. Нажмите еще раз.', 'Your browser blocked playback. Press play again.', 'Votre navigateur a bloqué la lecture. Appuyez à nouveau sur le bouton.');
           else failed('Не удалось воспроизвести ролик. Повторите запуск.', 'Couldn’t play the video. Try again.', 'Impossible de lire la vidéo. Réessayez.');
         }
@@ -1114,7 +1138,15 @@
       function pauseOthers(current) {
         for (const player of players) if (player !== current && !player.paused) player.pause();
       }
-      tutorial.addEventListener('play', () => pauseOthers(tutorial));
+      tutorial.addEventListener('play', () => { if (!tutorial.paused) pauseOthers(tutorial); });
+      // A direct MP4 opens in its own tab, outside the embedded player group.
+      function pauseForExternalFilm(event) {
+        if (event.defaultPrevented || event.button > 1) return;
+        const link = event.target.closest('a[href$=".mp4"]:not([download])');
+        if (link) pauseOthers(null);
+      }
+      document.addEventListener('click', pauseForExternalFilm);
+      document.addEventListener('auxclick', pauseForExternalFilm);
       function setupFilm(id, names, duration) {
         const film = document.getElementById(id);
         const open = document.getElementById(id + '-open');
@@ -1174,7 +1206,7 @@
           v.controls = v.playsInline = true;
           v.id = id + '-video';
           v.setAttribute('aria-label',name);
-          v.addEventListener('play', () => pauseOthers(v));
+          v.addEventListener('play', () => { if (v === video && !v.paused) pauseOthers(v); });
           v.addEventListener('loadedmetadata', () => {
             if (v === video && pendingTime != null) {
               v.currentTime = Math.min(pendingTime, v.duration);
@@ -1427,7 +1459,7 @@
         'Vérifiez les titres et les dates dans l’aperçu du CSV. Corrigez les erreurs dans le tableau avant d’ajouter les tâches au plan.',
         'Répartissez les tâches sur le tableau, puis consultez les dates et les dépendances dans le diagramme de Gantt. Rien à installer.'
       ]);
-      text('.release-calendar summary', 'Release calendar from July to 26 December 2026', 'Calendrier des versions de juillet au 26 décembre 2026');
+      text('.release-calendar summary', 'Release calendar from July to 30 December 2026', 'Calendrier des versions de juillet au 30 décembre 2026');
       text('#privacy-title', 'Where your plan is stored', 'Où votre plan est conservé');
       text('#privacy-title + p', 'Your tasks and history stay in the HTML file. The browser opens it on your device, so you can work without a Roadmap account or server.',
         'Le fichier HTML contient vos tâches et leur historique. Le navigateur ouvre ce fichier sur votre appareil. Vous pouvez donc travailler sans compte ni serveur Roadmap.');
@@ -1475,6 +1507,7 @@
         bind(option, ...months.map(format => format.format(date)));
       }
       const milestones = [
+        ['Task estimates', 'Teammates reply using a form.'],
         ['Answer team questions', 'My day shows who needs a reply and what’s ready for review.'],
         ['Compare the plan with Jira', 'Tasks in a story appear in the same order in the list and Gantt chart.'],
         ['Update without losing edits', 'Drafts survive failed downloads. See when the last backup ran.'],
@@ -1486,6 +1519,7 @@
         ['Plan without installing software', 'Gantt chart, board, dependencies and Jira CSV in one file.']
       ];
       const milestonesFr = [
+        ['Estimations', 'Un collègue remplit la fiche.'],
         ['Répondre à l’équipe', '« Ma journée » réunit les questions et les tâches à vérifier.'],
         ['Comparer avec Jira', 'La liste et le diagramme de Gantt suivent le même ordre dans chaque story.'],
         ['Préserver ses modifications', 'Le brouillon survit aux échecs de téléchargement. La date de sauvegarde est visible.'],
