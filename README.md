@@ -13,6 +13,15 @@ Roadmap помогает команде планировать спринты, �
 [Инструкция](Инструкция_Roadmap.md) ·
 [Выпуски](https://github.com/uchvru/roadmap/releases)
 
+## Сборка от 31 декабря
+
+[Скачать отдельную сборку 20.0](https://github.com/uchvru/roadmap/releases/tag/build-20.0-20261231) · [Посмотреть урок за 84 секунды](https://uchvru.github.io/roadmap/media/roadmap-tutorial.mp4)
+
+В уроке вы пройдёте путь от новой задачи до решения на встрече и сохранения плана.
+На экране входа можно запомнить доступ к защищённой копии. Используйте эту возможность только на личном компьютере. Любой человек с доступом к этому профилю браузера сможет открыть файл без PIN.
+
+Если у вас защищённая 20.0 от 30 декабря, сохраните последние правки в HTML и распакуйте новый ZIP. Откройте `Перенос-20.0.html` с диска. Выберите свой HTML и пакет из `public/updates`, затем введите прежний PIN. Откройте скачанную копию и проверьте историю. Исходный файл сохранится. Кнопка обновлений в приложении предлагает только версии с большим номером.
+
 ## Что изменилось в v20.0
 
 В разделе «Инструменты» откройте «Работа с продуктом».
@@ -45,7 +54,7 @@ Roadmap помогает команде планировать спринты, �
 
 ### В версии 19.5
 
-- **Французский язык.** Выберите RU, EN или FR на стартовом экране или справа от «Архива». На узком экране нажмите код текущего языка, чтобы открыть список. Словари встроены в HTML и работают без интернета. Задачи, комментарии и история остаются на языке автора.
+- **Французский язык.** Нажмите на глобус справа от «Архива» и выберите русский, английский или французский. Словари встроены в HTML и работают без интернета. Задачи, комментарии и история остаются на языке автора.
 - **Изменения из Jira.** Нажмите «Обновлено» в шапке. Новые и обновлённые задачи собраны в две группы. В списке видны изменённые поля и отметки об архиве. Нажмите на ключ или название, чтобы открыть задачу, или на «Снять», чтобы убрать отметку. Это действие можно отменить.
 - **Сайт и каталог.** Тексты доступны на трёх языках. Видео и снимки экрана остались на русском.
 
@@ -53,7 +62,7 @@ Roadmap помогает команде планировать спринты, �
 
 Choose and reorder meeting questions. Marking a topic as discussed keeps its task status unchanged. Preview affected dates and bulk edits before you apply them.
 
-Open [the English demo](app.html?lang=en) or [browse the feature guide](catalog.html?lang=en). Choose EN to the right of Archive in the app to change the interface without reloading. The language setting stays in your browser. The app keeps task names, comments and project history in their original language.
+Open [the English demo](app.html?lang=en) or [browse the feature guide](catalog.html?lang=en). Select the globe to the right of Archive and choose English. The language setting stays in your browser. The app keeps task names, comments and project history in their original language.
 
 The Jira change list groups new and updated tasks separately. Select a task key or title to open it. You can clear a marker directly in the list and undo the change.
 
@@ -61,7 +70,7 @@ The Jira change list groups new and updated tasks separately. Select a task key 
 
 Choisissez les questions à discuter et réorganisez-les. Marquer un point comme discuté conserve le statut de la tâche. Vérifiez les dates et les modifications groupées avant de les appliquer.
 
-Ouvrez [la démo](app.html?lang=fr) ou consultez [le catalogue](catalog.html?lang=fr). Sélectionnez **FR** à droite des Archives. Sur mobile, touchez le code de la langue actuelle et choisissez **Français**. Le navigateur mémorise ce choix. Les noms des tâches, les commentaires et l’historique restent dans leur langue d’origine.
+Ouvrez [la démo](app.html?lang=fr) ou consultez [le catalogue](catalog.html?lang=fr). Sélectionnez le globe à droite des Archives et choisissez **Français**. Le navigateur mémorise ce choix. Les noms des tâches, les commentaires et l’historique restent dans leur langue d’origine.
 
 La liste des changements Jira distingue les nouvelles tâches des tâches mises à jour. Cliquez sur la clé ou le titre pour ouvrir la fiche. Vous pouvez retirer une marque dans la liste et annuler cette action.
 

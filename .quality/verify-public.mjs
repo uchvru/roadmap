@@ -160,7 +160,10 @@ function unchangedLocalSection(section) {
 // Pages publishes tracked files recursively. Keep its inventory closed so that
 // renamed exports and access notes cannot bypass filename or content heuristics.
 const privateNames = ['roadmap-mpv0.html', 'roadmap-online.html', 'roadmap-online-r.html', 'roadmap-online-n.html'];
+const build20 = 'updates/roadmap-v20.0-build-20261231.roadmap-update';
+const build20Hash = 'b38dae8b32ce0272a63f8ebb8606de03de1bc5f173a53d23f22cb9715c6ae79d';
 const allowedFiles = new Set([
+  build20, 'media/roadmap-tutorial.mp4', 'media/roadmap-tutorial-poster.jpg', 'media/tutorial-manifest.json',
   '.gitignore', '.githooks/pre-commit', '.quality/README.md', '.quality/verify-public.mjs', '.quality/verify-update-asset.mjs', '.quality/verify-sync.mjs', '.quality/bump-version.py',
   '.github/workflows/README.md', '.github/workflows/quality.yml', '.github/workflows/release.yml',
   'index.html', 'app.html', 'catalog.html', 'release.json', 'README.md', 'RELEASE_NOTES.md', 'LICENSE', 'avatar.jpg', 'robots.txt',
@@ -215,13 +218,22 @@ function verifyLocalPublication(version,path,asset) {
 }
 
 const publicRelease = parseJson('release.json');
+const isBuild20 = publicRelease?.version==='20.0';
 try {
-  const updatePath=publicUpdatePath(publicRelease?.version);
+  const updatePath=isBuild20 ? build20 : publicUpdatePath(publicRelease?.version);
+  if(isBuild20 || allFiles.includes(build20)){
+    if(!lstatSync(file(build20)).isFile() || sha256(read(build20))!==build20Hash)throw Error('Changed 20.0 build');
+    if(!allFiles.includes(publicUpdatePath('20.0')))throw Error('Missing original 20.0 update');
+    if(!isBuild20 || localOnly){
+      const asset=text(build20);
+      if(verifyUpdateAsset(asset,JSON.parse(JSON.parse(asset).payload).template).version!=='20.0')throw Error('Invalid 20.0 build');
+    }
+  }
   if(updatePath){
     allowedFiles.add(updatePath);
     if(localOnly){
       if(Object.hasOwn(historicalUpdateAssets,updatePath))verifyHistoricalUpdateAsset(updatePath,text(updatePath));
-      else verifyLocalPublication(publicRelease.version,updatePath,text(updatePath));
+      else if(!isBuild20)verifyLocalPublication(publicRelease.version,updatePath,text(updatePath));
       pass('Локальный режим: опубликованный пакет неизменен, подпись проверена; новый код еще не упакован');
     }else{
       verifyUpdateAsset(text(updatePath),text('app.html'));
@@ -230,7 +242,7 @@ try {
   }
 } catch(error) { fail('Публичное обновление отсутствует или не прошло проверку: '+error.message); }
 for(const path of Object.keys(historicalUpdateAssets)){
-  if(!allFiles.includes(path)||path===`updates/roadmap-v${publicRelease?.version}.roadmap-update`)continue;
+  if(!allFiles.includes(path)||(!isBuild20 && path===`updates/roadmap-v${publicRelease?.version}.roadmap-update`))continue;
   try{
     if(!lstatSync(file(path)).isFile())throw Error('Historical update is not a regular file');
     verifyHistoricalUpdateAsset(path,text(path));allowedFiles.add(path);
@@ -399,6 +411,25 @@ if (existsSync(file(privateManifestPath))) {
 
 // 3. Демо-видео и постер должны совпадать с манифестом и использоваться лендингом.
 const mediaManifest = parseJson('media/media-manifest.json');
+const tutorialFiles = ['media/roadmap-tutorial.mp4','media/roadmap-tutorial-poster.jpg','media/tutorial-manifest.json'];
+const hasTutorial = isBuild20 || tutorialFiles.some(path=>allFiles.includes(path));
+if(hasTutorial && !unchangedLocalSection('media')){
+  const [video,poster,manifest]=tutorialFiles;
+  const tutorial=parseJson(manifest);
+  const landing=text('index.html');
+  assert(tutorial?.version==='20.0' && tutorial?.build==='20261231' &&
+    tutorial?.sourceSha256==='ab1157b97a266f945d3a23d9ff386070bd906d875f699143c3ec1d7a12b9a076',
+    'Урок записан на проверенной сборке Roadmap 20.0');
+  for(const [path,item] of [[video,tutorial?.video],[poster,tutorial?.poster]]){
+    assert(existsSync(file(path)) && 'media/'+item?.file===path && item.bytes===statSync(file(path)).size &&
+      item.sha256===sha256(read(path)) && item.width===1920 && item.height===1080, 'Урок и обложка совпадают с манифестом · '+path);
+  }
+  const dimensions=existsSync(file(poster)) && jpegSize(read(poster));
+  assert(dimensions?.width===1920 && dimensions?.height===1080 && tutorial?.video?.duration===84 &&
+    tutorial.video.fps===30,'Урок длится 84 секунды, обложка 1920×1080');
+  assert(landing.match(/<video\b[^>]*id="demo-video"[^>]*>\s*<source src="([^"]+)"/)?.[1]===video &&
+    landing.includes('href="media/roadmap-demo.mp4"'),'В плеере открыт урок, обзор доступен отдельно');
+}
 assert(Boolean(mediaManifest?.video && mediaManifest?.poster), 'Медиа-манифест содержит обязательные video и poster');
 if (mediaManifest?.video && mediaManifest?.poster && !unchangedLocalSection('media')) {
   const landing = text('index.html');
@@ -414,7 +445,7 @@ if (mediaManifest?.video && mediaManifest?.poster && !unchangedLocalSection('med
     if(kind==='video')assert(landing.includes(path), `${path}: файл подключен на лендинге`);
     else {
       const cover=landing.match(/<video\b[^>]*\bposter="([^"]+)"/)?.[1];
-      assert(cover===path||cover==='catalog-img/f01_light.webp','Обложка: исходный постер или проверенный кадр Ганта');
+      assert(hasTutorial ? cover===tutorialFiles[1] : cover===path||cover==='catalog-img/f01_light.webp','Плеер использует проверенную обложку');
       assert(Boolean(cover&&existsSync(file(cover))), 'Обложка лендинга существует');
       assert(Boolean(cover&&landing.includes('id="demo-poster" src="'+cover+'"')), 'Видео и кнопка запуска используют одну обложку');
     }

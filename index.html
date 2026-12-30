@@ -101,13 +101,21 @@
     .video video{display:block;width:100%;height:100%;object-fit:contain}
     .video-cover{position:absolute;inset:0;background:#f5f7fc;line-height:1.4;color:#10182c}
     .video-cover[hidden],.video-help[hidden]{display:none}
-    .video-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
-    .video-start{position:absolute;left:50%;bottom:12%;translate:-50% 0;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:0 4px 12px rgba(15,23,42,.16)}
+    .video-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+    .video-overview{display:flex;align-items:center;justify-content:center;width:fit-content;margin:6px auto 0;min-height:44px;font-size:15px;text-align:center;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+    .video-cover{container-type:inline-size}
+    .video-cover[data-poster-error="true"] .video-start{top:auto;bottom:10%;left:50%}
+    @container(max-width:660px){
+      .video-cover:not([data-poster-error="true"]) .video-start{gap:4px;padding:6px 10px;min-height:44px;font-size:14px}
+      .video-cover:not([data-poster-error="true"]) .video-start span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .video-cover:not([data-poster-error="true"]) .video-start::after{content:"1:24" / ""}
+    }
+    .video-start{position:absolute;z-index:1;left:45%;top:4%;translate:-50% 0;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:0 4px 12px rgba(15,23,42,.16)}
     .video-start svg{width:20px;height:20px;flex:none}
     .video-start:disabled{cursor:wait}
-    .video-cover[data-poster-error="true"]:before{content:"Обзор Roadmap";position:absolute;inset:15% 0 auto;text-align:center;font-size:clamp(19px,3vw,32px);font-weight:600}
-    :lang(en) .video-cover[data-poster-error="true"]:before{content:"Roadmap tour"}
-    :lang(fr) .video-cover[data-poster-error="true"]:before{content:"Découvrir Roadmap"}
+    .video-cover[data-poster-error="true"]:before{content:"Урок по Roadmap";position:absolute;inset:15% 0 auto;text-align:center;font-size:clamp(19px,3vw,32px);font-weight:600}
+    :lang(en) .video-cover[data-poster-error="true"]:before{content:"Roadmap tutorial"}
+    :lang(fr) .video-cover[data-poster-error="true"]:before{content:"Tutoriel Roadmap"}
     .video-help{font-size:14px;color:var(--mut);display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap}
     .video-help a{color:var(--link);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
     .video-status{text-align:center;margin-top:10px}
@@ -309,7 +317,6 @@
       .product-roadmap .product-roadmap-chart{--lane:10rem}
       .faq p{font-size:15px}
       .video{border-radius:12px}
-      .video-cover img{width:172%;max-width:none;object-fit:cover;object-position:center 55%;left:-24%}
       .video-start{min-height:44px;padding:8px 12px;font-size:14px}
       .purchase-open{width:100%}
     }
@@ -448,22 +455,24 @@
       </div>
     </div>
     <div class="tour" id="tour"><div class="wrap tour-grid">
-      <h2>Откройте план на встрече</h2>
+      <h2>Как вести задачу в Roadmap</h2>
       <div class="shotwrap">
         <div class="video" id="demo-player">
-            <video id="demo-video" controls playsinline preload="none" width="1440" height="810" poster="catalog-img/f01_light.webp" aria-label="Демонстрация возможностей Roadmap"><source src="media/roadmap-demo.mp4" type="video/mp4">Ваш браузер не воспроизводит MP4. <a href="media/roadmap-demo.mp4" download>Скачать демо-ролик</a>.</video>
-          <div class="video-cover" id="demo-cover" hidden><img id="demo-poster" src="catalog-img/f01_light.webp" width="1440" height="913" alt="" decoding="sync"><button class="btn primary video-start" id="demo-play" type="button" aria-controls="demo-video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l14-8z"/></svg><span>Смотреть ролик · 2 минуты</span></button></div>
+            <video id="demo-video" controls playsinline preload="none" width="1920" height="1080" poster="media/roadmap-tutorial-poster.jpg" aria-label="Видеоурок о работе с задачей в Roadmap"><source src="media/roadmap-tutorial.mp4" type="video/mp4">Ваш браузер не воспроизводит MP4. <a href="media/roadmap-tutorial.mp4" download>Скачать урок</a>.</video>
+          <div class="video-cover" id="demo-cover" hidden><img id="demo-poster" src="media/roadmap-tutorial-poster.jpg" width="1920" height="1080" alt="" decoding="sync"><button class="btn primary video-start" id="demo-play" type="button" aria-controls="demo-video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l14-8z"/></svg><span>Смотреть урок · 1:24</span></button></div>
         </div>
         <div id="demo-video-status" class="video-help video-status" role="status" aria-live="polite"></div>
-        <div id="demo-video-fallback" class="video-help" hidden><a href="media/roadmap-demo.mp4" target="_blank" rel="noopener">Открыть MP4 ↗</a><a href="media/roadmap-demo.mp4" download>Скачать ролик</a></div>
+        <div id="demo-video-fallback" class="video-help" hidden><a href="media/roadmap-tutorial.mp4" target="_blank" rel="noopener">Открыть MP4 ↗</a><a href="media/roadmap-tutorial.mp4" download>Скачать урок</a></div>
+        <a class="video-overview" href="media/roadmap-demo.mp4" target="_blank" rel="noopener">Обзор возможностей · 2:00 ↗</a>
       </div>
       <div class="tour-copy">
         <ol class="tour-steps">
-          <li><a href="catalog.html#feature-23">Загрузите задачи из Jira</a></li>
-          <li><a href="catalog.html#feature-1">Проверьте сроки на диаграмме</a></li>
-          <li><a href="catalog.html#feature-5">Обсудите задачи на встрече</a></li>
+          <li><a href="catalog.html#feature-6">Назначьте исполнителя и срок</a></li>
+          <li><a href="catalog.html#feature-3">Переместите карточку на доске</a></li>
+          <li><a href="catalog.html#feature-5">Запишите решение встречи</a></li>
+          <li><a href="catalog.html#feature-25">Сохраните копию плана</a></li>
         </ol>
-        <p class="intro">Покажите команде, какие задачи связаны. Если сборка затянулась, обсудите, когда начать проверку и кто ее проведет. Запишите решение в карточке.</p>
+        <p class="intro">Кофейня готовится к открытию. В уроке покажем, как поручить Илье проверку оплаты картой и договориться о проверке возврата денег.</p>
         <p class="intro">Файл ведет один человек. Чтобы передать работу коллеге, сохраните план и отправьте ему последнюю копию. Правки в разных копиях не объединяются.</p>
         <aside id="author" aria-label="Связаться с автором">
           <div class="byline">
@@ -839,7 +848,7 @@
       const label = button.querySelector('span');
       const status = document.getElementById('demo-video-status');
       const fallback = document.getElementById('demo-video-fallback');
-      let caption = [label.textContent, 'Watch the tour in Russian · 2 min', 'Vidéo en russe · 2 min'];
+      let caption = [label.textContent, 'Watch in Russian · 1:24', 'Vidéo en russe · 1:24'];
       let notice = ['', '', ''];
       function renderVideoLabels() {
         const lang = {ru:0, en:1, fr:2}[document.documentElement?.lang] ?? 0;
@@ -1094,23 +1103,25 @@
       part('.bar.verify', 'Test', 'Tests', true);
       text('.ship', 'Release', 'Sortie');
       part('.adjust label', 'Extra build day', 'Compilation + 1 jour', true);
-      text('.tour h2', 'Bring the plan to your meeting', 'Ouvrez le planning en réunion');
-      attribute(document.querySelector('#demo-video'), 'aria-label', 'Roadmap video tour in Russian', 'Présentation vidéo de Roadmap en russe');
+      text('.tour h2', 'How to manage a task in Roadmap', 'Comment suivre une tâche dans Roadmap');
+      attribute(document.querySelector('#demo-video'), 'aria-label', 'How to manage a task in Roadmap (in Russian)', 'Suivre une tâche dans Roadmap (en russe)');
       bind(document.querySelector('#demo-video source').nextSibling, 'Your browser cannot play MP4 files. ',
         'Votre navigateur ne lit pas les vidéos MP4. ', 'nodeValue');
-      text('.tour-steps a', ['Import issues from Jira','Check dates on the timeline','Discuss tasks in a meeting'], ['Importer les tickets Jira','Vérifier les dates sur le planning','Examiner les tâches en réunion']);
+      text('.tour-steps a', ['Assign the task and set a due date','Move the card on the board','Record the meeting decision','Save a copy of the plan'],
+        ['Attribuer la tâche et fixer une échéance','Déplacer la carte sur le tableau','Noter la décision prise en réunion','Enregistrer une copie du planning']);
       window.addEventListener('site-language', () => {
         document.querySelectorAll('.tour-steps a').forEach(a => {
           a.href = 'catalog.html?lang=' + document.documentElement.lang + a.hash;
         });
       });
-      text('#demo-video a', 'Download the video', 'Télécharger la vidéo');
+      text('#demo-video a', 'Download the tutorial', 'Télécharger le tutoriel');
+      text('.video-overview', 'Feature tour in Russian · 2:00 ↗', 'Présentation en russe · 2:00 ↗');
       text('#demo-video-fallback a', ['Open MP4 ↗', 'Download video'], ['Ouvrir le MP4 ↗', 'Télécharger la vidéo']);
       text('.tour .intro', [
-        'Show the team which tasks depend on each other. If the build runs late, agree on when testing can start and who will do it. Record the decision on the task card.',
+        'A café is about to open. See how to ask Ilya to test card payments and record the team’s decision to check refunds.',
         'One person maintains the file. To hand it over, save the plan and send your teammate the latest copy. Changes in separate copies won’t merge.'
       ], [
-        'Montrez à l’équipe quelles tâches dépendent les unes des autres. Si la compilation prend du retard, décidez quand les tests pourront commencer et qui s’en chargera. Notez la décision sur la fiche de la tâche.',
+        'Un café va bientôt ouvrir. Voyez comment confier à Ilia le test des paiements par carte et noter la décision de l’équipe de vérifier les remboursements.',
         'Une personne tient le fichier à jour. Pour passer la main, enregistrez le planning et envoyez la dernière copie à votre collègue. Les modifications de copies distinctes ne fusionnent pas.'
       ]);
       attribute(document.getElementById('author'), 'aria-label', 'Contact the author', 'Contacter l’auteur');
