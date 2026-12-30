@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="roadmap-build-date" content="2026-12-29">
-  <meta name="roadmap-publication-date" content="2026-12-29">
+  <meta name="roadmap-build-date" content="2026-12-30">
+  <meta name="roadmap-publication-date" content="2026-12-30">
   <meta name="description" content="Планировщик для команды и владельца продукта. Сравните варианты спринта, проверьте сроки на диаграмме Ганта и сохраните задачи и решения в одном HTML.">
   <title>Roadmap | План команды в одном HTML</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 10h14M9 16h10M9 22h6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -398,7 +398,7 @@
       <div class="mast">
         <div class="brand">
           <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M4 12h14M4 17h6"/></svg></div>
-          <span class="ver">Roadmap v19.9</span>
+          <span class="ver">Roadmap v20.0</span>
         </div>
         <div class="site-locale" role="group" aria-label="Язык" hidden>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -533,11 +533,11 @@
       <div class="wrap">
         <div class="sechead">
           <h2 id="product-roadmap-title">Как развивался Roadmap</h2>
-          <p><time datetime="2026-12-29">29 декабря</time> · В версии 19.9 раздел «О проекте» объясняет, где хранится план и когда приложению нужен интернет.</p>
+          <p><time datetime="2026-12-30">30 декабря</time> · В версии 20.0 можно сравнить варианты плана и запросить оценку у коллеги через отдельную форму.</p>
         </div>
         <ol class="evolution" role="list">
           <li>
-            <div class="when"><b>Декабрь</b><span>v19.0–19.9</span></div>
+            <div class="when"><b>Декабрь</b><span>v19.0–20.0</span></div>
             <div class="benefit"><h3>Решения для встречи</h3><p>В «Моем дне» видно, кто ждет ответа. Выберите вопросы и расставьте их в повестке по порядку.</p></div>
             <svg viewBox="0 0 84 54" aria-hidden="true"><path d="M9 6h47a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H27L15 48V38H9a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5Z" fill="var(--paper)"/><path d="M15 17h35m-35 9h20"/><circle class="accent" cx="66" cy="34" r="15" fill="var(--paper)"/><path class="accent" d="m59 34 5 5 9-11"/></svg>
           </li>
@@ -813,7 +813,7 @@
     </div></section>
   </main>
 
-  <footer class="foot"><div class="wrap">Roadmap v19.9 · Владимир Учинин</div></footer>
+  <footer class="foot"><div class="wrap">Roadmap v20.0 · Владимир Учинин</div></footer>
   <dialog class="purchase-dialog" id="purchase-dialog" aria-labelledby="purchase-title" aria-describedby="purchase-note">
     <div class="purchase-head"><h2 id="purchase-title">Запросить рабочую версию</h2><button class="btn ghost purchase-close" id="purchase-close" type="button" aria-label="Закрыть форму">&times;</button></div>
     <p class="purchase-note" id="purchase-note">Форма подготовит письмо автору для обсуждения цены и условий. Оно откроется в вашей почтовой программе, отправить его нужно самостоятельно. Это не заказ и не оплата. Сайт не отправляет и не сохраняет данные формы.</p>
@@ -1174,8 +1174,8 @@
       text('.outcomes p', topics.map(([,copy]) => copy), topicsFr.map(([,copy]) => copy));
 
       text('#product-roadmap-title', 'How Roadmap evolved', 'L’évolution de Roadmap');
-      part('.product-roadmap .sechead p', ' · In version 19.9 the About section explains where your plan is stored and when the app needs an internet connection.',
-        ' · Dans la version 19.9, la rubrique « À propos » indique où votre plan est enregistré et quand l’application utilise Internet.', true);
+      part('.product-roadmap .sechead p', ' · In version 20.0 you can compare plans and request estimates from teammates using a separate form.',
+        ' · Avec la version 20.0, comparez les plans et demandez une estimation à vos collègues via un formulaire.', true);
       text('.evolution .when b', [
         'December',
         'November',
